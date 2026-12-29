@@ -118,6 +118,22 @@ document.addEventListener('DOMContentLoaded', () => {
   initReveal();
   initFlashDismiss();
 
+  // Pre-fill the Pre-Book request form from a selected admin offer.
+  document.querySelectorAll('[data-prefill-product]').forEach(link => {
+    link.addEventListener('click', () => {
+      const name = document.querySelector('#booking-form input[name="product_name"]');
+      const category = document.querySelector('#booking-form select[name="product_category"]');
+      const description = document.querySelector('#booking-form textarea[name="product_description"]');
+      if (name) name.value = link.dataset.prefillProduct || '';
+      if (category && link.dataset.prefillCategory) {
+        const wanted = link.dataset.prefillCategory.trim().toLowerCase();
+        const option = Array.from(category.options).find(item => item.text.trim().toLowerCase() === wanted || item.value.toLowerCase() === wanted);
+        if (option) category.value = option.value;
+      }
+      if (description) description.value = link.dataset.prefillDescription || '';
+    });
+  });
+
   // Close mobile nav when clicking outside
   document.addEventListener('click', e => {
     const mob = document.getElementById('mobnav');

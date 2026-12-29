@@ -59,7 +59,9 @@
     addMessage(message, 'user');
     chatInput.value = '';
     busy = true;
-    const pending = addMessage('একটু অপেক্ষা করুন…', 'bot');
+    const sendButton = chatForm.querySelector('button[type="submit"]');
+    if (sendButton) sendButton.disabled = true;
+    const pending = addMessage('একটু অপেক্ষা করুন… / Please wait…', 'bot');
     try {
       const response = await fetch('/api/assistant/chat', {
         method: 'POST',
@@ -67,9 +69,9 @@
         credentials: 'same-origin',
         body: JSON.stringify({message, history: history.slice(-6)})
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       pending.remove();
-      if (!response.ok) throw new Error(data.error || 'Assistant unavailable.');
+      if (!response.ok) throw new Error(data.error || 'The assistant is temporarily unavailable. Please contact the shop.');
       addMessage(data.reply, 'bot', data.sources || []);
       history.push({role: 'user', content: message}, {role: 'assistant', content: data.reply});
       while (history.length > 8) history.shift();
@@ -78,6 +80,7 @@
       addMessage(error.message || 'The assistant is temporarily unavailable. Call +880 1921-515615.');
     } finally {
       busy = false;
+      if (sendButton) sendButton.disabled = false;
       chatInput.focus();
     }
   });

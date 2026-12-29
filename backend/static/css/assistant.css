@@ -31,3 +31,7 @@
 @media(max-width:600px){.sotota-ai{right:12px;bottom:78px}.sotota-ai-launch{padding:12px 15px}.sotota-ai-panel{right:-4px;bottom:54px;width:calc(100vw - 24px);height:min(68dvh,560px);min-height:370px}.sotota-ai-lead-form{grid-template-columns:1fr}.sotota-ai-lead-form strong,.sotota-ai-lead-form textarea,.sotota-ai-lead-form button{grid-column:auto}}
 
 .prod-availability{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:5px 9px;border-radius:999px;margin:4px 0 8px}.availability-in{background:#e6f5eb;color:#176534}.availability-limited{background:#fff4d6;color:#7a5100}.availability-prebook{background:#e8efff;color:#254b8e}.availability-unknown{background:#f0f1f2;color:#4d5660}
+
+.sotota-ai-chat-form button:disabled{opacity:.55;cursor:wait;}
+.sotota-ai-message{overflow-wrap:anywhere;word-break:normal;}
+@media(max-width:480px){.sotota-ai-panel{max-height:calc(100dvh - 130px);min-height:min(360px,calc(100dvh - 150px));}.sotota-ai-chat-form{gap:6px;padding:8px;}.sotota-ai-chat-form input{font-size:16px;}.sotota-ai-chat-form button{min-width:42px;padding:0 10px;}}

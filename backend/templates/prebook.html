@@ -102,7 +102,7 @@
              class="p-wa" target="_blank" rel="noopener" style="flex:1;">
             <i class="fab fa-whatsapp"></i> Book via WhatsApp
           </a>
-          <a href="#booking-form" class="p-call" style="background:var(--gold);color:var(--g0);" title="Fill booking form">
+          <a href="#booking-form" class="p-call" style="background:var(--gold);color:var(--g0);" title="Fill booking form" data-prefill-product="{{ o.product_name }}" data-prefill-category="{{ o.category or '' }}" data-prefill-description="{{ o.description or '' }}">
             <i class="fas fa-edit"></i>
           </a>
         </div>
@@ -116,7 +116,7 @@
 <!-- BOOKING FORM -->
 <section class="section" id="booking-form">
   <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;">
+    <div class="booking-layout prebook-layout" style="display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;">
       <div>
         <div class="sec-head reveal">
           <span class="sec-label" style="background:var(--gold);color:var(--g0);">📋 Pre-Book Form</span>
