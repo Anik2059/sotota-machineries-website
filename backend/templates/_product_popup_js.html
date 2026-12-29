@@ -23,14 +23,14 @@
       <div id="pm-specs"></div>
       <div id="pm-availability" style="font-size:.82rem;font-weight:700;"></div>
       <div style="background:var(--cream);border-radius:9px;padding:10px 13px;font-size:.78rem;color:var(--tmid);">
-        <i class="fas fa-tag" style="color:var(--g3);margin-right:5px;"></i> Contact us for best price & availability
+        <i class="fas fa-tag" style="color:var(--g3);margin-right:5px;"></i> <span data-en="Contact us for price & availability" data-bn="মূল্য ও প্রাপ্যতা জানতে যোগাযোগ করুন">Contact us for price & availability</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
         <a id="pm-wa" href="#" class="btn btn-wa" style="justify-content:center;" target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp"></i> Get Price on WhatsApp
+          <i class="fab fa-whatsapp"></i> <span data-en="Ask on WhatsApp" data-bn="WhatsApp-এ জিজ্ঞাসা করুন">Ask on WhatsApp</span>
         </a>
         <a href="tel:{{ phone }}" class="btn btn-green" style="justify-content:center;">
-          <i class="fas fa-phone"></i> Call Now — {{ phone }}
+          <i class="fas fa-phone"></i> <span data-en="Call Now" data-bn="এখনই কল করুন">Call Now</span> — {{ phone }}
         </a>
       </div>
     </div>
@@ -67,10 +67,15 @@ function openProdModal(card){
       });
       thumbs.style.display='flex';
     } else { thumbs.style.display='none'; }
-    document.getElementById('pm-brand').textContent=d.brand||'';
-    document.getElementById('pm-name').textContent=d.name||'';
-    document.getElementById('pm-model').textContent=d.model?'Model: '+d.model:'';
-    document.getElementById('pm-desc').textContent=d.desc||d.description||'';
+    const isBangla = document.documentElement.lang === 'bn';
+    const displayBrand = isBangla ? (d.brand_bn || d.brand || '') : (d.brand || '');
+    const displayName = isBangla ? (d.name_bn || d.name || '') : (d.name || '');
+    const displayDesc = isBangla ? (d.desc_bn || d.desc || d.description || '') : (d.desc || d.description || '');
+    document.querySelectorAll('#prod-modal [data-en][data-bn]').forEach(node => { node.textContent = isBangla ? node.dataset.bn : node.dataset.en; });
+    document.getElementById('pm-brand').textContent=displayBrand;
+    document.getElementById('pm-name').textContent=displayName;
+    document.getElementById('pm-model').textContent=d.model?(isBangla?'মডেল: ':'Model: ')+d.model:'';
+    document.getElementById('pm-desc').textContent=displayDesc;
     const badge=document.getElementById('pm-badge');
     if(d.badge){
       const bc={Hot:'#c0392b',New:'var(--g3)',Sale:'var(--gold)',Popular:'#6c63ff'};
@@ -96,11 +101,11 @@ function openProdModal(card){
         row.append(key,value); specsEl.appendChild(row);
       });
     }
-    const stockLabels={in_stock:'In Stock — confirmed by store record',limited_stock:'Limited Stock — please reconfirm',prebook_only:'Pre-Book Only',call_for_price:'Availability needs confirmation',unknown:'Availability needs confirmation'};
+    const stockLabels = isBangla ? {in_stock:'স্টকে আছে — দোকানের রেকর্ডে নিশ্চিত',limited_stock:'সীমিত স্টক — পুনরায় নিশ্চিত করুন',prebook_only:'শুধু প্রি-বুক',call_for_price:'প্রাপ্যতা নিশ্চিত করতে হবে',unknown:'প্রাপ্যতা নিশ্চিত করতে হবে'} : {in_stock:'In Stock — confirmed by store record',limited_stock:'Limited Stock — please reconfirm',prebook_only:'Pre-Book Only',call_for_price:'Availability needs confirmation',unknown:'Availability needs confirmation'};
     const availability=document.getElementById('pm-availability');
     availability.textContent=stockLabels[d.stock]||stockLabels.unknown;
     if(d.availabilityNote) availability.textContent += ' · '+d.availabilityNote;
-    const msg=d.waMsg||((d.name||'')+' সম্পর্কে দাম ও স্টক জানতে চাই।');
+    const msg=isBangla ? (d.waMsgBn || ((d.name_bn || d.name || '')+' সম্পর্কে দাম ও প্রাপ্যতা জানতে চাই।')) : (d.waMsg || ((d.name||'')+' - please contact us for price and availability.'));
     document.getElementById('pm-wa').href='https://wa.me/{{ whatsapp }}?text='+encodeURIComponent(msg);
     const modal=document.getElementById('prod-modal');
     modal.style.display='flex';

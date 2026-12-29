@@ -39,13 +39,14 @@
     <h2 style="color:var(--rust);"><i class="fas fa-clock" style="margin-right:8px;"></i>Pending Approval ({{ pending|length }})</h2>
     <div class="admin-table-wrap">
       <table class="admin-table">
-        <thead><tr><th>Name</th><th>Location</th><th>Rating</th><th>Review</th><th>Date</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Name</th><th>Location</th><th>Product</th><th>Rating</th><th>Review</th><th>Date</th><th>Actions</th></tr></thead>
         <tbody>
           {% for r in pending %}
           <tr>
             <td><strong>{{ r.reviewer_name }}</strong></td>
             <td style="font-size:.78rem;color:var(--tlt);">{{ r.reviewer_location or '—' }}</td>
-            <td>{% for i in range(r.rating) %}⭐{% endfor %}</td>
+            <td style="font-size:.78rem;">{{ r.product_name or '—' }}</td>
+            <td>{% for i in range(r.rating or 0) %}⭐{% endfor %}</td>
             <td style="max-width:300px;font-size:.82rem;font-style:italic;">"{{ r.review_text[:120] }}{% if r.review_text|length > 120 %}…{% endif %}"</td>
             <td style="font-size:.76rem;color:var(--tlt);">{{ r.created_at.strftime('%d %b %Y') }}</td>
             <td style="white-space:nowrap;">
@@ -78,13 +79,14 @@
     <h2><i class="fas fa-star" style="color:var(--gold);margin-right:8px;"></i>Approved Reviews ({{ approved|length }})</h2>
     <div class="admin-table-wrap">
       <table class="admin-table">
-        <thead><tr><th>Name</th><th>Location</th><th>Rating</th><th>Review</th><th>Date</th><th>Delete</th></tr></thead>
+        <thead><tr><th>Name</th><th>Location</th><th>Product</th><th>Rating</th><th>Review</th><th>Date</th><th>Delete</th></tr></thead>
         <tbody>
           {% for r in approved %}
           <tr>
             <td><strong>{{ r.reviewer_name }}</strong></td>
             <td style="font-size:.78rem;color:var(--tlt);">{{ r.reviewer_location or '—' }}</td>
-            <td>{% for i in range(r.rating) %}⭐{% endfor %}</td>
+            <td style="font-size:.78rem;">{{ r.product_name or '—' }}</td>
+            <td>{% for i in range(r.rating or 0) %}⭐{% endfor %}</td>
             <td style="max-width:300px;font-size:.82rem;font-style:italic;">"{{ r.review_text[:120] }}{% if r.review_text|length > 120 %}…{% endif %}"</td>
             <td style="font-size:.76rem;color:var(--tlt);">{{ r.created_at.strftime('%d %b %Y') }}</td>
             <td>
@@ -97,7 +99,7 @@
             </td>
           </tr>
           {% else %}
-          <tr><td colspan="6" style="text-align:center;padding:30px;color:var(--tlt);">No approved reviews yet.</td></tr>
+          <tr><td colspan="7" style="text-align:center;padding:30px;color:var(--tlt);">No approved reviews yet.</td></tr>
           {% endfor %}
         </tbody>
       </table>

@@ -4,47 +4,47 @@
 {% block content %}
 <section class="page-hero">
   <div class="ph-inner">
-    <span class="sec-label">Products</span>
-    <h1>Generators & Shallow Machines</h1>
-    <p>Complete generator sets, shallow machines (শ্যালো মেশিন/Selo) for paddy irrigation, and alternators.</p>
+    <span class="sec-label" data-en="Products" data-bn="পণ্য">Products</span>
+    <h1 data-en="Generators & Shallow Machines" data-bn="জেনারেটর ও শ্যালো মেশিন">Generators & Shallow Machines</h1>
+    <p data-en="Explore generator sets, shallow irrigation machines and alternators listed by the store. Confirm power rating, phase, engine and availability before ordering." data-bn="দোকানে তালিকাভুক্ত জেনারেটর সেট, সেচের শ্যালো মেশিন ও অল্টারনেটর দেখুন। অর্ডারের আগে ক্ষমতা, ফেজ, ইঞ্জিন ও প্রাপ্যতা নিশ্চিত করুন।">Explore generator sets, shallow irrigation machines and alternators listed by the store. Confirm power rating, phase, engine and availability before ordering.</p>
   </div>
 </section>
-<div class="breadcrumb"><div class="bc-wrap"><a href="{{ url_for('index') }}">Home</a><span>&rsaquo;</span><span>Generators & Power</span></div></div>
+<div class="breadcrumb"><div class="bc-wrap"><a href="{{ url_for('index') }}" data-en="Home" data-bn="হোম">Home</a><span>&rsaquo;</span><span data-en="Generators & Power" data-bn="জেনারেটর ও বিদ্যুৎ">Generators & Power</span></div></div>
 <section class="section"><div class="container">
     <div class="sub-tabs">
-      <button class="sub-tab active" onclick="switchTab(this,'panel-gen')">⚡ Diesel Generators</button>
-      <button class="sub-tab" onclick="switchTab(this,'panel-shallow')">💧 Shallow Machines (সেলো)</button>
-      <button class="sub-tab" onclick="switchTab(this,'panel-alt')">🔌 Alternators</button>
+      <button class="sub-tab active" onclick="switchTab(this,'panel-gen')">⚡ <span data-en="Diesel Generators" data-bn="ডিজেল জেনারেটর">Diesel Generators</span></button>
+      <button class="sub-tab" onclick="switchTab(this,'panel-shallow')">💧 <span data-en="Shallow Machines" data-bn="শ্যালো মেশিন">Shallow Machines</span></button>
+      <button class="sub-tab" onclick="switchTab(this,'panel-alt')">🔌 <span data-en="Alternators" data-bn="অল্টারনেটর">Alternators</span></button>
     </div>
     {% set gen_kw = ['Generator','generator'] %}
     {% set shallow_kw = ['Shallow','shallow','সেলো'] %}
     {% set alt_kw = ['Alternator','alternator'] %}
     <div id="panel-gen" class="sub-panel active">
-      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);">Diesel Generators (জেনারেটর)</h2></div>
+      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);" data-en="Diesel Generators" data-bn="ডিজেল জেনারেটর">Diesel Generators</h2></div>
       <div class="prod-grid">
-        {% for p in products if 'Generator' in p.name or 'generator' in p.name %}{% include "_product_card.html" %}{% else %}<p style="color:var(--tlt);padding:20px;">No generators found.</p>{% endfor %}
+        {% for p in products if 'Generator' in p.name or 'generator' in p.name %}{% include "_product_card.html" %}{% else %}<p class="category-empty" data-en="No generators are listed yet." data-bn="এখনো কোনো জেনারেটর তালিকাভুক্ত নেই।">No generators are listed yet.</p>{% endfor %}
       </div>
     </div>
     <div id="panel-shallow" class="sub-panel">
-      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);">Shallow Machines (শ্যালো মেশিন)</h2></div>
+      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);" data-en="Shallow Machines" data-bn="শ্যালো মেশিন">Shallow Machines</h2></div>
       <div class="prod-grid">
-        {% for p in products if 'Shallow' in p.name or 'shallow' in p.name or 'সেলো' in p.name %}{% include "_product_card.html" %}{% else %}<p style="color:var(--tlt);padding:20px;">No shallow machines found.</p>{% endfor %}
+        {% for p in products if 'Shallow' in p.name or 'shallow' in p.name or 'সেলো' in p.name %}{% include "_product_card.html" %}{% else %}<p class="category-empty" data-en="No shallow machines are listed yet." data-bn="এখনো কোনো শ্যালো মেশিন তালিকাভুক্ত নেই।">No shallow machines are listed yet.</p>{% endfor %}
       </div>
     </div>
     <div id="panel-alt" class="sub-panel">
-      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);">Alternators</h2></div>
+      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);" data-en="Alternators" data-bn="অল্টারনেটর">Alternators</h2></div>
       <div class="prod-grid">
-        {% for p in products if 'Alternator' in p.name or 'alternator' in p.name %}{% include "_product_card.html" %}{% else %}<p style="color:var(--tlt);padding:20px;">No alternators found.</p>{% endfor %}
+        {% for p in products if 'Alternator' in p.name or 'alternator' in p.name %}{% include "_product_card.html" %}{% else %}<p class="category-empty" data-en="No alternators are listed yet." data-bn="এখনো কোনো অল্টারনেটর তালিকাভুক্ত নেই।">No alternators are listed yet.</p>{% endfor %}
       </div>
     </div>
 </div></section>
 <section style="background:var(--g1);padding:38px 20px;text-align:center;">
   <div class="container">
-    <h2 style="font-family:var(--fh);color:#fff;margin-bottom:9px;">Have a question about any product?</h2>
-    <p style="color:rgba(255,255,255,.75);margin-bottom:20px;">Chat with us on WhatsApp for price, stock and delivery details.</p>
+    <h2 style="font-family:var(--fh);color:#fff;margin-bottom:9px;" data-en="Have a question about any product?" data-bn="কোনো পণ্য সম্পর্কে প্রশ্ন আছে?">Have a question about any product?</h2>
+    <p style="color:rgba(255,255,255,.75);margin-bottom:20px;" data-en="Contact us on WhatsApp to confirm availability, price and delivery details." data-bn="প্রাপ্যতা, মূল্য ও ডেলিভারির তথ্য নিশ্চিত করতে WhatsApp-এ যোগাযোগ করুন।">Contact us on WhatsApp to confirm availability, price and delivery details.</p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <a href="https://wa.me/{{ whatsapp }}?text=জেনারেটর+বা+সেলো+মেশিন+সম্পর্কে+দাম+জানতে+চাই।" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
-      <a href="tel:{{ phone }}" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+      <a href="https://wa.me/{{ whatsapp }}?text=জেনারেটর+বা+সেলো+মেশিন+সম্পর্কে+দাম+জানতে+চাই।" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span data-en="WhatsApp Us" data-bn="WhatsApp করুন">WhatsApp Us</span></a>
+      <a href="tel:{{ phone }}" class="btn btn-primary"><i class="fas fa-phone"></i> <span data-en="Call Now" data-bn="এখনই কল করুন">Call Now</span></a>
     </div>
   </div>
 </section>

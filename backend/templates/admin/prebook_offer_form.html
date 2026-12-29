@@ -18,8 +18,16 @@
             <input type="text" name="product_name" required value="{{ offer.product_name if offer else '' }}" placeholder="e.g. Changchai ZS1110 Diesel Engine"/>
           </div>
           <div class="form-group">
+            <label>Product Name in Bangla (optional)</label>
+            <input type="text" name="product_name_bn" lang="bn" value="{{ offer.product_name_bn if offer else '' }}" placeholder="পণ্যের বাংলা নাম"/>
+          </div>
+          <div class="form-group">
             <label>Brand</label>
             <input type="text" name="product_brand" value="{{ offer.product_brand if offer else '' }}" placeholder="e.g. Changchai"/>
+          </div>
+          <div class="form-group">
+            <label>Brand in Bangla (optional)</label>
+            <input type="text" name="product_brand_bn" lang="bn" value="{{ offer.product_brand_bn if offer else '' }}" placeholder="ব্র্যান্ডের বাংলা নাম"/>
           </div>
           <div class="form-group">
             <label>Model</label>
@@ -46,16 +54,28 @@
             <input type="text" name="deposit_required" value="{{ offer.deposit_required if offer else '' }}" placeholder="e.g. ৳500 deposit"/>
           </div>
           <div class="form-group">
-            <label>Offer Valid Until / Deadline</label>
-            <input type="text" name="offer_deadline" value="{{ offer.offer_deadline if offer else '' }}" placeholder="e.g. Valid until 31 Dec 2024"/>
+            <label>Offer Valid Until / Deadline (English)</label>
+            <input type="text" name="offer_deadline" maxlength="100" value="{{ offer.offer_deadline if offer else '' }}" placeholder="e.g. Valid until 31 Dec 2024"/>
+          </div>
+          <div class="form-group">
+            <label>Offer Deadline (বাংলা, optional)</label>
+            <input type="text" name="offer_deadline_bn" maxlength="160" lang="bn" value="{{ offer.offer_deadline_bn if offer else '' }}" placeholder="যেমন: ৩১ ডিসেম্বর পর্যন্ত"/>
           </div>
           <div class="form-group full">
-            <label>Why Will Price Increase?</label>
-            <input type="text" name="reason" value="{{ offer.reason if offer else '' }}" placeholder="e.g. Dollar rate increase expected, seasonal demand"/>
+            <label>Offer context / reason (English)</label>
+            <input type="text" name="reason" maxlength="2000" value="{{ offer.reason if offer else '' }}" placeholder="e.g. Supplier announcement or seasonal demand; avoid unverified claims"/>
           </div>
           <div class="form-group full">
-            <label>Product Description</label>
+            <label>Offer context / reason (বাংলা, optional)</label>
+            <input type="text" name="reason_bn" maxlength="2000" lang="bn" value="{{ offer.reason_bn if offer else '' }}" placeholder="অফারের কারণ বা প্রেক্ষাপট বাংলায় লিখুন"/>
+          </div>
+          <div class="form-group full">
+            <label>Product Description (English)</label>
             <textarea name="description" rows="3" placeholder="Short description of the product...">{{ offer.description if offer else '' }}</textarea>
+          </div>
+          <div class="form-group full">
+            <label>Product Description (বাংলা, optional)</label>
+            <textarea name="description_bn" rows="3" lang="bn" placeholder="পণ্যের বিবরণ বাংলায় লিখুন">{{ offer.description_bn if offer else '' }}</textarea>
           </div>
           <div class="form-group">
             <label>Product Image URL (optional)</label>

@@ -13,6 +13,9 @@
   const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
   const history = [];
   let busy = false;
+  let cooldownUntil = 0;
+  let cooldownTimer = null;
+  const sendButton = chatForm.querySelector('button[type="submit"]');
 
   const addMessage = (text, role = 'bot', sources = []) => {
     const node = document.createElement('div');
@@ -52,6 +55,13 @@
     event.preventDefault();
     const message = chatInput.value.trim();
     if (!message || busy) return;
+    if (Date.now() < cooldownUntil) {
+      const waitSeconds = Math.ceil((cooldownUntil - Date.now()) / 1000);
+      addMessage(document.documentElement.lang === 'bn'
+        ? `অনুগ্রহ করে আরও ${waitSeconds} সেকেন্ড অপেক্ষা করুন, তারপর আবার চেষ্টা করুন।`
+        : `Please wait ${waitSeconds} more seconds before trying again.`);
+      return;
+    }
     if (root.dataset.enabled !== 'true') {
       addMessage('The assistant is being configured. Please call/WhatsApp +880 1921-515615 or use Send Query.');
       return;
@@ -59,28 +69,60 @@
     addMessage(message, 'user');
     chatInput.value = '';
     busy = true;
-    const sendButton = chatForm.querySelector('button[type="submit"]');
     if (sendButton) sendButton.disabled = true;
-    const pending = addMessage('একটু অপেক্ষা করুন… / Please wait…', 'bot');
+    const pending = addMessage('আপনার প্রশ্নটি বুঝে নিচ্ছি… / Checking the product details…', 'bot');
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 19000);
       const response = await fetch('/api/assistant/chat', {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
         credentials: 'same-origin',
-        body: JSON.stringify({message, history: history.slice(-6)})
-      });
+        signal: controller.signal,
+        body: JSON.stringify({message, history: history.slice(-6), language: document.documentElement.lang || 'en'})
+      }).finally(() => clearTimeout(timeoutId));
       const data = await response.json().catch(() => ({}));
       pending.remove();
-      if (!response.ok) throw new Error(data.error || 'The assistant is temporarily unavailable. Please contact the shop.');
+      if (!response.ok) {
+        const failure = new Error(data.error || 'The assistant is temporarily unavailable. Please contact the shop.');
+        failure.reason = data.reason || 'service_unavailable';
+        failure.status = response.status;
+        failure.retryAfterSeconds = Number(response.headers.get('Retry-After') || data.retry_after_seconds || 30);
+        throw failure;
+      }
       addMessage(data.reply, 'bot', data.sources || []);
       history.push({role: 'user', content: message}, {role: 'assistant', content: data.reply});
       while (history.length > 8) history.shift();
     } catch (error) {
       pending.remove();
-      addMessage(error.message || 'The assistant is temporarily unavailable. Call +880 1921-515615.');
+      const isBangla = document.documentElement.lang === 'bn';
+      let messageText;
+      if (error.name === 'AbortError' || error.reason === 'timeout') {
+        messageText = isBangla
+          ? 'উত্তর দিতে বেশি সময় লাগছে। ছোট প্রশ্ন করে আবার চেষ্টা করুন অথবা +880 1921-515615 নম্বরে যোগাযোগ করুন।'
+          : 'The response took too long. Please try a shorter question or contact +880 1921-515615.';
+      } else if (error.reason === 'ai_quota') {
+        messageText = isBangla
+          ? 'এআই সেবার ব্যবহারের সীমা বা বিলিং সীমা শেষ হয়েছে। অনুগ্রহ করে +880 1921-515615 নম্বরে কল/WhatsApp করুন অথবা জিজ্ঞাসা ফর্ম পাঠান।'
+          : 'The AI service account has reached a usage or billing limit. Please call/WhatsApp +880 1921-515615 or use the Send Query form.';
+      } else if (error.reason === 'rate_limited' || error.status === 429) {
+        const waitSeconds = Math.max(5, Math.min(300, Number(error.retryAfterSeconds) || 30));
+        cooldownUntil = Date.now() + waitSeconds * 1000;
+        if (sendButton) sendButton.disabled = true;
+        if (cooldownTimer) clearTimeout(cooldownTimer);
+        cooldownTimer = setTimeout(() => { if (!busy && sendButton) sendButton.disabled = false; }, waitSeconds * 1000);
+        messageText = isBangla
+          ? `একসাথে অনেক অনুরোধ এসেছে। অনুগ্রহ করে ${waitSeconds} সেকেন্ড পরে আবার চেষ্টা করুন।`
+          : `Our assistant is receiving too many requests. Please try again in ${waitSeconds} seconds.`;
+      } else {
+        messageText = isBangla
+          ? 'এআই সহকারী এখন সাময়িকভাবে ব্যবহার করা যাচ্ছে না। অনুগ্রহ করে +880 1921-515615 নম্বরে যোগাযোগ করুন বা জিজ্ঞাসা ফর্ম পাঠান।'
+          : 'The assistant is temporarily unavailable. Please call/WhatsApp +880 1921-515615 or use the Send Query form.';
+      }
+      addMessage(messageText);
     } finally {
       busy = false;
-      if (sendButton) sendButton.disabled = false;
+      if (sendButton) sendButton.disabled = Date.now() < cooldownUntil;
       chatInput.focus();
     }
   });

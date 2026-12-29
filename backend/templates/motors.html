@@ -1,63 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Motors & Water Pumps – LEO, Gazi, ACI, Marquis | Sotota Machineries Jamalpur{% endblock %}
-{% block meta_desc %}Buy LEO, Gazi, ACI, Marquis, Walton jet pumps and electric motors in Jamalpur.{% endblock %}
+{% block title %}Motors & Water Pumps – Sotota Machineries Jamalpur{% endblock %}
+{% block meta_desc %}Explore jet pumps, centrifugal pumps, submersible pumps and electric motors. Contact Sotota Machineries to verify availability and specifications.{% endblock %}
 {% block content %}
-<section class="page-hero">
-  <div class="ph-inner">
-    <span class="sec-label">Products</span>
-    <h1>Motors & Water Pumps</h1>
-    <p>Jet Pumps, Centrifugal, Submersible & Electric Motors from LEO, Gazi, ACI, Marquis, Walton, Shimge, Pedrollo.</p>
-  </div>
-</section>
-<div class="breadcrumb"><div class="bc-wrap"><a href="{{ url_for('index') }}">Home</a><span>&rsaquo;</span><span>Motors & Pumps</span></div></div>
-<section class="section"><div class="container">
-    <div class="sub-tabs">
-      <button class="sub-tab active" onclick="switchTab(this,'panel-jet')">💧 Jet Pumps</button>
-      <button class="sub-tab" onclick="switchTab(this,'panel-centrifugal')">⚙️ Centrifugal Pumps</button>
-      <button class="sub-tab" onclick="switchTab(this,'panel-sub')">🔽 Submersible</button>
-      <button class="sub-tab" onclick="switchTab(this,'panel-electric')">⚡ Electric Motors</button>
-    </div>
-    {% set jet_brands = ['Gazi','LEO Pump','ACI Motors','Marquis','Walton','Shimge','XPART','D.Swan','Pedrollo'] %}
-    {% set cent_keywords = ['Centrifugal','centrifugal','3HP','Centrifuge'] %}
-    {% set sub_keywords = ['Submersible','submersible'] %}
-    {% set elec_keywords = ['Motor','motor','Electric','electric'] %}
-    <div id="panel-jet" class="sub-panel active">
-      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);">Jet Pumps (জেট পাম্প)</h2><p>Gazi, LEO, ACI, Marquis, Walton, Shimge, XPART, D.Swan, Pedrollo</p></div>
-      <div class="prod-grid">
-        {% for p in products if 'Jet' in p.name or 'jet' in p.name %}{% include "_product_card.html" %}{% else %}<p style="color:var(--tlt);padding:20px;">No jet pumps found.</p>{% endfor %}
-      </div>
-    </div>
-    <div id="panel-centrifugal" class="sub-panel">
-      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);">Centrifugal Pumps</h2></div>
-      <div class="prod-grid">
-        {% for p in products if 'Centrifugal' in p.name or 'centrifugal' in p.name %}{% include "_product_card.html" %}{% else %}<p style="color:var(--tlt);padding:20px;">No centrifugal pumps found.</p>{% endfor %}
-      </div>
-    </div>
-    <div id="panel-sub" class="sub-panel">
-      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);">Submersible Pumps</h2></div>
-      <div class="prod-grid">
-        {% for p in products if 'Submersible' in p.name or 'submersible' in p.name %}{% include "_product_card.html" %}{% else %}<p style="color:var(--tlt);padding:20px;">No submersible pumps found.</p>{% endfor %}
-      </div>
-    </div>
-    <div id="panel-electric" class="sub-panel">
-      <div class="sec-head" style="margin-bottom:20px;"><h2 style="font-size:1.45rem;color:var(--g1);">Electric Motors</h2></div>
-      <div class="prod-grid">
-        {% for p in products if 'Motor' in p.name and 'Diesel' not in p.name %}{% include "_product_card.html" %}{% else %}<p style="color:var(--tlt);padding:20px;">No electric motors found.</p>{% endfor %}
-      </div>
-    </div>
+<section class="page-hero"><div class="ph-inner"><span class="sec-label" data-en="PRODUCTS" data-bn="পণ্য">PRODUCTS</span><h1 data-en="Motors & Water Pumps" data-bn="মোটর ও পানির পাম্প">Motors & Water Pumps</h1><p data-en="Browse pump and motor groups for agricultural irrigation, domestic water supply and other applications. Final sizing must be checked against the water source, head, flow and power supply." data-bn="কৃষি সেচ, বাসাবাড়ির পানি সরবরাহ ও অন্যান্য ব্যবহারের জন্য পাম্প ও মোটর বিভাগ দেখুন। পানির উৎস, হেড, প্রবাহ এবং বিদ্যুৎ সরবরাহ অনুযায়ী সঠিক সাইজ নিশ্চিত করুন।">Browse pump and motor groups for agricultural irrigation, domestic water supply and other applications. Final sizing must be checked against the water source, head, flow and power supply.</p></div></section>
+<div class="breadcrumb"><div class="bc-wrap"><a href="{{ url_for('index') }}" data-en="Home" data-bn="হোম">Home</a><span>›</span><span data-en="Motors & Pumps" data-bn="মোটর ও পাম্প">Motors & Pumps</span></div></div>
+<section class="section"><div class="container"><div class="brand-reference"><strong data-en="Common pump and motor brands customers may enquire about" data-bn="যেসব পাম্প ও মোটর ব্র্যান্ড সম্পর্কে জানতে চাইতে পারেন">Common pump and motor brands customers may enquire about</strong><p>RFL · LEO Pump · Gazi · ACI · Marquis · Walton · Shimge · XPART · D.Swan · Pedrollo</p><small data-en="Brand names are reference examples only. They do not confirm current stock. Pedrollo is handled by pre-order only; ask the shop to confirm other brands and models." data-bn="ব্র্যান্ডের নামগুলো শুধু পরিচিতির জন্য; এগুলো বর্তমান স্টকের নিশ্চয়তা নয়। Pedrollo শুধু প্রি-অর্ডারে নেওয়া হয়; অন্যান্য ব্র্যান্ড ও মডেল দোকানে নিশ্চিত করুন।">Brand names are reference examples only. They do not confirm current stock. Pedrollo is handled by pre-order only; ask the shop to confirm other brands and models.</small></div>
+<div class="catalog-jump-links">{% for sc in subcategories %}<a href="#group-{{ sc.id }}">{{ sc.icon or '•' }} <span data-en="{{ sc.name|e }}" data-bn="{{ (sc.name_bn or sc.name)|e }}">{{ sc.name }}</span></a>{% endfor %}</div>
+{% for sc in subcategories %}<section class="catalog-group" id="group-{{ sc.id }}"><header class="catalog-group-head"><div class="catalog-group-icon">{{ sc.icon or '🔧' }}</div><div><h2><span data-en="{{ sc.name|e }}" data-bn="{{ (sc.name_bn or sc.name)|e }}">{{ sc.name }}</span></h2><p data-en="{{ (sc.specification_template or 'Share your application, water source/depth, required flow, head and power supply so the team can help shortlist a suitable option.')|e }}" data-bn="{{ (sc.specification_template_bn or 'উপযুক্ত পাম্প বা মোটর বাছাইয়ে ব্যবহারের ধরন, পানির উৎস/গভীরতা, প্রবাহ, হেড ও বিদ্যুৎ সরবরাহের তথ্য দিন।')|e }}">{{ sc.specification_template or 'Share your application, water source/depth, required flow, head and power supply so the team can help shortlist a suitable option.' }}</p></div></header><div class="prod-grid">{% for p in products if p.subcategory_id == sc.id %}{% include "_product_card.html" %}{% else %}<div class="category-empty"><strong data-en="No products listed in this section yet" data-bn="এই বিভাগে এখনো কোনো পণ্য তালিকাভুক্ত নেই">No products listed in this section yet</strong><span data-en="Send your requirements to check possible models and availability." data-bn="সম্ভাব্য মডেল ও প্রাপ্যতা জানতে আপনার চাহিদা পাঠান।">Send your requirements to check possible models and availability.</span></div>{% endfor %}</div></section>{% endfor %}
+{% set unassigned = products|selectattr('subcategory_id', 'none')|list %}{% if unassigned %}<section class="catalog-group"><header class="catalog-group-head"><h2 data-en="Other motors and pumps" data-bn="অন্যান্য মোটর ও পাম্প">Other motors and pumps</h2></header><div class="prod-grid">{% for p in unassigned %}{% include "_product_card.html" %}{% endfor %}</div></section>{% endif %}
 </div></section>
-<section style="background:var(--g1);padding:38px 20px;text-align:center;">
-  <div class="container">
-    <h2 style="font-family:var(--fh);color:#fff;margin-bottom:9px;">Have a question about any product?</h2>
-    <p style="color:rgba(255,255,255,.75);margin-bottom:20px;">Chat with us on WhatsApp for price, stock and delivery details.</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <a href="https://wa.me/{{ whatsapp }}?text=পাম্প+বা+মোটর+সম্পর্কে+দাম+জানতে+চাই।" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
-      <a href="tel:{{ phone }}" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
-    </div>
-  </div>
-</section>
-{% endblock %}
-
-{% block extra_js %}
-{% include "_product_popup_js.html" %}
-{% endblock %}
+<section class="category-contact-cta"><div class="container"><div><h2 data-en="Need help choosing the right product?" data-bn="সঠিক পণ্য বেছে নিতে সাহায্য চান?">Need help choosing the right product?</h2><p data-en="Share the product type, use case, specification and delivery district. Our team will confirm availability and delivery options." data-bn="পণ্যের ধরন, ব্যবহার, স্পেসিফিকেশন এবং ডেলিভারির জেলা জানান। আমাদের টিম স্টক ও ডেলিভারির সুযোগ নিশ্চিত করবে।">Share the product type, use case, specification and delivery district. Our team will confirm availability and delivery options.</p></div><div class="category-cta-actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/{{ whatsapp }}"><i class="fab fa-whatsapp"></i> <span data-en="WhatsApp" data-bn="হোয়াটসঅ্যাপ">WhatsApp</span></a><a class="btn btn-green" href="{{ url_for('send_query') }}" data-en="Send Query" data-bn="জিজ্ঞাসা পাঠান">Send Query</a></div></div></section>
+{% endblock %}{% block extra_js %}{% include "_product_popup_js.html" %}{% endblock %}

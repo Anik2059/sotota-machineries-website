@@ -3,26 +3,26 @@
 {% block meta_desc %}Send M/s Sotota Machineries a product or machinery inquiry. Ask about pumps, diesel engines, generators, pipes and delivery in Bangladesh.{% endblock %}
 {% block content %}
 <section class="page-hero" style="padding:48px 20px;text-align:center;background:linear-gradient(120deg,#103b28,#1b6540);color:#fff">
-  <h1>Send a Product Query</h1><p>Tell us what you need. Our Jamalpur team will contact you.</p>
+  <h1 data-en="Send a Product Query" data-bn="পণ্য সম্পর্কে জিজ্ঞাসা পাঠান">Send a Product Query</h1><p data-en="Tell us what you need. Our Jamalpur team will contact you." data-bn="আপনার কী প্রয়োজন তা জানান। জামালপুরের আমাদের টিম যোগাযোগ করবে।">Tell us what you need. Our Jamalpur team will contact you.</p>
 </section>
 <section style="max-width:880px;margin:36px auto;padding:0 18px">
   <div class="admin-form" style="box-shadow:0 6px 25px rgba(0,0,0,.06)">
-    <h2>Inquiry Form / পণ্যের তথ্য জানতে</h2>
+    <h2 data-en="Inquiry Form" data-bn="পণ্যের তথ্য জানতে ফর্ম">Inquiry Form / পণ্যের তথ্য জানতে</h2>
     <form method="POST" action="{{ url_for('send_query') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <div class="form-honey" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="form-grid">
-        <div class="form-group"><label>Your name *</label><input name="customer_name" maxlength="150" required autocomplete="name"></div>
-        <div class="form-group"><label>Phone / WhatsApp *</label><input name="phone" type="tel" maxlength="25" required autocomplete="tel" placeholder="01XXXXXXXXX"></div>
-        <div class="form-group"><label>District / Location</label><input name="location" maxlength="150" placeholder="Jamalpur, Sherpur, Mymensingh..."></div>
-        <div class="form-group"><label>Inquiry type</label><select name="order_type"><option value="information">Product information</option><option value="callback">Request a callback</option><option value="prebook">Pre-book</option><option value="preorder">Pre-order</option><option value="bulk">Bulk / custom requirement</option><option value="service">Service / after-sales</option></select></div>
-        <div class="form-group full"><label>Product / machine needed *</label><input name="requested_products" maxlength="1000" required placeholder="e.g. 2 HP irrigation pump, diesel engine, 2 inch delivery pipe"></div>
-        <div class="form-group"><label>Preferred language</label><select name="language"><option value="en">English</option><option value="bn">বাংলা</option><option value="banglish">Banglish</option></select></div>
-        <div class="form-group full"><label>More details</label><textarea name="conversation_summary" rows="5" maxlength="4000" placeholder="Mention land size, water depth, power supply, pipe size, quantity, delivery area or questions."></textarea></div>
+        <div class="form-group"><label data-en="Your name *" data-bn="আপনার নাম *">Your name *</label><input name="customer_name" maxlength="150" required autocomplete="name"></div>
+        <div class="form-group"><label data-en="Phone / WhatsApp *" data-bn="ফোন / WhatsApp *">Phone / WhatsApp *</label><input name="phone" type="tel" maxlength="25" required autocomplete="tel" placeholder="01XXXXXXXXX" data-placeholder-en="01XXXXXXXXX" data-placeholder-bn="01XXXXXXXXX"></div>
+        <div class="form-group"><label data-en="District / Location" data-bn="জেলা / অবস্থান">District / Location</label><input name="location" maxlength="150" placeholder="Jamalpur, Sherpur, Mymensingh..." data-placeholder-en="Jamalpur, Sherpur, Mymensingh..." data-placeholder-bn="জামালপুর, শেরপুর, ময়মনসিংহ..."></div>
+        <div class="form-group"><label data-en="Inquiry type" data-bn="জিজ্ঞাসার ধরন">Inquiry type</label><select name="order_type"><option value="information" data-en="Product information" data-bn="পণ্যের তথ্য">Product information</option><option value="callback" data-en="Request a callback" data-bn="ফোনে যোগাযোগের অনুরোধ">Request a callback</option><option value="prebook" data-en="Pre-book" data-bn="প্রি-বুক">Pre-book</option><option value="preorder" data-en="Pre-order" data-bn="প্রি-অর্ডার">Pre-order</option><option value="bulk" data-en="Bulk / custom requirement" data-bn="বাল্ক / বিশেষ চাহিদা">Bulk / custom requirement</option><option value="service" data-en="Service / after-sales" data-bn="সার্ভিস / বিক্রয়োত্তর সহায়তা">Service / after-sales</option></select></div>
+        <div class="form-group full"><label data-en="Product / machine needed *" data-bn="প্রয়োজনীয় পণ্য / মেশিন *">Product / machine needed *</label><input name="requested_products" maxlength="1000" required placeholder="e.g. 2 HP irrigation pump, diesel engine, 2 inch delivery pipe" data-placeholder-en="e.g. 2 HP irrigation pump, diesel engine, 2 inch delivery pipe" data-placeholder-bn="যেমন: ২ এইচপি সেচ পাম্প, ডিজেল ইঞ্জিন, ২ ইঞ্চি ডেলিভারি পাইপ"></div>
+        <div class="form-group"><label data-en="Preferred language" data-bn="পছন্দের ভাষা">Preferred language</label><select name="language"><option value="en" data-en="English" data-bn="ইংরেজি">English</option><option value="bn">বাংলা</option><option value="banglish" data-en="Banglish" data-bn="বাংলিশ">Banglish</option></select></div>
+        <div class="form-group full"><label data-en="More details" data-bn="অতিরিক্ত তথ্য">More details</label><textarea name="conversation_summary" rows="5" maxlength="4000" placeholder="Mention land size, water depth, power supply, pipe size, quantity, delivery area or questions." data-placeholder-en="Mention land size, water depth, power supply, pipe size, quantity, delivery area or questions." data-placeholder-bn="জমির পরিমাণ, পানির গভীরতা, বিদ্যুৎ, পাইপের সাইজ, পরিমাণ, ডেলিভারির এলাকা বা প্রশ্ন লিখুন।"></textarea></div>
       </div>
-      <button type="submit" class="btn btn-green" style="margin-top:16px">Send Query / পাঠান</button>
+      <button type="submit" class="btn btn-green" style="margin-top:16px"><span data-en="Send Query" data-bn="জিজ্ঞাসা পাঠান">Send Query</span></button>
     </form>
   </div>
-  <p style="text-align:center;margin-top:20px">Need an immediate answer? <a href="tel:+8801921515615">Call +880 1921-515615</a> or <a href="https://wa.me/8801921515615" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+  <p style="text-align:center;margin-top:20px"><span data-en="Need an immediate answer?" data-bn="দ্রুত উত্তর দরকার?">Need an immediate answer?</span> <a href="tel:+8801921515615" data-en="Call +880 1921-515615" data-bn="কল করুন +৮৮০ ১৯২১-৫১৫৬১৫">Call +880 1921-515615</a> or <a href="https://wa.me/8801921515615" target="_blank" rel="noopener" data-en="WhatsApp us" data-bn="WhatsApp-এ যোগাযোগ করুন">WhatsApp us</a>.</p>
 </section>
 {% endblock %}

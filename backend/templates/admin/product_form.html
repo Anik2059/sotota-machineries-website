@@ -47,16 +47,26 @@
 
         <!-- Name -->
         <div class="form-group full">
-          <label>Product Name *</label>
+          <label>Product Name (English) *</label>
           <input type="text" name="name" required value="{{ product.name if product else '' }}"
                  placeholder="e.g. Changchai ZS1110 Diesel Engine"/>
         </div>
 
+        <div class="form-group full">
+          <label>Product Name in Bangla (optional)</label>
+          <input type="text" name="name_bn" value="{{ product.name_bn or '' if product else '' }}" placeholder="পণ্যের বাংলা নাম" lang="bn"/>
+          <small>Customers who select বাংলা will see this version when it is provided.</small>
+        </div>
+
         <!-- Brand -->
         <div class="form-group">
-          <label>Brand *</label>
+          <label>Brand (English) *</label>
           <input type="text" name="brand" required value="{{ product.brand if product else '' }}"
                  placeholder="e.g. Changchai, LEO Pump, ACI Motors"/>
+        </div>
+        <div class="form-group">
+          <label>Brand in Bangla (optional)</label>
+          <input type="text" name="brand_bn" value="{{ product.brand_bn or '' if product else '' }}" placeholder="ব্র্যান্ডের বাংলা নাম" lang="bn"/>
         </div>
 
         <!-- Model -->
@@ -137,9 +147,14 @@
 
         <!-- Description -->
         <div class="form-group full">
-          <label>Product Description *</label>
+          <label>Product Description (English) *</label>
           <textarea name="description" rows="4" required
                     placeholder="Describe the product — key specs, use case, and why customers should buy it...">{{ product.description if product else '' }}</textarea>
+        </div>
+        <div class="form-group full">
+          <label>Product Description (Bangla, optional)</label>
+          <textarea name="description_bn" rows="4" lang="bn" placeholder="পণ্যের বিবরণ বাংলায় লিখুন...">{{ product.description_bn or '' if product else '' }}</textarea>
+          <small>For a complete bilingual catalogue, provide a Bangla name and description for each product.</small>
         </div>
 
         <!-- Image Upload -->

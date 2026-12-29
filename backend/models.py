@@ -83,16 +83,21 @@ class PreBookOffer(db.Model):
 
     id              = db.Column(db.Integer,     primary_key=True)
     product_name    = db.Column(db.String(250), nullable=False)
+    product_name_bn = db.Column(db.String(250))
     product_brand   = db.Column(db.String(100))
+    product_brand_bn = db.Column(db.String(100))
     product_model   = db.Column(db.String(100))
     category        = db.Column(db.String(100))
     description     = db.Column(db.Text)
+    description_bn  = db.Column(db.Text)
     current_price   = db.Column(db.String(100))   # today's price
     expected_price  = db.Column(db.String(100))   # expected future price
     image_url       = db.Column(db.Text)
     image_file      = db.Column(db.String(200))
     offer_deadline  = db.Column(db.String(100))   # e.g. "Valid until 31 Dec 2024"
+    offer_deadline_bn = db.Column(db.String(160))
     reason          = db.Column(db.Text)           # why price will increase
+    reason_bn       = db.Column(db.Text)
     deposit_required= db.Column(db.String(100))   # e.g. "৳500 deposit"
     is_active       = db.Column(db.Boolean,       default=True)
     sort_order      = db.Column(db.Integer,       default=0)
@@ -149,9 +154,11 @@ class Category(db.Model):
 
     id          = db.Column(db.Integer,     primary_key=True)
     name        = db.Column(db.String(120), nullable=False)
+    name_bn     = db.Column(db.String(120))
     slug        = db.Column(db.String(120), nullable=False, unique=True)
     icon        = db.Column(db.String(10))
     description = db.Column(db.Text)
+    description_bn = db.Column(db.Text)
     page_file   = db.Column(db.String(80))   # e.g. 'machines.html'
     sort_order  = db.Column(db.Integer,     default=0)
     is_active   = db.Column(db.Boolean,     default=True)
@@ -166,6 +173,8 @@ class Category(db.Model):
         return {
             'id':          self.id,
             'name':        self.name,
+            'name_bn':     self.name_bn or self.name,
+            'description_bn': self.description_bn or self.description,
             'slug':        self.slug,
             'icon':        self.icon,
             'description': self.description,
@@ -179,9 +188,12 @@ class Product(db.Model):
     id             = db.Column(db.Integer,     primary_key=True)
     category_id    = db.Column(db.Integer,     db.ForeignKey('categories.id'), nullable=False)
     name           = db.Column(db.String(250), nullable=False)
+    name_bn        = db.Column(db.String(250))
     brand          = db.Column(db.String(100))
+    brand_bn       = db.Column(db.String(100))
     model_no       = db.Column(db.String(100))
     description    = db.Column(db.Text)
+    description_bn = db.Column(db.Text)
     image_url      = db.Column(db.Text)        # external image URL
     image_file     = db.Column(db.String(200)) # uploaded file path
     image_url_2    = db.Column(db.Text)        # extra image 2 (URL)
@@ -248,16 +260,20 @@ class Product(db.Model):
         return {
             'id':          self.id,
             'name':        self.name,
+            'name_bn':     self.name_bn or self.name,
             'brand':       self.brand,
+            'brand_bn':    self.brand_bn or self.brand,
             'model':       self.model_no,
             'description': self.description,
+            'description_bn': self.description_bn or self.description,
             'image':       self.image(),
             'images':      self.all_images(),
             'badge':       self.badge,
             'stock_status': self.stock_status or 'unknown',
             'availability_note': self.availability_note or '',
             'category':    self.category.name if self.category else '',
-            'wa_message':  self.wa_message or f"{self.name} সম্পর্কে দাম ও স্টক জানতে চাই।",
+            'wa_message':  self.wa_message or f"{self.name} - please contact us for price and availability.",
+            'wa_message_bn': f"{self.name_bn or self.name} সম্পর্কে দাম ও প্রাপ্যতা জানতে চাই।",
         }
 
 
@@ -267,6 +283,7 @@ class Review(db.Model):
     id                = db.Column(db.Integer,     primary_key=True)
     reviewer_name     = db.Column(db.String(150), nullable=False)
     reviewer_location = db.Column(db.String(150))
+    product_name      = db.Column(db.String(250))
     rating            = db.Column(db.SmallInteger)
     review_text       = db.Column(db.Text,        nullable=False)
     is_approved       = db.Column(db.Boolean,     default=False)
@@ -279,10 +296,12 @@ class Subcategory(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     category_id = db.Column(db.Integer, db.ForeignKey('categories.id', ondelete='CASCADE'), nullable=False, index=True)
     name = db.Column(db.String(120), nullable=False)
+    name_bn = db.Column(db.String(120))
     slug = db.Column(db.String(140), nullable=False)
     icon = db.Column(db.String(20))
     banner_url = db.Column(db.Text)
     specification_template = db.Column(db.Text)
+    specification_template_bn = db.Column(db.Text)
     sort_order = db.Column(db.Integer, default=0)
     is_active = db.Column(db.Boolean, default=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)

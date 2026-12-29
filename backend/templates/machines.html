@@ -5,32 +5,32 @@
 {% block content %}
 <section class="page-hero">
   <div class="ph-inner">
-    <span class="sec-label">Agricultural Machinery</span>
-    <h1>Machines & Engines</h1>
-    <p>Diesel Engines, Power Tillers & Harvesters from Changchai, Jiangdong, Sifang, CBM and more — all in stock at Station Road, Jamalpur.</p>
+    <span class="sec-label" data-en="Agricultural Machinery" data-bn="কৃষি যন্ত্রপাতি">Agricultural Machinery</span>
+    <h1 data-en="Machines & Engines" data-bn="মেশিন ও ইঞ্জিন">Machines & Engines</h1>
+    <p data-en="Explore diesel engines, power tillers, harvesters and related machines. Product availability is shown only when the store has confirmed it." data-bn="ডিজেল ইঞ্জিন, পাওয়ার টিলার, হারভেস্টার ও সংশ্লিষ্ট যন্ত্রপাতি দেখুন। দোকান নিশ্চিত করলেই কেবল পণ্যের প্রাপ্যতা দেখানো হয়।">Explore diesel engines, power tillers, harvesters and related machines. Product availability is shown only when the store has confirmed it.</p>
   </div>
 </section>
-<div class="breadcrumb"><div class="bc-wrap"><a href="{{ url_for('index') }}">Home</a><span>›</span><span>Machines & Engines</span></div></div>
+<div class="breadcrumb"><div class="bc-wrap"><a href="{{ url_for('index') }}" data-en="Home" data-bn="হোম">Home</a><span>›</span><span data-en="Machines & Engines" data-bn="মেশিন ও ইঞ্জিন">Machines & Engines</span></div></div>
 
 <section class="section">
   <div class="container">
 
     <!-- Search -->
     <div class="search-bar reveal">
-      <input type="text" id="srch" placeholder="🔍 Search by name, brand or model..." oninput="filterProducts()"/>
+      <input type="text" id="srch" placeholder="🔍 Search by name, brand or model..." data-placeholder-en="🔍 Search by name, brand or model..." data-placeholder-bn="🔍 নাম, ব্র্যান্ড বা মডেল দিয়ে খুঁজুন..." oninput="filterProducts()"/>
       <select id="badge-filter" onchange="filterProducts()">
-        <option value="">All Badges</option>
-        <option value="Hot">🔥 Hot</option>
-        <option value="New">🆕 New</option>
-        <option value="Popular">⭐ Popular</option>
+        <option value="" data-en="All Badges" data-bn="সব ব্যাজ">All Badges</option>
+        <option value="Hot" data-en="🔥 Hot" data-bn="🔥 জনপ্রিয়">🔥 Hot</option>
+        <option value="New" data-en="🆕 New" data-bn="🆕 নতুন">🆕 New</option>
+        <option value="Popular" data-en="⭐ Popular" data-bn="⭐ জনপ্রিয়">⭐ Popular</option>
       </select>
     </div>
 
     <!-- Sub-tabs -->
     <div class="sub-tabs">
-      <button class="sub-tab active" onclick="switchTab(this,'panel-diesel')">⚙️ Diesel Engines</button>
-      <button class="sub-tab" onclick="switchTab(this,'panel-tiller')">🚜 Power Tillers</button>
-      <button class="sub-tab" onclick="switchTab(this,'panel-other')">🌾 Harvesters & Other</button>
+      <button class="sub-tab active" onclick="switchTab(this,'panel-diesel')">⚙️ <span data-en="Diesel Engines" data-bn="ডিজেল ইঞ্জিন">Diesel Engines</span></button>
+      <button class="sub-tab" onclick="switchTab(this,'panel-tiller')">🚜 <span data-en="Power Tillers" data-bn="পাওয়ার টিলার">Power Tillers</span></button>
+      <button class="sub-tab" onclick="switchTab(this,'panel-other')">🌾 <span data-en="Harvesters & Other" data-bn="হারভেস্টার ও অন্যান্য">Harvesters & Other</span></button>
     </div>
 
     {% set diesel_brands = ['changchai','jiangdong','sifang','diamond','changfa','laidong'] %}
@@ -39,14 +39,14 @@
     <!-- Diesel Engines — products with sub_category='diesel', or brand-based fallback for old products -->
     <div id="panel-diesel" class="sub-panel active">
       <div class="sec-head" style="margin-bottom:20px;">
-        <h2 style="font-size:1.45rem;color:var(--g1);">Diesel Engines (ডিজেল ইঞ্জিন)</h2>
-        <p>Changchai, Jiangdong, Sifang, Changfa &amp; all brands — full range stocked at Jamalpur Station Road</p>
+        <h2 style="font-size:1.45rem;color:var(--g1);" data-en="Diesel Engines" data-bn="ডিজেল ইঞ্জিন">Diesel Engines</h2>
+        <p data-en="Browse admin-listed models. Share the application, power requirement and model number so our team can check suitability and availability." data-bn="অ্যাডমিনে তালিকাভুক্ত মডেল দেখুন। ব্যবহার, প্রয়োজনীয় ক্ষমতা ও মডেল নম্বর জানান, যাতে আমাদের টিম উপযোগিতা ও প্রাপ্যতা যাচাই করতে পারে।">Browse admin-listed models. Share the application, power requirement and model number so our team can check suitability and availability.</p>
       </div>
       <div class="prod-grid">
         {% for p in products if p.sub_category == 'diesel' or not p.sub_category %}
           {% include "_product_card.html" %}
         {% else %}
-          <p style="color:var(--tlt);padding:20px;">No diesel engines added yet.</p>
+          <p class="category-empty" data-en="No diesel engines are listed yet." data-bn="এখনো কোনো ডিজেল ইঞ্জিন তালিকাভুক্ত নেই।">No diesel engines are listed yet.</p>
         {% endfor %}
       </div>
     </div>
@@ -54,14 +54,14 @@
     <!-- Power Tillers -->
     <div id="panel-tiller" class="sub-panel">
       <div class="sec-head" style="margin-bottom:20px;">
-        <h2 style="font-size:1.45rem;color:var(--g1);">Power Tillers (পাওয়ার টিলার)</h2>
-        <p>ACI, CBM, Dong Feng &amp; other tillers in stock</p>
+        <h2 style="font-size:1.45rem;color:var(--g1);" data-en="Power Tillers" data-bn="পাওয়ার টিলার">Power Tillers</h2>
+        <p data-en="Browse listed power tillers. Confirm engine, drive, attachments and availability with the store." data-bn="তালিকাভুক্ত পাওয়ার টিলার দেখুন। ইঞ্জিন, ড্রাইভ, সংযুক্ত যন্ত্রাংশ ও প্রাপ্যতা দোকানে নিশ্চিত করুন।">Browse listed power tillers. Confirm engine, drive, attachments and availability with the store.</p>
       </div>
       <div class="prod-grid">
         {% for p in products if p.sub_category == 'tiller' %}
           {% include "_product_card.html" %}
         {% else %}
-          <p style="color:var(--tlt);padding:20px;">No power tillers added yet.</p>
+          <p class="category-empty" data-en="No power tillers are listed yet." data-bn="এখনো কোনো পাওয়ার টিলার তালিকাভুক্ত নেই।">No power tillers are listed yet.</p>
         {% endfor %}
       </div>
     </div>
@@ -69,14 +69,14 @@
     <!-- Harvesters & Other -->
     <div id="panel-other" class="sub-panel">
       <div class="sec-head" style="margin-bottom:20px;">
-        <h2 style="font-size:1.45rem;color:var(--g1);">Harvesters &amp; Other Machines</h2>
-        <p>All other agricultural and industrial machines</p>
+        <h2 style="font-size:1.45rem;color:var(--g1);" data-en="Harvesters & Other Machines" data-bn="হারভেস্টার ও অন্যান্য মেশিন">Harvesters &amp; Other Machines</h2>
+        <p data-en="Other agricultural and industrial machines listed by the store." data-bn="দোকানে তালিকাভুক্ত অন্যান্য কৃষি ও শিল্প যন্ত্রপাতি।">Other agricultural and industrial machines listed by the store.</p>
       </div>
       <div class="prod-grid">
         {% for p in products if p.sub_category == 'harvester' %}
           {% include "_product_card.html" %}
         {% else %}
-          <p style="color:var(--tlt);padding:20px;">No harvesters added yet.</p>
+          <p class="category-empty" data-en="No harvesters are listed yet." data-bn="এখনো কোনো হারভেস্টার তালিকাভুক্ত নেই।">No harvesters are listed yet.</p>
         {% endfor %}
       </div>
     </div>
@@ -86,11 +86,11 @@
 <!-- CTA Banner -->
 <section style="background:var(--g1);padding:38px 20px;text-align:center;">
   <div class="container">
-    <h2 style="font-family:var(--fh);color:#fff;margin-bottom:9px;">Need a specific engine model?</h2>
-    <p style="color:rgba(255,255,255,.75);margin-bottom:20px;">Chat with us on WhatsApp — we'll check stock and give you the best price.</p>
+    <h2 style="font-family:var(--fh);color:#fff;margin-bottom:9px;" data-en="Need a specific engine model?" data-bn="নির্দিষ্ট ইঞ্জিন মডেল দরকার?">Need a specific engine model?</h2>
+    <p style="color:rgba(255,255,255,.75);margin-bottom:20px;" data-en="Message us on WhatsApp. The team will check the current listing and confirm availability and price." data-bn="WhatsApp-এ যোগাযোগ করুন। আমাদের টিম বর্তমান তালিকা যাচাই করে প্রাপ্যতা ও মূল্য নিশ্চিত করবে।">Message us on WhatsApp. The team will check the current listing and confirm availability and price.</p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <a href="https://wa.me/{{ whatsapp }}?text=আমি+একটি+ইঞ্জিনের+দাম+ও+স্টক+জানতে+চাই।" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
-      <a href="tel:{{ phone }}" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+      <a href="https://wa.me/{{ whatsapp }}?text=আমি+একটি+ইঞ্জিনের+দাম+ও+স্টক+জানতে+চাই।" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span data-en="WhatsApp Us" data-bn="WhatsApp করুন">WhatsApp Us</span></a>
+      <a href="tel:{{ phone }}" class="btn btn-primary"><i class="fas fa-phone"></i> <span data-en="Call Now" data-bn="এখনই কল করুন">Call Now</span></a>
     </div>
   </div>
 </section>

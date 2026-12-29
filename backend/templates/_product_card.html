@@ -1,44 +1,35 @@
-{# Reusable product card — include as: {% include "_product_card.html" %} #}
-{# Variable `p` must be a Product object in context #}
+{# Reusable product card; optional Bengali fields are entered in the admin product editor. #}
 <article class="prod-card reveal"
          data-name="{{ p.name|e }}"
+         data-name-bn="{{ (p.name_bn or '')|e }}"
          data-brand="{{ (p.brand or '')|e }}"
+         data-brand-bn="{{ (p.brand_bn or '')|e }}"
          data-model="{{ (p.model_no or '')|e }}"
          data-badge="{{ (p.badge or '')|e }}"
-         data-product='{{ {"name": p.name, "brand": p.brand or "", "model": p.model_no or "", "desc": p.description or "", "badge": p.badge or "", "stock": p.stock_status or "unknown", "availabilityNote": p.availability_note or "", "image": p.image() or "", "images": p.all_images(), "waMsg": p.wa_message or (p.name ~ " সম্পর্কে দাম ও স্টক জানতে চাই।")} | tojson }}'
+         data-product='{{ {"name": p.name, "name_bn": p.name_bn or p.name, "brand": p.brand or "", "brand_bn": p.brand_bn or p.brand or "", "model": p.model_no or "", "desc": p.description or "", "desc_bn": p.description_bn or p.description or "", "badge": p.badge or "", "stock": p.stock_status or "unknown", "availabilityNote": p.availability_note or "", "image": p.image() or "", "images": p.all_images(), "waMsg": p.wa_message or (p.name ~ " - please contact us for price and availability."), "waMsgBn": (p.name_bn or p.name) ~ " সম্পর্কে দাম ও প্রাপ্যতা জানতে চাই।"} | tojson }}'
          itemscope itemtype="https://schema.org/Product">
   <div class="prod-img">
     {% if p.badge %}
-      <span class="badge badge-{{ p.badge|lower }}">
-        {% if p.badge == 'Hot' %}🔥{% elif p.badge == 'New' %}🆕{% elif p.badge == 'Sale' %}🏷️{% elif p.badge == 'Popular' %}⭐{% endif %}
-        {{ p.badge }}
-      </span>
+      <span class="badge badge-{{ p.badge|lower }}">{% if p.badge == 'Hot' %}🔥{% elif p.badge == 'New' %}🆕{% elif p.badge == 'Sale' %}🏷️{% elif p.badge == 'Popular' %}⭐{% endif %} <span data-en="{{ p.badge|e }}" data-bn="{{ {'Hot':'জনপ্রিয়','New':'নতুন','Sale':'ছাড়','Popular':'জনপ্রিয়'}[p.badge] if p.badge in ['Hot','New','Sale','Popular'] else p.badge|e }}">{{ p.badge }}</span></span>
     {% endif %}
     {% if p.image() %}
       <img src="{{ p.image() }}" alt="{{ p.name }}" loading="lazy" itemprop="image"/>
-    {% else %}
-      <div class="no-img">📦</div>
-    {% endif %}
+    {% else %}<div class="no-img" aria-hidden="true">📦</div>{% endif %}
   </div>
   <div class="prod-body">
-    {% if p.brand %}<div class="prod-brand" itemprop="brand">{{ p.brand }}</div>{% endif %}
-    <h3 class="prod-name" itemprop="name">{{ p.name }}</h3>
-    {% if p.model_no %}<div class="prod-model">Model: {{ p.model_no }}</div>{% endif %}
-    {% if p.description %}<p class="prod-desc" itemprop="description">{{ p.description }}</p>{% endif %}
+    {% if p.brand %}<div class="prod-brand" itemprop="brand"><span data-en="{{ p.brand|e }}" data-bn="{{ (p.brand_bn or p.brand)|e }}">{{ p.brand }}</span></div>{% endif %}
+    <h3 class="prod-name" itemprop="name"><span data-en="{{ p.name|e }}" data-bn="{{ (p.name_bn or p.name)|e }}">{{ p.name }}</span></h3>
+    {% if p.model_no %}<div class="prod-model"><span data-en="Model:" data-bn="মডেল:">Model:</span> {{ p.model_no }}</div>{% endif %}
+    {% if p.description %}<p class="prod-desc" itemprop="description"><span data-en="{{ p.description|e }}" data-bn="{{ (p.description_bn or p.description)|e }}">{{ p.description }}</span></p>{% endif %}
     {% set stock = p.stock_status or 'unknown' %}
-    {% if stock == 'in_stock' %}<div class="prod-availability availability-in"><i class="fas fa-check-circle"></i> In Stock</div>
-    {% elif stock == 'limited_stock' %}<div class="prod-availability availability-limited"><i class="fas fa-exclamation-circle"></i> Limited Stock — Confirm</div>
-    {% elif stock == 'prebook_only' %}<div class="prod-availability availability-prebook"><i class="fas fa-calendar-check"></i> Pre-Book Only</div>
-    {% else %}<div class="prod-availability availability-unknown"><i class="fas fa-phone"></i> Availability to be confirmed</div>{% endif %}
-    <div class="prod-no-price"><i class="fas fa-tag"></i> Contact for price</div>
+    {% if stock == 'in_stock' %}<div class="prod-availability availability-in"><i class="fas fa-check-circle"></i> <span data-en="In Stock" data-bn="স্টকে আছে">In Stock</span></div>
+    {% elif stock == 'limited_stock' %}<div class="prod-availability availability-limited"><i class="fas fa-exclamation-circle"></i> <span data-en="Limited Stock — Confirm" data-bn="সীমিত স্টক — নিশ্চিত করুন">Limited Stock — Confirm</span></div>
+    {% elif stock == 'prebook_only' %}<div class="prod-availability availability-prebook"><i class="fas fa-calendar-check"></i> <span data-en="Pre-Book Only" data-bn="শুধু প্রি-বুক">Pre-Book Only</span></div>
+    {% else %}<div class="prod-availability availability-unknown"><i class="fas fa-phone"></i> <span data-en="Availability to be confirmed" data-bn="প্রাপ্যতা নিশ্চিত করতে হবে">Availability to be confirmed</span></div>{% endif %}
+    <div class="prod-no-price"><i class="fas fa-tag"></i> <span data-en="Contact for price" data-bn="দাম জানতে যোগাযোগ করুন">Contact for price</span></div>
   </div>
   <div class="prod-actions">
-    <a href="https://wa.me/{{ whatsapp }}?text={{ (p.wa_message or (p.name + ' সম্পর্কে দাম ও স্টক জানতে চাই।'))|urlencode }}"
-       class="p-wa" target="_blank" rel="noopener">
-      <i class="fab fa-whatsapp"></i> Get Price
-    </a>
-    <a href="tel:{{ phone }}" class="p-call" aria-label="Call Now">
-      <i class="fas fa-phone"></i>
-    </a>
+    <a href="https://wa.me/{{ whatsapp }}?text={{ (p.wa_message or (p.name + ' - please contact us for price and availability.'))|urlencode }}" data-wa-phone="{{ whatsapp }}" data-wa-en="{{ (p.wa_message or (p.name + ' - please contact us for price and availability.'))|e }}" data-wa-bn="{{ ((p.name_bn or p.name) + ' সম্পর্কে দাম ও প্রাপ্যতা জানতে চাই।')|e }}" class="p-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span data-en="Get Price" data-bn="দাম জানুন">Get Price</span></a>
+    <a href="tel:{{ phone }}" class="p-call" aria-label="Call Now" data-aria-en="Call Now" data-aria-bn="এখনই কল করুন"><i class="fas fa-phone"></i></a>
   </div>
 </article>

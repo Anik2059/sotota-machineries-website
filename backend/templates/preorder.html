@@ -5,15 +5,15 @@
 
 <section class="page-hero">
   <div class="ph-inner">
-    <span class="sec-label" style="background:var(--g3);color:#fff;">🛒 Pre-Order</span>
-    <h1>Pre-Order a Product</h1>
-    <p>Can't find the product you need in your local market? Place a pre-order and we will source it specially for you — from Jamalpur, Mymensingh Division and beyond.</p>
+    <span class="sec-label" style="background:var(--g3);color:#fff;" data-en="🛒 Pre-Order" data-bn="🛒 প্রি-অর্ডার">🛒 Pre-Order</span>
+    <h1 data-en="Request a Product Pre-Order" data-bn="পণ্য প্রি-অর্ডারের অনুরোধ করুন">Request a Product Pre-Order</h1>
+    <p data-en="Tell us what product you need. Our team will check with suppliers and confirm whether it can be sourced, along with the final price, delivery options and terms before accepting an order." data-bn="আপনার প্রয়োজনীয় পণ্যের তথ্য দিন। অর্ডার গ্রহণের আগে সরবরাহকারীর কাছে যাচাই করে পণ্য সংগ্রহ করা সম্ভব কি না, চূড়ান্ত মূল্য, ডেলিভারি ও শর্ত আমাদের টিম নিশ্চিত করবে।">Tell us what product you need. Our team will check with suppliers and confirm whether it can be sourced, along with the final price, delivery options and terms before accepting an order.</p>
   </div>
 </section>
 
 <div class="breadcrumb">
   <div class="bc-wrap">
-    <a href="{{ url_for('index') }}">Home</a><span>›</span><span>Pre-Order</span>
+    <a href="{{ url_for('index') }}" data-en="Home" data-bn="হোম">Home</a><span>›</span><span data-en="Pre-Order" data-bn="প্রি-অর্ডার">Pre-Order</span>
   </div>
 </div>
 
@@ -23,14 +23,14 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px;margin:0 auto;">
       <div style="background:#fff;border-radius:var(--rl);padding:20px;box-shadow:var(--sh);border-top:4px solid var(--gold);">
         <div style="font-size:1.5rem;margin-bottom:8px;">📋</div>
-        <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:8px;">Pre-Book</h3>
-        <p style="font-size:.82rem;color:var(--tmid);line-height:1.65;">For products <strong>already in our stock</strong> whose price may increase soon. Book now at today's price.</p>
-        <a href="{{ url_for('prebook') }}" class="btn btn-primary btn-sm" style="margin-top:12px;"><i class="fas fa-bookmark"></i> Go to Pre-Book</a>
+        <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:8px;" data-en="Pre-Book" data-bn="প্রি-বুক">Pre-Book</h3>
+        <p style="font-size:.82rem;color:var(--tmid);line-height:1.65;" data-en="For an enquiry about a product that may be eligible for advance reservation. The store confirms the exact terms before accepting a booking." data-bn="আগাম সংরক্ষণের উপযোগী হতে পারে এমন পণ্যের বিষয়ে জানতে। বুকিং গ্রহণের আগে দোকান সুনির্দিষ্ট শর্ত নিশ্চিত করে।">For an enquiry about a product that may be eligible for advance reservation. The store confirms the exact terms before accepting a booking.</p>
+        <a href="{{ url_for('prebook') }}" class="btn btn-primary btn-sm" style="margin-top:12px;"><i class="fas fa-bookmark"></i> <span data-en="Go to Pre-Book" data-bn="প্রি-বুক পেজে যান">Go to Pre-Book</span></a>
       </div>
       <div style="background:#fff;border-radius:var(--rl);padding:20px;box-shadow:var(--sh);border-top:4px solid var(--g3);">
         <div style="font-size:1.5rem;margin-bottom:8px;">🛒</div>
-        <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:8px;">Pre-Order ← You are here</h3>
-        <p style="font-size:.82rem;color:var(--tmid);line-height:1.65;">For products <strong>not currently in your local market</strong>. We source it specially and deliver to you.</p>
+        <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:8px;" data-en="Pre-Order ← You are here" data-bn="প্রি-অর্ডার ← আপনি এখানে">Pre-Order ← You are here</h3>
+        <p style="font-size:.82rem;color:var(--tmid);line-height:1.65;" data-en="For products you cannot currently find. The store checks supplier availability and confirms sourcing and delivery before accepting the request." data-bn="আপনি বর্তমানে খুঁজে পাচ্ছেন না এমন পণ্যের জন্য। অনুরোধ গ্রহণের আগে দোকান সরবরাহকারীর প্রাপ্যতা, সংগ্রহ ও ডেলিভারি নিশ্চিত করে।">For products you cannot currently find. The store checks supplier availability and confirms sourcing and delivery before accepting the request.</p>
       </div>
     </div>
   </div>
@@ -40,18 +40,18 @@
 <section style="background:var(--g1);padding:36px 20px;">
   <div class="container">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;background:rgba(255,255,255,.06);border-radius:16px;overflow:hidden;">
-      {% for icon, step, title, desc in [
-        ('📝','Step 1','Fill the Form','Tell us exactly what product you need with all details'),
-        ('📞','Step 2','We Contact You','We call/WhatsApp to confirm order and deposit amount'),
-        ('🔍','Step 3','We Source It','We find your product from trusted suppliers and distributors'),
-        ('📦','Step 4','We Confirm','We confirm availability, price and delivery timeline'),
-        ('🚚','Step 5','We Deliver','Product delivered to your home or pick up from our store'),
+      {% for icon, step, step_bn, title, title_bn, desc, desc_bn in [
+        ('📝','Step 1','ধাপ ১','Fill the Form','ফর্ম পূরণ করুন','Tell us the product, model and specifications you need','পণ্যের নাম, মডেল ও প্রয়োজনীয় স্পেসিফিকেশন জানান'),
+        ('📞','Step 2','ধাপ ২','We Contact You','আমরা যোগাযোগ করব','We discuss sourcing, availability and next steps','পণ্য সংগ্রহ, প্রাপ্যতা ও পরবর্তী ধাপ নিয়ে আলোচনা করি'),
+        ('🔍','Step 3','ধাপ ৩','We Check Supply','সরবরাহ যাচাই','We check with the store and relevant suppliers','দোকান ও সংশ্লিষ্ট সরবরাহকারীর সাথে যাচাই করি'),
+        ('📦','Step 4','ধাপ ৪','We Confirm Terms','শর্ত নিশ্চিত করি','We confirm availability, final price and delivery terms','প্রাপ্যতা, চূড়ান্ত মূল্য ও ডেলিভারির শর্ত নিশ্চিত করি'),
+        ('🚚','Step 5','ধাপ ৫','We Arrange Delivery','ডেলিভারির ব্যবস্থা','Delivery or store collection follows agreement','সম্মতির পর ডেলিভারি বা দোকান থেকে সংগ্রহের ব্যবস্থা হয়'),
       ] %}
       <div style="padding:20px 16px;{% if not loop.last %}border-right:1px solid rgba(255,255,255,.07);{% endif %}text-align:center;">
         <div style="font-size:1.6rem;margin-bottom:6px;">{{ icon }}</div>
-        <div style="font-size:.64rem;color:var(--gl);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;">{{ step }}</div>
-        <div style="color:#fff;font-weight:700;font-size:.85rem;margin-bottom:4px;">{{ title }}</div>
-        <div style="color:rgba(255,255,255,.55);font-size:.74rem;line-height:1.5;">{{ desc }}</div>
+        <div style="font-size:.64rem;color:var(--gl);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px;" data-en="{{ step|e }}" data-bn="{{ step_bn|e }}">{{ step }}</div>
+        <div style="color:#fff;font-weight:700;font-size:.85rem;margin-bottom:4px;"><span data-en="{{ title|e }}" data-bn="{{ title_bn|e }}">{{ title }}</span></div>
+        <div style="color:rgba(255,255,255,.72);font-size:.74rem;line-height:1.5;"><span data-en="{{ desc|e }}" data-bn="{{ desc_bn|e }}">{{ desc }}</span></div>
       </div>
       {% endfor %}
     </div>
@@ -65,9 +65,9 @@
 
       <div>
         <div class="sec-head reveal">
-          <span class="sec-label">🛒 Pre-Order Form</span>
-          <h2>Tell Us What You Need</h2>
-          <p>Fill in as much detail as possible — brand, model, size, power etc. This helps us find exactly the right product for you.</p>
+          <span class="sec-label" data-en="🛒 Pre-Order Form" data-bn="🛒 প্রি-অর্ডার ফর্ম">🛒 Pre-Order Form</span>
+          <h2 data-en="Tell Us What You Need" data-bn="আপনার কী প্রয়োজন জানান">Tell Us What You Need</h2>
+          <p data-en="Fill in as much detail as possible — brand, model, size, power etc. This helps us find exactly the right product for you." data-bn="যতটা সম্ভব বিস্তারিত লিখুন — ব্র্যান্ড, মডেল, সাইজ, ক্ষমতা ইত্যাদি। এতে আপনার জন্য উপযুক্ত পণ্য খুঁজতে সুবিধা হবে।">Fill in as much detail as possible — brand, model, size, power etc. This helps us find exactly the right product for you.</p>
           <div class="divider"></div>
         </div>
 
@@ -76,93 +76,95 @@
         <div class="form-honey" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <div style="background:#fff;border-radius:var(--rl);padding:24px;box-shadow:var(--sh);margin-bottom:20px;" class="reveal">
-            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;"><span>👤</span> Your Details</h3>
+            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;">👤 <span data-en="Your Details" data-bn="আপনার তথ্য">Your Details</span></h3>
             <div class="form-grid">
               <div class="form-group">
-                <label>Full Name <span style="color:var(--rust);">*</span></label>
-                <input type="text" name="customer_name" required placeholder="e.g. Md. Karim Hossain"/>
+                <label data-en="Full Name" data-bn="পূর্ণ নাম">Full Name</label> <span style="color:var(--rust);">*</span>
+                <input type="text" name="customer_name" required placeholder="e.g. Md. Karim Hossain" data-placeholder-en="e.g. Md. Karim Hossain" data-placeholder-bn="যেমন: মোঃ করিম হোসেন"/>
               </div>
               <div class="form-group">
-                <label>Phone Number <span style="color:var(--rust);">*</span></label>
-                <input type="tel" name="customer_phone" required placeholder="01XXXXXXXXX"/>
+                <label><span data-en="Phone Number" data-bn="ফোন নম্বর">Phone Number</span> <span style="color:var(--rust);">*</span></label>
+                <input type="tel" name="customer_phone" required placeholder="01XXXXXXXXX" data-placeholder-en="01XXXXXXXXX" data-placeholder-bn="01XXXXXXXXX"/>
               </div>
               <div class="form-group">
-                <label>Your District</label>
+                <label data-en="Your District" data-bn="আপনার জেলা">Your District</label>
                 <select name="customer_district">
-                  <option value="">-- Select --</option>
-                  <optgroup label="Nearby"><option>Jamalpur</option><option>Sherpur</option><option>Mymensingh</option><option>Netrokona</option><option>Tangail</option></optgroup>
-                  <optgroup label="Other"><option>Dhaka</option><option>Rajshahi</option><option>Sylhet</option><option>Other</option></optgroup>
+                  <option value="" data-en="-- Select --" data-bn="-- নির্বাচন করুন --">-- Select --</option>
+                  <optgroup label="Nearby" data-label-en="Nearby" data-label-bn="নিকটবর্তী"><option data-en="Jamalpur" data-bn="জামালপুর">Jamalpur</option><option data-en="Sherpur" data-bn="শেরপুর">Sherpur</option><option data-en="Mymensingh" data-bn="ময়মনসিংহ">Mymensingh</option><option data-en="Netrokona" data-bn="নেত্রকোনা">Netrokona</option><option data-en="Tangail" data-bn="টাঙ্গাইল">Tangail</option></optgroup>
+                  <optgroup label="Other" data-label-en="Other" data-label-bn="অন্যান্য"><option data-en="Dhaka" data-bn="ঢাকা">Dhaka</option><option data-en="Rajshahi" data-bn="রাজশাহী">Rajshahi</option><option data-en="Sylhet" data-bn="সিলেট">Sylhet</option><option data-en="Other" data-bn="অন্যান্য">Other</option></optgroup>
                 </select>
               </div>
               <div class="form-group">
-                <label>Full Address</label>
-                <input type="text" name="customer_address" placeholder="Village, Upazila, District"/>
+                <label data-en="Full Address" data-bn="সম্পূর্ণ ঠিকানা">Full Address</label>
+                <input type="text" name="customer_address" placeholder="Village, Upazila, District" data-placeholder-en="Village, Upazila, District" data-placeholder-bn="গ্রাম, উপজেলা, জেলা"/>
               </div>
             </div>
           </div>
 
           <div style="background:#fff;border-radius:var(--rl);padding:24px;box-shadow:var(--sh);margin-bottom:20px;" class="reveal">
-            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;"><span>📦</span> Product Details</h3>
+            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;">📦 <span data-en="Product Details" data-bn="পণ্যের তথ্য">Product Details</span></h3>
             <div class="form-grid">
               <div class="form-group full">
-                <label>Product Name <span style="color:var(--rust);">*</span></label>
+                <label data-en="Product Name" data-bn="পণ্যের নাম">Product Name</label> <span style="color:var(--rust);">*</span>
                 <input type="text" name="product_name" required placeholder="e.g. Changchai 40HP Diesel Engine, Pedrollo Submersible Pump 2HP"/>
               </div>
               <div class="form-group">
-                <label>Product Category</label>
+                <label data-en="Product Category" data-bn="পণ্যের বিভাগ">Product Category</label>
                 <select name="product_category">
-                  <option value="">-- Category --</option>
-                  <option>Machines & Engines</option><option>Generators</option>
-                  <option>Motors & Pumps</option><option>Oils</option>
-                  <option>Pipes & Tubewell</option><option>Spare Parts</option>
-                  <option>Home & Kitchen</option><option>Fittings</option><option>Other</option>
+                  <option value="" data-en="-- Category --" data-bn="-- বিভাগ --">-- Category --</option>
+                  <option data-en="Machines & Engines" data-bn="যন্ত্রপাতি ও ইঞ্জিন">Machines & Engines</option><option data-en="Generators" data-bn="জেনারেটর">Generators</option>
+                  <option data-en="Motors & Pumps" data-bn="মোটর ও পাম্প">Motors & Pumps</option><option data-en="Oils" data-bn="তেল">Oils</option>
+                  <option data-en="Pipes & Tubewell" data-bn="পাইপ ও নলকূপ">Pipes & Tubewell</option><option data-en="Spare Parts" data-bn="খুচরা যন্ত্রাংশ">Spare Parts</option>
+                  <option data-en="Home & Kitchen" data-bn="ঘর ও রান্নাঘর">Home & Kitchen</option><option data-en="Fittings" data-bn="ফিটিংস">Fittings</option><option data-en="Other" data-bn="অন্যান্য">Other</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Quantity</label>
+                <label data-en="Quantity" data-bn="পরিমাণ">Quantity</label>
                 <input type="number" name="quantity" min="1" value="1"/>
               </div>
               <div class="form-group full">
-                <label>Full Description / Specifications <span style="color:var(--rust);">*</span></label>
+                <label data-en="Full Description / Specifications" data-bn="সম্পূর্ণ বিবরণ / স্পেসিফিকেশন">Full Description / Specifications</label> <span style="color:var(--rust);">*</span>
                 <textarea name="product_description" rows="4" required
-                  placeholder="Please be as specific as possible:&#10;• Brand and model number (if known)&#10;• Size / power (HP, KW, inch, liter etc.)&#10;• What it will be used for&#10;• Why it's not available locally&#10;• Any other important specifications"></textarea>
+                  placeholder="Please be as specific as possible: brand, model, size/power, intended use and key specifications."
+                  data-placeholder-en="Please describe brand, model, size/power and intended use."
+                  data-placeholder-bn="ব্র্যান্ড, মডেল, সাইজ/ক্ষমতা ও ব্যবহারের উদ্দেশ্য লিখুন।"></textarea>
               </div>
             </div>
           </div>
 
           <div style="background:#fff;border-radius:var(--rl);padding:24px;box-shadow:var(--sh);margin-bottom:20px;" class="reveal">
-            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;"><span>⚙️</span> Order Preferences</h3>
+            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;">⚙️ <span data-en="Order Preferences" data-bn="অর্ডারের পছন্দ">Order Preferences</span></h3>
             <div class="form-grid">
               <div class="form-group">
-                <label>How Urgent?</label>
+                <label data-en="How Urgent?" data-bn="কতটা জরুরি?">How Urgent?</label>
                 <select name="urgency">
-                  <option value="normal">Normal — 1–2 weeks is fine</option>
-                  <option value="urgent">Urgent — need ASAP</option>
-                  <option value="flexible">Flexible — no rush</option>
+                  <option value="normal" data-en="Normal — 1–2 weeks is fine" data-bn="স্বাভাবিক — ১–২ সপ্তাহ সময় চলবে">Normal — 1–2 weeks is fine</option>
+                  <option value="urgent" data-en="Urgent — need ASAP" data-bn="জরুরি — যত দ্রুত সম্ভব দরকার">Urgent — need ASAP</option>
+                  <option value="flexible" data-en="Flexible — no rush" data-bn="সময় flexible — তাড়াহুড়া নেই">Flexible — no rush</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Preferred Delivery Time</label>
-                <input type="text" name="preferred_delivery" placeholder="e.g. Within 1 week, Before Eid"/>
+                <label data-en="Preferred Delivery Time" data-bn="পছন্দের ডেলিভারির সময়">Preferred Delivery Time</label>
+                <input type="text" name="preferred_delivery" placeholder="e.g. Within 1 week, Before Eid" data-placeholder-en="e.g. Within 1 week, Before Eid" data-placeholder-bn="যেমন: ১ সপ্তাহের মধ্যে, ঈদের আগে"/>
               </div>
               <div class="form-group">
-                <label>Deposit You Can Pay</label>
-                <input type="text" name="deposit_amount" placeholder="e.g. ৳500, ৳1000, Negotiable"/>
+                <label data-en="Optional deposit preference (not a payment)" data-bn="ঐচ্ছিক অগ্রিমের পছন্দ (এটি পেমেন্ট নয়)">Optional deposit preference (not a payment)</label>
+                <input type="text" name="deposit_amount" maxlength="50" placeholder="Optional — discuss with our team" data-placeholder-en="Optional — discuss with our team" data-placeholder-bn="ঐচ্ছিক — আমাদের টিমের সাথে আলোচনা করুন"/>
               </div>
               <div class="form-group full">
-                <label>Special Notes or Questions</label>
-                <textarea name="special_notes" rows="2" placeholder="Anything else we should know..."></textarea>
+                <label data-en="Special Notes or Questions" data-bn="বিশেষ তথ্য বা প্রশ্ন">Special Notes or Questions</label>
+                <textarea name="special_notes" rows="2" placeholder="Anything else we should know..." data-placeholder-en="Anything else we should know..." data-placeholder-bn="আর কোনো তথ্য থাকলে লিখুন..."></textarea>
               </div>
             </div>
           </div>
 
           <div style="background:var(--cream);border-radius:12px;padding:14px 16px;font-size:.82rem;color:var(--tmid);line-height:1.7;margin-bottom:18px;" class="reveal">
-            <strong style="color:var(--g1);">📋 What happens after you submit?</strong><br>
-            Our team will call or WhatsApp you at <strong>{{ phone }}</strong> within 24 hours. We will check availability, confirm the price and discuss the deposit amount.
+            <strong style="color:var(--g1);" data-en="📋 What happens after you submit?" data-bn="📋 অনুরোধ পাঠানোর পর কী হবে?">📋 What happens after you submit?</strong><br>
+            <span data-en="Your reference number is created. Our team will review the request and contact you to confirm supplier availability, final price, any deposit and delivery options. This form does not take payment or guarantee that the item can be sourced." data-bn="আপনার অনুরোধের রেফারেন্স নম্বর তৈরি হবে। সরবরাহকারীর প্রাপ্যতা, চূড়ান্ত মূল্য, প্রযোজ্য অগ্রিম ও ডেলিভারির সুযোগ নিশ্চিত করতে আমাদের টিম যোগাযোগ করবে। এই ফর্মে পেমেন্ট নেওয়া হয় না এবং পণ্য সংগ্রহের নিশ্চয়তা দেওয়া হয় না।">Your reference number is created. Our team will review the request and contact you to confirm supplier availability, final price, any deposit and delivery options. This form does not take payment or guarantee that the item can be sourced.</span>
           </div>
 
           <button type="submit" class="btn btn-green reveal" style="width:100%;justify-content:center;padding:14px;font-size:.95rem;">
-            <i class="fas fa-shopping-cart"></i> Submit Pre-Order Request
+            <i class="fas fa-shopping-cart"></i> <span data-en="Submit Pre-Order Request" data-bn="প্রি-অর্ডারের অনুরোধ পাঠান">Submit Pre-Order Request</span>
           </button>
         </form>
       </div>
@@ -170,25 +172,34 @@
       <!-- Sidebar -->
       <div>
         <div style="background:var(--g1);border-radius:var(--rl);padding:22px;margin-bottom:16px;" class="reveal">
-          <h3 style="font-family:var(--fh);color:#fff;font-size:1rem;margin-bottom:12px;">📞 Prefer to call?</h3>
-          <p style="color:rgba(255,255,255,.68);font-size:.8rem;line-height:1.65;margin-bottom:14px;">Call or WhatsApp us directly to place your pre-order by phone.</p>
+          <h3 style="font-family:var(--fh);color:#fff;font-size:1rem;margin-bottom:12px;" data-en="📞 Prefer to call?" data-bn="📞 ফোন করতে চান?">📞 Prefer to call?</h3>
+          <p style="color:rgba(255,255,255,.68);font-size:.8rem;line-height:1.65;margin-bottom:14px;" data-en="Call or WhatsApp us directly to place your pre-order by phone." data-bn="ফোনে প্রি-অর্ডারের অনুরোধ জানাতে সরাসরি কল বা WhatsApp করুন।">Call or WhatsApp us directly to place your pre-order by phone.</p>
           <a href="tel:{{ phone }}" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px;"><i class="fas fa-phone"></i> {{ phone }}</a>
-          <a href="https://wa.me/{{ whatsapp }}?text=আমি একটি পণ্য প্রি-অর্ডার করতে চাই যা বাজারে পাওয়া যাচ্ছে না।" class="btn btn-wa" style="width:100%;justify-content:center;" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Pre-Order</a>
+          <a href="https://wa.me/{{ whatsapp }}?text=আমি একটি পণ্য প্রি-অর্ডার করতে চাই যা বাজারে পাওয়া যাচ্ছে না।" class="btn btn-wa" style="width:100%;justify-content:center;" target="_blank"><i class="fab fa-whatsapp"></i> <span data-en="WhatsApp Pre-Order" data-bn="WhatsApp-এ প্রি-অর্ডার করুন">WhatsApp Pre-Order</span></a>
         </div>
         <div style="background:#fff;border-radius:var(--rl);padding:22px;box-shadow:var(--sh);margin-bottom:16px;" class="reveal">
-          <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:12px;">🔍 Track Your Pre-Order</h3>
+          <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:12px;" data-en="🔍 Track Your Pre-Order" data-bn="🔍 প্রি-অর্ডারের অবস্থা জানুন">🔍 Track Your Pre-Order</h3>
           <form action="{{ url_for('preorder_track') }}" method="GET">
             <div class="form-group" style="margin-bottom:10px;">
-              <input type="text" name="order_number" placeholder="Enter order no. e.g. PO-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx"/>
+              <input type="text" name="order_number" placeholder="Enter order no. e.g. PO-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx" data-placeholder-en="Enter order no. e.g. PO-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx" data-placeholder-bn="অর্ডার নম্বর লিখুন, যেমন PO-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx"/>
             </div>
-            <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;"><i class="fas fa-search"></i> Track Order</button>
+            <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;"><i class="fas fa-search"></i> <span data-en="Track Order" data-bn="অর্ডার ট্র্যাক করুন">Track Order</span></button>
           </form>
         </div>
         <div style="background:#fff;border-radius:var(--rl);padding:22px;box-shadow:var(--sh);" class="reveal">
-          <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:12px;">📋 What Can You Pre-Order?</h3>
-          {% for icon, cat in [('⚙️','Any Diesel Engine or Machine'),('🚜','Power Tillers & Harvesters'),('⚡','Generators & Alternators'),('💧','All Types of Pumps & Motors'),('🔵','Special Pipes & Tubewell Parts'),('🛢️','Industrial Oils & Lubricants'),('🔩','Rare Spare Parts & Fittings'),('🏠','Home & Kitchen Equipment')] %}
+          <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:12px;" data-en="📋 What Can You Pre-Order?" data-bn="📋 কী কী প্রি-অর্ডার করতে পারেন?">📋 What Can You Pre-Order?</h3>
+          {% for icon, cat, cat_bn in [
+            ('⚙️','Any Diesel Engine or Machine','যেকোনো ডিজেল ইঞ্জিন বা মেশিন'),
+            ('🚜','Power Tillers & Harvesters','পাওয়ার টিলার ও হারভেস্টার'),
+            ('⚡','Generators & Alternators','জেনারেটর ও অল্টারনেটর'),
+            ('💧','Pumps & Electric Motors','পাম্প ও ইলেকট্রিক মোটর'),
+            ('🔵','Special Pipes & Tubewell Parts','বিশেষ পাইপ ও নলকূপের যন্ত্রাংশ'),
+            ('🛢️','Industrial Oils & Lubricants','ইন্ডাস্ট্রিয়াল অয়েল ও লুব্রিকেন্ট'),
+            ('🔩','Spare Parts & Fittings','খুচরা যন্ত্রাংশ ও ফিটিংস'),
+            ('🏠','Home & Kitchen Equipment','ঘর ও রান্নাঘরের সরঞ্জাম')
+          ] %}
           <div style="display:flex;align-items:center;gap:8px;padding:6px 0;{% if not loop.last %}border-bottom:1px solid var(--gray2);{% endif %}font-size:.81rem;color:var(--tmid);">
-            <span>{{ icon }}</span> {{ cat }}
+            <span>{{ icon }}</span> <span data-en="{{ cat|e }}" data-bn="{{ cat_bn|e }}">{{ cat }}</span>
           </div>
           {% endfor %}
         </div>

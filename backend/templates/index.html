@@ -7,29 +7,22 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <div class="hero-badge"><i class="fas fa-star"></i> Jamalpur's #1 Online Agricultural Machinery Store</div>
-      <h1>Quality Tools for<span>Bangladesh's Farmers</span></h1>
-      <p class="hero-sub">Welcome to M/S. Sotota Machineries Store — your one-stop destination for top-quality agricultural engines, power tillers, generators, motors, pumps, and home essentials at Station Road, Jamalpur.</p>
+      <div class="hero-badge"><i class="fas fa-star"></i> <span data-en="Established in Jamalpur · Since 2005" data-bn="জামালপুরে প্রতিষ্ঠিত · ২০০৫ সাল থেকে">Established in Jamalpur · Since 2005</span></div>
+      <h1><span class="hero-title-main" data-en="The right tools for" data-bn="সঠিক যন্ত্রপাতি,">The right tools for</span><span data-en="Bangladesh’s Farmers & Families" data-bn="বাংলাদেশের কৃষক ও পরিবারের জন্য">Bangladesh’s Farmers & Families</span></h1>
+      <p class="hero-sub" data-en="Visit M/s Sotota Machineries on Station Road, Jamalpur for agricultural engines, power tillers, generators, pumps, motors, fittings and home essentials. Tell us what you need — our team will help you check the right product and availability." data-bn="কৃষি ইঞ্জিন, পাওয়ার টিলার, জেনারেটর, পাম্প, মোটর, ফিটিংস ও গৃহস্থালি সামগ্রীর জন্য জামালপুর স্টেশন রোডে মেসার্স সততা মেশিনারিজে আসুন। আপনার প্রয়োজন জানান — সঠিক পণ্য ও প্রাপ্যতা যাচাই করতে আমাদের টিম সাহায্য করবে।">Visit M/s Sotota Machineries on Station Road, Jamalpur for agricultural engines, power tillers, generators, pumps, motors, fittings and home essentials. Tell us what you need — our team will help you check the right product and availability.</p>
       <div class="hero-btns">
-        <a href="{{ url_for('machines') }}" class="btn btn-primary"><i class="fas fa-cog"></i> Browse Products</a>
-        <a href="https://wa.me/{{ whatsapp }}?text=আমি+সততা+মেশিনারিজ+থেকে+পণ্যের+দাম+জানতে+চাই।" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp Price</a>
-        <a href="tel:{{ phone }}" class="btn btn-outline"><i class="fas fa-phone"></i> Call Now</a>
+        <a href="{{ url_for('machines') }}" class="btn btn-primary"><i class="fas fa-cog"></i> <span data-en="Browse Products" data-bn="পণ্য দেখুন">Browse Products</span></a>
+        <a href="https://wa.me/{{ whatsapp }}?text=আমি+সততা+মেশিনারিজ+থেকে+পণ্যের+দাম+জানতে+চাই।" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> <span data-en="WhatsApp Price" data-bn="WhatsApp-এ মূল্য জানুন">WhatsApp Price</span></a>
+        <a href="tel:{{ phone }}" class="btn btn-outline"><i class="fas fa-phone"></i> <span data-en="Call Now" data-bn="এখনই কল করুন">Call Now</span></a>
       </div>
-      <div class="hero-stats">
-        <div class="stat-box"><div class="num">500+</div><div class="lbl">Products</div></div>
-        <div class="stat-box"><div class="num">30+</div><div class="lbl">Brands</div></div>
-        <div class="stat-box"><div class="num">20+</div><div class="lbl">Years</div></div>
-        <div class="stat-box"><div class="num">150K+</div><div class="lbl">Customers Served</div></div>
-      </div>
+      <div class="hero-trust-points"><span data-en="📍 Station Road, Jamalpur" data-bn="📍 স্টেশন রোড, জামালপুর">📍 Station Road, Jamalpur</span><span data-en="🌾 Agricultural machinery" data-bn="🌾 কৃষি যন্ত্রপাতি">🌾 Agricultural machinery</span><span data-en="💬 Bangla & English support" data-bn="💬 বাংলা ও ইংরেজি সহায়তা">💬 Bangla & English support</span><span data-en="🚚 Delivery enquiries across Bangladesh" data-bn="🚚 দেশব্যাপী ডেলিভারি সংক্রান্ত জিজ্ঞাসা">🚚 Delivery enquiries across Bangladesh</span></div>
     </div>
     <div class="hero-imgs" style="grid-template-columns:1fr;grid-template-rows:1fr;">
       <div class="h-card" style="border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.18);">
         <img src="{{ url_for('static', filename='img/store-banner.png') }}"
              alt="M/S. Sotota Machineries Store — Station Road Jamalpur"
-             style="width:100%;height:320px;object-fit:contain;display:block;background:#1a3d20;"/>
-        <div class="hlbl" style="font-size:.82rem;padding:20px 14px 12px;">
-          🏪 M/S. Sotota Machineries Store — Station Road, Jamalpur
-        </div>
+             class="hero-store-banner" decoding="async" fetchpriority="high"/>
+        <div class="hlbl" style="font-size:.82rem;padding:12px 14px;" data-en="🏪 M/s Sotota Machineries · Station Road, Jamalpur" data-bn="🏪 মেসার্স সততা মেশিনারিজ · স্টেশন রোড, জামালপুর">🏪 M/s Sotota Machineries · Station Road, Jamalpur</div>
       </div>
     </div>
   </div>
@@ -48,11 +41,11 @@
 <section style="padding:34px 20px;background:var(--g1)">
   <div class="container">
     <div class="feat-strip">
-      <div class="feat-item"><div class="fi">🚚</div><div class="ft"><div class="t">Fast Delivery</div><div class="s">Across Mymensingh Division</div></div></div>
-      <div class="feat-item"><div class="fi">📹</div><div class="ft"><div class="t">Video Call Demo</div><div class="s">Live viewing via WhatsApp</div></div></div>
-      <div class="feat-item"><div class="fi">💬</div><div class="ft"><div class="t">WhatsApp Support</div><div class="s">Chat for price & order</div></div></div>
-      <div class="feat-item"><div class="fi">✅</div><div class="ft"><div class="t">Genuine Products</div><div class="s">100% original, warranty</div></div></div>
-      <div class="feat-item"><div class="fi">🔄</div><div class="ft"><div class="t">Return Policy</div><div class="s">Conditional, negotiate via phone</div></div></div>
+      <div class="feat-item"><div class="fi">🚚</div><div class="ft"><div class="t" data-en="Delivery enquiries" data-bn="ডেলিভারি সংক্রান্ত তথ্য">Delivery enquiries</div><div class="s" data-en="Ask about your district" data-bn="আপনার জেলার ডেলিভারি জানতে চান">Ask about your district</div></div></div>
+      <div class="feat-item"><div class="fi">📹</div><div class="ft"><div class="t" data-en="Video-call viewing" data-bn="ভিডিও কলে পণ্য দেখুন">Video-call viewing</div><div class="s" data-en="Request a WhatsApp demo" data-bn="হোয়াটসঅ্যাপে ডেমো চান">Request a WhatsApp demo</div></div></div>
+      <div class="feat-item"><div class="fi">💬</div><div class="ft"><div class="t" data-en="WhatsApp support" data-bn="হোয়াটসঅ্যাপ সহায়তা">WhatsApp support</div><div class="s" data-en="Ask about products and orders" data-bn="পণ্য ও অর্ডার সম্পর্কে জানুন">Ask about products and orders</div></div></div>
+      <div class="feat-item"><div class="fi">✅</div><div class="ft"><div class="t" data-en="Availability checks" data-bn="পণ্যের প্রাপ্যতা যাচাই">Availability checks</div><div class="s" data-en="Confirm with our store team" data-bn="দোকানের টিমের সাথে নিশ্চিত করুন">Confirm with our store team</div></div></div>
+      <div class="feat-item"><div class="fi">🔄</div><div class="ft"><div class="t" data-en="Order assistance" data-bn="অর্ডার সংক্রান্ত সহায়তা">Order assistance</div><div class="s" data-en="Terms confirmed before acceptance" data-bn="অর্ডার গ্রহণের আগে শর্ত নিশ্চিত করা হয়">Terms confirmed before acceptance</div></div></div>
     </div>
   </div>
 </section>
@@ -61,17 +54,17 @@
 <section class="section section-alt">
   <div class="container">
     <div class="sec-head center reveal">
-      <span class="sec-label">Shop by Category</span>
-      <h2>Our Product Categories</h2>
-      <p>From heavy diesel engines to home accessories — everything Jamalpur and Mymensingh Division needs.</p>
+      <span class="sec-label" data-en="SHOP BY CATEGORY" data-bn="বিভাগ অনুযায়ী পণ্য দেখুন">SHOP BY CATEGORY</span>
+      <h2 data-en="Explore Our Product Categories" data-bn="আমাদের পণ্যের বিভাগগুলো দেখুন">Explore Our Product Categories</h2>
+      <p data-en="Explore machinery, pumps, fittings, oils and selected home products. Contact us to confirm current availability." data-bn="যন্ত্রপাতি, পাম্প, ফিটিংস, তেল ও নির্বাচিত গৃহস্থালি পণ্য দেখুন। বর্তমান প্রাপ্যতা নিশ্চিত করতে যোগাযোগ করুন।">Explore machinery, pumps, fittings, oils and selected home products. Contact us to confirm current availability.</p>
       <div class="divider"></div>
     </div>
     <div class="cat-grid">
       {% for cat in categories %}
       <a href="{{ url_for(cat.slug.replace('-','_')) }}" class="cat-card reveal">
         <div class="cat-icon">{{ cat.icon }}</div>
-        <div class="cat-name">{{ cat.name }}</div>
-        <div class="cat-sub">{{ cat.description }}</div>
+        <div class="cat-name"><span data-en="{{ cat.name|e }}" data-bn="{{ (cat.name_bn or cat.name)|e }}">{{ cat.name }}</span></div>
+        <div class="cat-sub"><span data-en="{{ (cat.description or '')|e }}" data-bn="{{ (cat.description_bn or cat.description or '')|e }}">{{ cat.description }}</span></div>
       </a>
       {% endfor %}
     </div>
@@ -83,40 +76,17 @@
   <div class="container">
     <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
       <div>
-        <span class="sec-label">🔥 Hot Products</span>
-        <h2>Best Sellers</h2>
+        <span class="sec-label" data-en="🔥 Hot Products" data-bn="🔥 জনপ্রিয় পণ্য">🔥 Hot Products</span>
+        <h2 data-en="Best Sellers" data-bn="জনপ্রিয় পণ্য">Best Sellers</h2>
         <div class="divider"></div>
       </div>
-      <a href="{{ url_for('machines') }}" class="btn btn-green btn-sm"><i class="fas fa-arrow-right"></i> View All</a>
+      <a href="{{ url_for('machines') }}" class="btn btn-green btn-sm"><i class="fas fa-arrow-right"></i> <span data-en="View All" data-bn="সব দেখুন">View All</span></a>
     </div>
     <div class="prod-grid">
       {% for p in hot_products %}
-      <article class="prod-card reveal" data-name="{{ p.name }}" data-brand="{{ p.brand or '' }}" data-badge="{{ p.badge or '' }}">
-        <div class="prod-img">
-          {% if p.badge %}<span class="badge badge-{{ p.badge|lower }}">{{ p.badge }}</span>{% endif %}
-          {% if p.image() %}
-            <img src="{{ p.image() }}" alt="{{ p.name }}" loading="lazy"/>
-          {% else %}
-            <div class="no-img">📦</div>
-          {% endif %}
-        </div>
-        <div class="prod-body">
-          <div class="prod-brand">{{ p.brand or '' }}</div>
-          <h3 class="prod-name">{{ p.name }}</h3>
-          {% if p.model_no %}<div class="prod-model">Model: {{ p.model_no }}</div>{% endif %}
-          <p class="prod-desc">{{ p.description or '' }}</p>
-          <div class="prod-no-price"><i class="fas fa-tag"></i> Contact for price & availability</div>
-        </div>
-        <div class="prod-actions">
-          <a href="https://wa.me/{{ whatsapp }}?text={{ (p.wa_message or (p.name + ' সম্পর্কে দাম ও স্টক জানতে চাই।'))|urlencode }}"
-             class="p-wa" target="_blank" rel="noopener">
-            <i class="fab fa-whatsapp"></i> Get Price
-          </a>
-          <a href="tel:{{ phone }}" class="p-call"><i class="fas fa-phone"></i></a>
-        </div>
-      </article>
+        {% include "_product_card.html" %}
       {% else %}
-      <p style="color:var(--tlt);padding:20px;">No hot products yet. Add them from the admin panel.</p>
+        <p class="category-empty" data-en="No featured products are listed yet. Please check again soon." data-bn="এখনো কোনো জনপ্রিয় পণ্য তালিকাভুক্ত নেই। পরে আবার দেখুন।">No featured products are listed yet. Please check again soon.</p>
       {% endfor %}
     </div>
   </div>
@@ -127,39 +97,17 @@
   <div class="container">
     <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
       <div>
-        <span class="sec-label">🆕 New Arrivals</span>
-        <h2>Just Arrived</h2>
+        <span class="sec-label" data-en="🆕 New Arrivals" data-bn="🆕 নতুন পণ্য">🆕 New Arrivals</span>
+        <h2 data-en="Just Arrived" data-bn="সদ্য এসেছে">Just Arrived</h2>
         <div class="divider"></div>
       </div>
-      <a href="{{ url_for('motors') }}" class="btn btn-green btn-sm"><i class="fas fa-arrow-right"></i> View All</a>
+      <a href="{{ url_for('motors') }}" class="btn btn-green btn-sm"><i class="fas fa-arrow-right"></i> <span data-en="View All" data-bn="সব দেখুন">View All</span></a>
     </div>
     <div class="prod-grid">
       {% for p in new_arrivals %}
-      <article class="prod-card reveal">
-        <div class="prod-img">
-          <span class="badge badge-new">🆕 New</span>
-          {% if p.image() %}
-            <img src="{{ p.image() }}" alt="{{ p.name }}" loading="lazy"/>
-          {% else %}
-            <div class="no-img">📦</div>
-          {% endif %}
-        </div>
-        <div class="prod-body">
-          <div class="prod-brand">{{ p.brand or '' }}</div>
-          <h3 class="prod-name">{{ p.name }}</h3>
-          <p class="prod-desc">{{ p.description or '' }}</p>
-          <div class="prod-no-price"><i class="fas fa-tag"></i> Contact for price & availability</div>
-        </div>
-        <div class="prod-actions">
-          <a href="https://wa.me/{{ whatsapp }}?text={{ (p.name + ' নতুন স্টক — দাম জানতে চাই।')|urlencode }}"
-             class="p-wa" target="_blank" rel="noopener">
-            <i class="fab fa-whatsapp"></i> Get Price
-          </a>
-          <a href="tel:{{ phone }}" class="p-call"><i class="fas fa-phone"></i></a>
-        </div>
-      </article>
+        {% include "_product_card.html" %}
       {% else %}
-      <p style="color:var(--tlt);padding:20px;">No new arrivals yet.</p>
+        <p class="category-empty" data-en="No new arrivals are listed yet." data-bn="এখনো নতুন কোনো পণ্য তালিকাভুক্ত নেই।">No new arrivals are listed yet.</p>
       {% endfor %}
     </div>
   </div>
@@ -172,11 +120,11 @@
   <div class="container">
     <div class="sec-head reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
       <div>
-        <span class="sec-label">⭐ Featured Products</span>
-        <h2>Staff Picks</h2>
+        <span class="sec-label" data-en="⭐ Featured Products" data-bn="⭐ বিশেষ পণ্য">⭐ Featured Products</span>
+        <h2 data-en="Staff Picks" data-bn="দোকানের নির্বাচিত পণ্য">Staff Picks</h2>
         <div class="divider"></div>
       </div>
-      <a href="{{ url_for('machines') }}" class="btn btn-green btn-sm"><i class="fas fa-arrow-right"></i> View All</a>
+      <a href="{{ url_for('machines') }}" class="btn btn-green btn-sm"><i class="fas fa-arrow-right"></i> <span data-en="View All" data-bn="সব দেখুন">View All</span></a>
     </div>
     <div class="prod-grid">
       {% for p in featured_products %}
@@ -194,9 +142,9 @@
 <section class="section section-alt" id="prebook-offers">
   <div class="container">
     <div class="sec-head center reveal">
-      <span class="sec-label" style="background:var(--rust);color:#fff;">🔥 Pre-Book Offers</span>
-      <h2>Book Now — Price May Rise Soon!</h2>
-      <p>These products have been identified as likely to increase in price. Pre-Book today at current price — pay a small deposit to lock it in.</p>
+      <span class="sec-label" style="background:var(--rust);color:#fff;" data-en="🔥 Pre-Book Offers" data-bn="🔥 প্রি-বুক অফার">🔥 Pre-Book Offers</span>
+      <h2 data-en="Pre-Book Enquiries" data-bn="প্রি-বুক সংক্রান্ত জিজ্ঞাসা">Pre-Book Enquiries</h2>
+      <p data-en="Send a request for a listed offer. The store will confirm availability, current terms, any deposit and the final price before accepting the booking." data-bn="তালিকাভুক্ত অফারের জন্য অনুরোধ পাঠান। বুকিং গ্রহণের আগে দোকান থেকে প্রাপ্যতা, শর্ত, প্রযোজ্য অগ্রিম এবং চূড়ান্ত মূল্য নিশ্চিত করা হবে।">Send a request for a listed offer. The store will confirm availability, current terms, any deposit and the final price before accepting the booking.</p>
       <div class="divider"></div>
     </div>
     {% set offers = prebook_offers_data if prebook_offers_data is defined else [] %}
@@ -204,23 +152,24 @@
     <div class="prod-grid" style="margin-top:28px;">
       {% for o in offers %}
       <div class="reveal" style="background:#fff;border-radius:var(--rl);overflow:hidden;box-shadow:var(--shl);border:2px solid var(--gold);display:flex;flex-direction:column;position:relative;">
-        <div style="position:absolute;top:10px;left:10px;z-index:2;background:var(--rust);color:#fff;font-size:.63rem;font-weight:700;padding:3px 10px;border-radius:50px;">🔥 PRE-BOOK OFFER</div>
+        <div style="position:absolute;top:10px;left:10px;z-index:2;background:var(--rust);color:#fff;font-size:.63rem;font-weight:700;padding:3px 10px;border-radius:50px;" data-en="🔥 PRE-BOOK OFFER" data-bn="🔥 প্রি-বুক অফার">🔥 PRE-BOOK OFFER</div>
         <div style="aspect-ratio:4/3;background:var(--gray1);overflow:hidden;display:flex;align-items:center;justify-content:center;">
           {% if o.image() %}<img src="{{ o.image() }}" alt="{{ o.product_name }}" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:10px;"/>
           {% else %}<div style="font-size:2.5rem;opacity:.2;">📦</div>{% endif %}
         </div>
         <div style="padding:14px 14px 8px;flex:1;display:flex;flex-direction:column;gap:5px;">
-          {% if o.product_brand %}<div style="font-size:.68rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.06em;">{{ o.product_brand }}</div>{% endif %}
-          <h3 style="font-size:.9rem;font-weight:700;color:var(--text);line-height:1.3;">{{ o.product_name }}</h3>
+          {% if o.product_brand %}<div style="font-size:.68rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.06em;"><span data-en="{{ o.product_brand|e }}" data-bn="{{ (o.product_brand_bn or o.product_brand)|e }}">{{ o.product_brand }}</span></div>{% endif %}
+          <h3 style="font-size:.9rem;font-weight:700;color:var(--text);line-height:1.3;"><span data-en="{{ o.product_name|e }}" data-bn="{{ (o.product_name_bn or o.product_name)|e }}">{{ o.product_name }}</span></h3>
           <div style="background:var(--cream);border-radius:8px;padding:8px 10px;font-size:.79rem;">
-            {% if o.current_price %}<div style="display:flex;justify-content:space-between;"><span style="color:var(--tlt);">Current:</span><span style="font-weight:700;color:var(--g3);">{{ o.current_price }}</span></div>{% endif %}
-            {% if o.expected_price %}<div style="display:flex;justify-content:space-between;margin-top:2px;"><span style="color:var(--tlt);">Expected:</span><span style="font-weight:700;color:var(--rust);">{{ o.expected_price }}</span></div>{% endif %}
+            {% if o.current_price %}<div style="display:flex;justify-content:space-between;"><span style="color:var(--tlt);" data-en="Current:" data-bn="বর্তমান:">Current:</span><span style="font-weight:700;color:var(--g3);">{{ o.current_price }}</span></div>{% endif %}
+            {% if o.expected_price %}<div style="display:flex;justify-content:space-between;margin-top:2px;"><span style="color:var(--tlt);" data-en="Expected:" data-bn="সম্ভাব্য:">Expected:</span><span style="font-weight:700;color:var(--rust);">{{ o.expected_price }}</span></div>{% endif %}
           </div>
-          {% if o.offer_deadline %}<div style="font-size:.72rem;color:var(--rust);font-weight:600;">⏰ {{ o.offer_deadline }}</div>{% endif %}
+          {% if o.reason %}<p style="font-size:.74rem;color:var(--tmid);line-height:1.5;"><span data-en="{{ o.reason|e }}" data-bn="{{ (o.reason_bn or o.reason)|e }}">{{ o.reason }}</span></p>{% endif %}
+          {% if o.offer_deadline %}<div style="font-size:.72rem;color:var(--rust);font-weight:600;">⏰ <span data-en="{{ o.offer_deadline|e }}" data-bn="{{ (o.offer_deadline_bn or o.offer_deadline)|e }}">{{ o.offer_deadline }}</span></div>{% endif %}
         </div>
         <div style="padding:9px 14px 14px;display:flex;gap:7px;">
-          <a href="https://wa.me/{{ whatsapp }}?text={{ (o.product_name + ' Pre-Book করতে চাই — আজকের দামে বুক করব।')|urlencode }}" class="p-wa" target="_blank" rel="noopener" style="flex:1;"><i class="fab fa-whatsapp"></i> Book Now</a>
-          <a href="{{ url_for('prebook') }}#booking-form" class="p-call" style="background:var(--gold);color:var(--g0);" title="Fill booking form"><i class="fas fa-edit"></i></a>
+          <a href="https://wa.me/{{ whatsapp }}?text={{ ('I would like to enquire about pre-booking ' + o.product_name)|urlencode }}" data-wa-phone="{{ whatsapp }}" data-wa-en="{{ ('I would like to enquire about pre-booking ' + o.product_name)|e }}" data-wa-bn="{{ ((o.product_name_bn or o.product_name) + ' সম্পর্কে প্রি-বুকের তথ্য জানতে চাই।')|e }}" class="p-wa" target="_blank" rel="noopener" style="flex:1;"><i class="fab fa-whatsapp"></i> <span data-en="Book Now" data-bn="এখনই অনুরোধ করুন">Book Now</span></a>
+          <a href="{{ url_for('prebook') }}#booking-form" class="p-call" style="background:var(--gold);color:var(--g0);" title="Fill booking form" aria-label="Fill booking form"><i class="fas fa-edit"></i></a>
         </div>
       </div>
       {% endfor %}
@@ -228,11 +177,11 @@
     {% else %}
     <div style="text-align:center;padding:40px 20px;" class="reveal">
       <div style="font-size:2.5rem;margin-bottom:12px;">🏷️</div>
-      <p style="color:var(--tlt);font-size:.88rem;margin-bottom:18px;">No special pre-book offers at the moment. Check back soon!</p>
+      <p style="color:var(--tlt);font-size:.88rem;margin-bottom:18px;" data-en="No special pre-book offers at the moment. Check back soon!" data-bn="এই মুহূর্তে বিশেষ প্রি-বুক অফার নেই। পরে আবার দেখুন।">No special pre-book offers at the moment. Check back soon!</p>
     </div>
     {% endif %}
     <div style="text-align:center;margin-top:28px;" class="reveal">
-      <a href="{{ url_for('prebook') }}" class="btn btn-primary"><i class="fas fa-bookmark"></i> View All Pre-Book Options</a>
+      <a href="{{ url_for('prebook') }}" class="btn btn-primary"><i class="fas fa-bookmark"></i> <span data-en="View All Pre-Book Options" data-bn="সব প্রি-বুক অপশন দেখুন">View All Pre-Book Options</span></a>
     </div>
   </div>
 </section>
@@ -240,7 +189,7 @@
 <!-- ── BRANDS ─────────────────────────────────────────────────────── -->
 <section class="section section-alt" style="padding:42px 20px;">
   <div class="container">
-    <div class="sec-head center reveal"><span class="sec-label">Trusted Brands</span><h2>Brands We Stock</h2><div class="divider"></div></div>
+    <div class="sec-head center reveal"><span class="sec-label" data-en="BRAND REFERENCES" data-bn="ব্র্যান্ড পরিচিতি">BRAND REFERENCES</span><h2 data-en="Brands Customers May Enquire About" data-bn="যেসব ব্র্যান্ড সম্পর্কে জানতে পারেন">Brands Customers May Enquire About</h2><p data-en="Reference names only; this list does not confirm current stock or brand authorization." data-bn="এগুলো পরিচিতির জন্য দেওয়া নাম; এই তালিকা বর্তমান স্টক বা অনুমোদিত ডিলারশিপ নিশ্চিত করে না।">Reference names only; this list does not confirm current stock or brand authorization.</p><div class="divider"></div></div>
     <div class="brands-row reveal" style="margin-top:22px;">
       {% for brand in ['Changchai','Changfa','CD Original','EMEi','ACI Motors','CBM Builders','LEO Pump','Gazi','Marquis','Walton','Shimge','XPART','D.Swan','Pedrollo','BG','kazoli & Mingdong-Generator','Mobil','RFL','A1','PCL','Sifang','Amanat','Molla','Pump House','JD','Orix','Bengal Plastic','National polymers','RAK','BRB','Gulf'] %}
       <div class="brand-pill">{{ brand }}</div>
@@ -253,18 +202,18 @@
 <section class="section section-alt">
   <div class="container">
     <div class="sec-head center reveal">
-      <span class="sec-label">Customer Reviews</span>
-      <h2>What Our Customers Say</h2>
-      <p>Real feedback from farmers across Jamalpur, Mymensingh, Tangail, Netrokona, and Sherpur.</p>
+      <span class="sec-label" data-en="CUSTOMER FEEDBACK" data-bn="গ্রাহকের মতামত">CUSTOMER FEEDBACK</span>
+      <h2 data-en="What Customers Have Shared" data-bn="গ্রাহকরা যা জানিয়েছেন">What Customers Have Shared</h2>
+      <p data-en="Only customer-submitted reviews approved by our team are displayed." data-bn="শুধুমাত্র গ্রাহকের পাঠানো এবং আমাদের টিম কর্তৃক অনুমোদিত মতামত দেখানো হয়।">Only customer-submitted reviews approved by our team are displayed.</p>
       <div class="divider"></div>
     </div>
     <div class="rev-grid">
       {% for r in reviews %}
       <article class="rev-card reveal">
-        <div class="rev-stars">{% for i in range(r.rating) %}★{% endfor %}{% for i in range(5 - r.rating) %}☆{% endfor %}</div>
+        <div class="rev-stars">{% for i in range(r.rating or 0) %}★{% endfor %}{% for i in range(5 - (r.rating or 0)) %}☆{% endfor %}</div>
         <p class="rev-text">"{{ r.review_text }}"</p>
         <div class="rev-author">
-          <div class="rev-av">{{ r.reviewer_name[0] }}</div>
+          <div class="rev-av">{{ (r.reviewer_name or 'C')[0] }}</div>
           <div>
             <div class="rev-name">{{ r.reviewer_name }}</div>
             {% if r.reviewer_location %}<div class="rev-loc">📍 {{ r.reviewer_location }}</div>{% endif %}
@@ -272,28 +221,30 @@
           </div>
         </div>
       </article>
+      {% else %}
+      <div class="category-empty" data-en="No approved customer reviews yet. Customers can submit an honest review for moderation." data-bn="এখনো অনুমোদিত গ্রাহক মতামত নেই। গ্রাহকরা যাচাইয়ের জন্য সৎ মতামত পাঠাতে পারেন।">No approved customer reviews yet. Customers can submit an honest review for moderation.</div>
       {% endfor %}
     </div>
 
     <!-- See All Reviews Button -->
     <div style="text-align:center;margin-top:32px;" class="reveal">
       <a href="{{ url_for('all_reviews') }}" class="btn btn-green" style="padding:12px 28px;font-size:.95rem;">
-        <i class="fas fa-arrow-right"></i> See All Reviews
+        <i class="fas fa-arrow-right"></i> <span data-en="See All Reviews" data-bn="সব মতামত দেখুন">See All Reviews</span>
       </a>
     </div>
 
     <!-- Review form -->
     <div style="margin-top:40px;background:#fff;border-radius:var(--rxl);padding:28px;box-shadow:var(--sh);" class="reveal">
-      <h3 style="font-family:var(--fh);color:var(--g1);margin-bottom:18px;">Leave Your Review</h3>
+      <h3 style="font-family:var(--fh);color:var(--g1);margin-bottom:18px;" data-en="Leave Your Review" data-bn="আপনার মতামত দিন">Leave Your Review</h3>
       <form action="{{ url_for('submit_review') }}" method="POST">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <div class="form-honey" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="form-honey" aria-hidden="true"><label><span data-en="Leave this field empty" data-bn="এই ঘরটি খালি রাখুন">Leave this field empty</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="form-grid" style="margin-bottom:14px;">
-          <div class="form-group"><label>Your Name *</label><input type="text" name="name" required placeholder="e.g. Md. Karim Hossain"/></div>
-          <div class="form-group"><label>Your Location</label><input type="text" name="location" placeholder="e.g. Jamalpur Sadar"/></div>
-          <div class="form-group full"><label>Your Review *</label><textarea name="review" rows="3" required placeholder="Share your experience in Bangla or English..."></textarea></div>
+          <div class="form-group"><label data-en="Your Name *" data-bn="আপনার নাম *">Your Name *</label><input type="text" name="name" required placeholder="e.g. Md. Karim Hossain" data-placeholder-en="e.g. Md. Karim Hossain" data-placeholder-bn="যেমন: মোঃ করিম হোসেন"/></div>
+          <div class="form-group"><label data-en="Your Location" data-bn="আপনার অবস্থান">Your Location</label><input type="text" name="location" placeholder="e.g. Jamalpur Sadar" data-placeholder-en="e.g. Jamalpur Sadar" data-placeholder-bn="যেমন: জামালপুর সদর"/></div>
+          <div class="form-group full"><label data-en="Your Review *" data-bn="আপনার মতামত *">Your Review *</label><textarea name="review" rows="3" required placeholder="Share your experience in Bangla or English..." data-placeholder-en="Share your experience in Bangla or English..." data-placeholder-bn="বাংলা বা ইংরেজিতে আপনার অভিজ্ঞতা লিখুন..."></textarea></div>
         </div>
-        <button type="submit" class="btn btn-green"><i class="fas fa-paper-plane"></i> Submit Review</button>
+        <button type="submit" class="btn btn-green"><i class="fas fa-paper-plane"></i> <span data-en="Submit Review" data-bn="মতামত পাঠান">Submit Review</span></button>
       </form>
     </div>
   </div>
@@ -305,22 +256,22 @@
     <div class="about-grid">
       <div class="about-img-wrap reveal">
         <img class="about-img" src="{{ url_for('static', filename='img/store-front.png') }}" alt="M/S. Sotota Machineries Store Station Road Jamalpur"/>
-        <div class="about-badge"><div class="num">20+</div><div class="lbl">Years of Trust</div></div>
+        <div class="about-badge"><div class="num">20+</div><div class="lbl" data-en="Years of Trust" data-bn="বিশ্বাসের পথচলা">Years of Trust</div></div>
       </div>
       <div class="about-content reveal">
-        <span class="sec-label">About Us</span>
-        <h2>Your Trusted Partner Since 2005</h2>
-        <p>M/S. Sotota Machineries Store has been serving the farmers and households of Jamalpur, Mymensingh Division for over 20 years from Station Road.</p>
-        <p>We serve customers from Jamalpur Sadar, Islampur, Sarishabari, Dewanganj, and neighboring districts including Tangail, Netrokona, Sherpur, and beyond.</p>
+        <span class="sec-label" data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</span>
+        <h2 data-en="Your Trusted Partner Since 2005" data-bn="২০০৫ সাল থেকে আপনার বিশ্বস্ত সঙ্গী">Your Trusted Partner Since 2005</h2>
+        <p data-en="M/S. Sotota Machineries Store has been serving the farmers and households of Jamalpur, Mymensingh Division since 2005 from Station Road." data-bn="মেসার্স সততা মেশিনারিজ ২০০৫ সাল থেকে জামালপুরের স্টেশন রোডে কৃষক ও পরিবারের জন্য পণ্য ও তথ্যসেবা দিয়ে আসছে।">M/S. Sotota Machineries Store has been serving the farmers and households of Jamalpur, Mymensingh Division for over 20 years from Station Road.</p>
+        <p data-en="We welcome enquiries from Jamalpur Sadar, Islampur, Sarishabari, Dewanganj and nearby districts including Tangail, Netrokona and Sherpur. Nationwide delivery is checked for each destination." data-bn="জামালপুর সদর, ইসলামপুর, সরিষাবাড়ী, দেওয়ানগঞ্জ এবং টাঙ্গাইল, নেত্রকোনা ও শেরপুরসহ আশপাশের জেলা থেকে যোগাযোগ স্বাগত। প্রতিটি গন্তব্যের জন্য দেশব্যাপী ডেলিভারির সুযোগ যাচাই করা হয়।">We serve customers from Jamalpur Sadar, Islampur, Sarishabari, Dewanganj, and neighboring districts including Tangail, Netrokona, Sherpur, and beyond.</p>
         <ul class="about-list">
-          <li>Original products from 30+ reputed brands</li>
-          <li>Video call demos — see products live</li>
-          <li>Delivery across Mymensingh Division</li>
-          <li>Flexible pricing via WhatsApp or phone</li>
+          <li data-en="Products from brands customers may enquire about" data-bn="পরিচিত বিভিন্ন ব্র্যান্ডের পণ্য সম্পর্কে জানতে পারেন">Products from brands customers may enquire about</li>
+          <li data-en="Video-call demos — view products live" data-bn="ভিডিও কল ডেমো — সরাসরি পণ্য দেখুন">Video call demos — see products live</li>
+          <li data-en="Delivery enquiries across Bangladesh" data-bn="দেশব্যাপী ডেলিভারি সংক্রান্ত জিজ্ঞাসা">Delivery enquiries across Bangladesh</li>
+          <li data-en="Confirm price and terms by WhatsApp or phone" data-bn="WhatsApp বা ফোনে মূল্য ও শর্ত নিশ্চিত করুন">Flexible pricing via WhatsApp or phone</li>
         </ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;">
-          <a href="{{ url_for('about') }}" class="btn btn-green"><i class="fas fa-info-circle"></i> Learn More</a>
-          <a href="{{ url_for('contact') }}" class="btn btn-primary"><i class="fas fa-map-marker-alt"></i> Find Us</a>
+          <a href="{{ url_for('about') }}" class="btn btn-green"><i class="fas fa-info-circle"></i> <span data-en="Learn More" data-bn="আরও জানুন">Learn More</span></a>
+          <a href="{{ url_for('contact') }}" class="btn btn-primary"><i class="fas fa-map-marker-alt"></i> <span data-en="Find Us" data-bn="আমাদের খুঁজুন">Find Us</span></a>
         </div>
       </div>
     </div>
@@ -332,34 +283,34 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;">
       <div class="reveal">
-        <span class="sec-label">📹 Product Videos</span>
-        <h2 style="font-family:var(--fh);font-size:clamp(1.6rem,2.8vw,2.2rem);color:#fff;margin:10px 0 14px;">See Our Products in Action</h2>
-        <p style="color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:20px;">Watch real demos of diesel engines, power tillers, pumps and more. Our customers also share videos of products they bought from us — so you can see real quality before you buy.</p>
+        <span class="sec-label" data-en="📹 Product Videos" data-bn="📹 পণ্যের ভিডিও">📹 Product Videos</span>
+        <h2 style="font-family:var(--fh);font-size:clamp(1.6rem,2.8vw,2.2rem);color:#fff;margin:10px 0 14px;" data-en="See Our Products in Action" data-bn="কাজের অবস্থায় আমাদের পণ্য দেখুন">See Our Products in Action</h2>
+        <p style="color:rgba(255,255,255,.72);line-height:1.75;margin-bottom:20px;" data-en="Watch real demos of diesel engines, power tillers, pumps and more. Our customers also share videos of products they bought from us — so you can see real quality before you enquire." data-bn="ডিজেল ইঞ্জিন, পাওয়ার টিলার, পাম্পসহ বিভিন্ন পণ্যের বাস্তব ডেমো দেখুন। গ্রাহকরাও কেনা পণ্যের ভিডিও শেয়ার করতে পারেন — যোগাযোগের আগে পণ্য সম্পর্কে ধারণা পেতে।">Watch real demos of diesel engines, power tillers, pumps and more. Our customers also share videos of products they bought from us — so you can see real quality before you buy.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="{{ url_for('videos') }}" class="btn btn-primary"><i class="fas fa-play-circle"></i> Watch Videos</a>
-          <a href="{{ url_for('videos') }}#submit" class="btn btn-outline"><i class="fas fa-upload"></i> Share Your Video</a>
+          <a href="{{ url_for('videos') }}" class="btn btn-primary"><i class="fas fa-play-circle"></i> <span data-en="Watch Videos" data-bn="ভিডিও দেখুন">Watch Videos</span></a>
+          <a href="{{ url_for('videos') }}#submit" class="btn btn-outline"><i class="fas fa-upload"></i> <span data-en="Share Your Video" data-bn="আপনার ভিডিও পাঠান">Share Your Video</span></a>
         </div>
       </div>
       <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;text-align:center;">
           <div style="font-size:2rem;margin-bottom:8px;">🎥</div>
-          <div style="color:#fff;font-weight:700;font-size:.88rem;">Admin Videos</div>
-          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;">Official product demos from our store</div>
+          <div style="color:#fff;font-weight:700;font-size:.88rem;" data-en="Store Videos" data-bn="দোকানের ভিডিও">Store Videos</div>
+          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;" data-en="Official product demos from our store" data-bn="দোকানের পক্ষ থেকে পণ্যের ডেমো">Official product demos from our store</div>
         </div>
         <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;text-align:center;">
           <div style="font-size:2rem;margin-bottom:8px;">👨‍🌾</div>
-          <div style="color:#fff;font-weight:700;font-size:.88rem;">Customer Videos</div>
-          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;">Real buyers sharing their experience</div>
+          <div style="color:#fff;font-weight:700;font-size:.88rem;" data-en="Customer Videos" data-bn="গ্রাহকের ভিডিও">Customer Videos</div>
+          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;" data-en="Customers sharing their experience" data-bn="গ্রাহকদের অভিজ্ঞতা শেয়ার করা ভিডিও">Customers sharing their experience</div>
         </div>
         <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;text-align:center;">
           <div style="font-size:2rem;margin-bottom:8px;">✅</div>
-          <div style="color:#fff;font-weight:700;font-size:.88rem;">Admin Approved</div>
-          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;">Every video is reviewed before publishing</div>
+          <div style="color:#fff;font-weight:700;font-size:.88rem;" data-en="Reviewed before publishing" data-bn="প্রকাশের আগে যাচাই করা হয়">Reviewed before publishing</div>
+          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;" data-en="Every video is reviewed by our team" data-bn="প্রতিটি ভিডিও আমাদের টিম যাচাই করে">Every video is reviewed by our team</div>
         </div>
         <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;text-align:center;">
           <div style="font-size:2rem;margin-bottom:8px;">📱</div>
-          <div style="color:#fff;font-weight:700;font-size:.88rem;">Easy to Submit</div>
-          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;">Just Upload Your Videos!</div>
+          <div style="color:#fff;font-weight:700;font-size:.88rem;" data-en="Easy to Submit" data-bn="সহজে পাঠান">Easy to Submit</div>
+          <div style="color:rgba(255,255,255,.55);font-size:.75rem;margin-top:4px;" data-en="Submit a video from your phone" data-bn="মোবাইল থেকেই ভিডিও পাঠান">Submit a video from your phone</div>
         </div>
       </div>
     </div>
@@ -371,18 +322,18 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;">
       <div class="reveal">
-        <span class="sec-label" style="background:var(--gold);color:var(--g0);">📦 Pre-Book & Order</span>
-        <h2 style="font-family:var(--fh);font-size:clamp(1.6rem,2.8vw,2.2rem);color:var(--g1);margin:10px 0 14px;">Can't Find What You Need?</h2>
-        <p style="color:var(--tmid);line-height:1.75;margin-bottom:14px;">If a product you need is not available in your local market — don't worry. Place a pre-book order with us. We will source it and deliver it to you.</p>
+        <span class="sec-label" style="background:var(--gold);color:var(--g0);" data-en="📦 Pre-Book & Order" data-bn="📦 প্রি-বুক ও অর্ডার">📦 Pre-Book & Order</span>
+        <h2 style="font-family:var(--fh);font-size:clamp(1.6rem,2.8vw,2.2rem);color:var(--g1);margin:10px 0 14px;" data-en="Can't Find What You Need?" data-bn="আপনার প্রয়োজনীয় পণ্য খুঁজে পাচ্ছেন না?">Can't Find What You Need?</h2>
+        <p style="color:var(--tmid);line-height:1.75;margin-bottom:14px;" data-en="If a product you need is not listed, send a pre-book or pre-order request. Our team will check sourcing, availability and delivery and confirm the terms before accepting an order." data-bn="আপনার প্রয়োজনীয় পণ্য তালিকায় না থাকলে প্রি-বুক বা প্রি-অর্ডারের অনুরোধ পাঠান। অর্ডার গ্রহণের আগে পণ্য সংগ্রহ, প্রাপ্যতা ও ডেলিভারির শর্ত আমাদের টিম নিশ্চিত করবে।">If a product you need is not available in your local market — don't worry. Place a pre-book order with us. We will source it and deliver it to you.</p>
         <ul style="list-style:none;padding:0;margin-bottom:22px;">
-          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> Agricultural machines, motors, pumps, spare parts</li>
-          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> Place order with a small deposit amount</li>
-          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> We confirm, source and deliver to you</li>
-          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> Track your order status with your order number</li>
+          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> <span data-en="Agricultural machines, motors, pumps, spare parts" data-bn="কৃষি যন্ত্রপাতি, মোটর, পাম্প ও খুচরা যন্ত্রাংশ">Agricultural machines, motors, pumps, spare parts</span></li>
+          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> <span data-en="Discuss any required deposit with our team" data-bn="প্রযোজ্য অগ্রিমের বিষয়ে আমাদের টিমের সাথে আলোচনা করুন">Discuss any required deposit with our team</span></li>
+          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> <span data-en="We confirm availability, sourcing and delivery options" data-bn="আমরা প্রাপ্যতা, পণ্য সংগ্রহ ও ডেলিভারির সুযোগ নিশ্চিত করি">We confirm availability, sourcing and delivery options</span></li>
+          <li style="display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--tmid);font-size:.88rem;"><span style="color:var(--g3);font-weight:700;margin-top:2px;">✓</span> <span data-en="Track your request with its reference number" data-bn="রেফারেন্স নম্বর দিয়ে আপনার অনুরোধের অবস্থা দেখুন">Track your request with its reference number</span></li>
         </ul>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a href="{{ url_for('prebook') }}" class="btn btn-primary"><i class="fas fa-shopping-cart"></i> Pre-Book (Lock Price)</a>
-          <a href="{{ url_for('prebook_track') }}" class="btn btn-green"><i class="fas fa-search"></i> Track My Order</a>
+          <a href="{{ url_for('prebook') }}" class="btn btn-primary"><i class="fas fa-shopping-cart"></i> <span data-en="Pre-Book (Request)" data-bn="প্রি-বুক (অনুরোধ)">Pre-Book (Request)</span></a>
+          <a href="{{ url_for('prebook_track') }}" class="btn btn-green"><i class="fas fa-search"></i> <span data-en="Track My Request" data-bn="আমার অনুরোধ ট্র্যাক করুন">Track My Request</span></a>
         </div>
       </div>
       <div class="reveal">
@@ -390,21 +341,21 @@
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
             <div style="width:48px;height:48px;background:var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📦</div>
             <div>
-              <div style="font-weight:700;color:var(--g1);font-size:.95rem;">How It Works</div>
-              <div style="font-size:.75rem;color:var(--tlt);">Simple 4-step process</div>
+              <div style="font-weight:700;color:var(--g1);font-size:.95rem;" data-en="How It Works" data-bn="যেভাবে কাজ করে">How It Works</div>
+              <div style="font-size:.75rem;color:var(--tlt);" data-en="Simple 4-step process" data-bn="সহজ ৪টি ধাপ">Simple 4-step process</div>
             </div>
           </div>
-          {% for step, icon, title, desc in [
-            ('01', '📝', 'Fill the Form', 'Tell us what product you need with all details and specs'),
-            ('02', '📞', 'We Contact You', 'We call/WhatsApp you to confirm the order and deposit'),
-            ('03', '🔍', 'We Source It', 'We find and confirm your product from trusted suppliers'),
-            ('04', '🚚', 'We Deliver', 'Product delivered to you at your location')
+          {% for step, icon, title, title_bn, desc, desc_bn in [
+            ('01', '📝', 'Fill the Form', 'ফর্ম পূরণ করুন', 'Tell us what product you need with useful details and specifications', 'প্রয়োজনীয় পণ্য ও তার বিবরণ/স্পেসিফিকেশন জানান'),
+            ('02', '📞', 'We Contact You', 'আমরা যোগাযোগ করব', 'We contact you to discuss availability, terms and next steps', 'প্রাপ্যতা, শর্ত ও পরবর্তী পদক্ষেপ নিয়ে যোগাযোগ করব'),
+            ('03', '🔍', 'We Check Supply', 'পণ্য সংগ্রহ যাচাই', 'We check with the store and suppliers before confirming', 'নিশ্চিত করার আগে দোকান ও সরবরাহকারীর সাথে যাচাই করি'),
+            ('04', '🚚', 'We Arrange Delivery', 'ডেলিভারির ব্যবস্থা', 'Delivery or collection is arranged after agreement', 'সম্মতির পর ডেলিভারি বা দোকান থেকে সংগ্রহের ব্যবস্থা হয়')
           ] %}
           <div style="display:flex;gap:14px;padding:12px 0;{% if not loop.last %}border-bottom:1px solid var(--gray2);{% endif %}">
             <div style="width:32px;height:32px;background:var(--g3);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700;flex-shrink:0;">{{ step }}</div>
             <div>
-              <div style="font-weight:700;font-size:.85rem;color:var(--g1);">{{ icon }} {{ title }}</div>
-              <div style="font-size:.76rem;color:var(--tlt);line-height:1.5;margin-top:2px;">{{ desc }}</div>
+              <div style="font-weight:700;font-size:.85rem;color:var(--g1);">{{ icon }} <span data-en="{{ title|e }}" data-bn="{{ title_bn|e }}">{{ title }}</span></div>
+              <div style="font-size:.76rem;color:var(--tlt);line-height:1.5;margin-top:2px;"><span data-en="{{ desc|e }}" data-bn="{{ desc_bn|e }}">{{ desc }}</span></div>
             </div>
           </div>
           {% endfor %}
@@ -421,32 +372,32 @@
       <div class="info-strip-item">
         <div class="info-icon" style="background:var(--g3);">📍</div>
         <div>
-          <div class="info-label">Our Location</div>
-          <div class="info-val">Station Road, Jamalpur<br><span class="info-sub">Mymensingh Division, Bangladesh</span></div>
+          <div class="info-label" data-en="Our Location" data-bn="আমাদের ঠিকানা">Our Location</div>
+          <div class="info-val"><span data-en="Station Road, Jamalpur" data-bn="স্টেশন রোড, জামালপুর">Station Road, Jamalpur</span><br><span class="info-sub" data-en="Mymensingh Division, Bangladesh" data-bn="ময়মনসিংহ বিভাগ, বাংলাদেশ">Mymensingh Division, Bangladesh</span></div>
         </div>
       </div>
       <div class="info-strip-item">
         <div class="info-icon" style="background:var(--gold);">🕐</div>
         <div>
-          <div class="info-label">Working Hours</div>
-          <div class="info-val">Monday–Thursday & Saturday–Sunday<br><span class="info-sub">10:00 AM – 10:00 PM · Friday: Closed</span></div>
+          <div class="info-label" data-en="Working Hours" data-bn="খোলার সময়">Working Hours</div>
+          <div class="info-val"><span data-en="Monday–Thursday & Saturday–Sunday" data-bn="সোমবার–বৃহস্পতিবার ও শনিবার–রবিবার">Monday–Thursday & Saturday–Sunday</span><br><span class="info-sub" data-en="10:00 AM – 10:00 PM · Friday: Closed" data-bn="সকাল ১০টা – রাত ১০টা · শুক্রবার বন্ধ">10:00 AM – 10:00 PM · Friday: Closed</span></div>
         </div>
       </div>
       <div class="info-strip-item">
         <div class="info-icon" style="background:#1877F2;"><i class="fab fa-facebook-f" style="color:#fff;font-size:.9rem;"></i></div>
         <div>
-          <div class="info-label">Follow Us</div>
+          <div class="info-label" data-en="Follow Us" data-bn="আমাদের অনুসরণ করুন">Follow Us</div>
           <a href="https://www.facebook.com/SototaMachineries" target="_blank" rel="noopener" style="text-decoration:none;">
-            <div class="info-val">Sotota Machineries<br><span class="info-sub">Latest products & offers</span></div>
+            <div class="info-val">Sotota Machineries<br><span class="info-sub" data-en="Latest products & offers" data-bn="নতুন পণ্য ও অফার">Latest products & offers</span></div>
           </a>
         </div>
       </div>
       <div class="info-strip-item">
         <div class="info-icon" style="background:#25D366;"><i class="fab fa-whatsapp" style="color:#fff;font-size:.9rem;"></i></div>
         <div>
-          <div class="info-label">WhatsApp</div>
+          <div class="info-label" data-en="WhatsApp" data-bn="হোয়াটসঅ্যাপ">WhatsApp</div>
           <a href="https://wa.me/{{ whatsapp }}?text=আমি+সততা+মেশিনারিজ+থেকে+পণ্যের+দাম+জানতে+চাই।" target="_blank" rel="noopener" style="text-decoration:none;">
-            <div class="info-val">Chat for price & order<br><span class="info-sub">Quick reply during open hours</span></div>
+            <div class="info-val"><span data-en="Ask about products & orders" data-bn="পণ্য ও অর্ডার সম্পর্কে জানুন">Chat for price & order</span><br><span class="info-sub" data-en="Quick reply during open hours" data-bn="খোলা থাকার সময় দ্রুত উত্তর">Quick reply during open hours</span></div>
           </a>
         </div>
       </div>
@@ -473,11 +424,11 @@
       <div id="modal-specs" style="margin-bottom:18px;"></div>
       <div style="background:var(--cream);border-radius:10px;padding:12px 14px;font-size:.8rem;color:var(--tmid);margin-bottom:18px;">
         <i class="fas fa-tag" style="color:var(--g3);margin-right:6px;"></i>
-        Price is negotiable — contact us for the best deal!
+        <span data-en="Contact us for current price and availability." data-bn="বর্তমান মূল্য ও প্রাপ্যতা জানতে যোগাযোগ করুন।">Contact us for current price and availability.</span>
       </div>
       <div style="display:flex;gap:10px;">
         <a id="modal-wa" href="#" class="btn btn-wa" style="flex:1;justify-content:center;" target="_blank" rel="noopener">
-          <i class="fab fa-whatsapp"></i> Get Price on WhatsApp
+          <i class="fab fa-whatsapp"></i> <span data-en="Ask about price on WhatsApp" data-bn="WhatsApp-এ মূল্য জানতে চান">Ask about price on WhatsApp</span>
         </a>
         <a id="modal-call" href="tel:{{ phone }}" class="btn btn-green" style="padding:11px 16px;">
           <i class="fas fa-phone"></i>
@@ -493,10 +444,11 @@ function openProductModal(card) {
     document.getElementById('modal-img').src   = d.image || '';
     document.getElementById('modal-img').alt   = d.name  || '';
     document.getElementById('modal-img').style.display = d.image ? 'block' : 'none';
-    document.getElementById('modal-brand').textContent = d.brand || '';
-    document.getElementById('modal-name').textContent  = d.name  || '';
-    document.getElementById('modal-model').textContent = d.model ? 'Model: ' + d.model : '';
-    document.getElementById('modal-desc').textContent  = d.desc  || d.description || '';
+    const isBangla = document.documentElement.lang === 'bn';
+    document.getElementById('modal-brand').textContent = isBangla ? (d.brand_bn || d.brand || '') : (d.brand || '');
+    document.getElementById('modal-name').textContent  = isBangla ? (d.name_bn || d.name || '') : (d.name || '');
+    document.getElementById('modal-model').textContent = d.model ? (isBangla ? 'মডেল: ' : 'Model: ') + d.model : '';
+    document.getElementById('modal-desc').textContent  = isBangla ? (d.desc_bn || d.desc || '') : (d.desc || d.description || '');
     const badge = document.getElementById('modal-badge');
     if (d.badge) {
       badge.textContent = d.badge; badge.style.display = 'inline-block';
@@ -511,7 +463,7 @@ function openProductModal(card) {
       });
       html += '</div>'; specsEl.innerHTML = html;
     } else { specsEl.innerHTML=''; }
-    const msg = d.waMsg || (d.name + ' সম্পর্কে দাম ও স্টক জানতে চাই।');
+    const msg = isBangla ? (d.waMsgBn || ((d.name_bn || d.name || '') + ' সম্পর্কে দাম ও প্রাপ্যতা জানতে চাই।')) : (d.waMsg || ((d.name || '') + ' - please contact us for price and availability.'));
     document.getElementById('modal-wa').href = 'https://wa.me/{{ whatsapp }}?text=' + encodeURIComponent(msg);
     const modal = document.getElementById('prod-modal');
     modal.style.display = 'flex';

@@ -5,15 +5,15 @@
 
 <section class="page-hero">
   <div class="ph-inner">
-    <span class="sec-label" style="background:var(--gold);color:var(--g0);">📋 Pre-Book</span>
-    <h1>Pre-Book a Product</h1>
-    <p>Book a product today at the current price before it goes up. Pay a small deposit to lock in today's price — collect or receive delivery at your preferred time.</p>
+    <span class="sec-label" style="background:var(--gold);color:var(--g0);" data-en="📋 Pre-Book" data-bn="📋 প্রি-বুক">📋 Pre-Book</span>
+    <h1 data-en="Send a Pre-Book Request" data-bn="প্রি-বুকের অনুরোধ পাঠান">Send a Pre-Book Request</h1>
+    <p data-en="Use this form to enquire about a product you may want to reserve. This is a request only: the store will confirm availability, price, deposit (if any), terms and delivery before accepting a booking." data-bn="যে পণ্যটি বুকিংয়ের জন্য বিবেচনা করছেন সে সম্পর্কে জানতে এই ফর্মটি পাঠান। এটি শুধু অনুরোধ: বুকিং গ্রহণের আগে দোকান থেকে প্রাপ্যতা, মূল্য, প্রযোজ্য অগ্রিম, শর্ত ও ডেলিভারি নিশ্চিত করা হবে।">Use this form to enquire about a product you may want to reserve. This is a request only: the store will confirm availability, price, deposit (if any), terms and delivery before accepting a booking.</p>
   </div>
 </section>
 
 <div class="breadcrumb">
   <div class="bc-wrap">
-    <a href="{{ url_for('index') }}">Home</a><span>›</span><span>Pre-Book</span>
+    <a href="{{ url_for('index') }}" data-en="Home" data-bn="হোম">Home</a><span>›</span><span data-en="Pre-Book" data-bn="প্রি-বুক">Pre-Book</span>
   </div>
 </div>
 
@@ -22,10 +22,10 @@
   <div class="container">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;background:rgba(255,255,255,.06);border-radius:16px;overflow:hidden;">
       {% for icon, title, desc in [
-        ('📋','Book Today','Choose a product from our Pre-Book offers or any product you want to book'),
-        ('💰','Pay Deposit','Pay a small deposit to lock today&#39;s price. Deposit is deducted from final amount'),
-        ('📈','Price Locked','Even if price rises tomorrow — you pay today&#39;s price when you collect'),
-        ('🚚','Collect / Deliver','Pick up from our shop or get home delivery at your preferred time'),
+        ('📋','Choose a Product','Choose a listed offer or describe the product you want to enquire about'),
+        ('📝','Send Request','Share your contact details, product and preferred quantity'),
+        ('☎️','Store Confirms','Our team checks availability, price, deposit (if any) and booking terms'),
+        ('🚚','Agree Next Steps','Collect or arrange delivery after the store confirms your request'),
       ] %}
       <div style="padding:22px 20px;{% if not loop.last %}border-right:1px solid rgba(255,255,255,.07);{% endif %}text-align:center;">
         <div style="font-size:1.8rem;margin-bottom:8px;">{{ icon }}</div>
@@ -42,16 +42,16 @@
 <section class="section section-alt">
   <div class="container">
     <div class="sec-head center reveal">
-      <span class="sec-label" style="background:var(--rust);color:#fff;">🔥 Special Pre-Book Offers</span>
-      <h2>Book Now Before Price Rises</h2>
-      <p>These products have been identified as likely to increase in price soon. Book now at today's price.</p>
+      <span class="sec-label" style="background:var(--rust);color:#fff;" data-en="🔥 Special Pre-Book Offers" data-bn="🔥 বিশেষ প্রি-বুক অফার">🔥 Special Pre-Book Offers</span>
+      <h2 data-en="Pre-Book Offers & Enquiries" data-bn="প্রি-বুক অফার ও জিজ্ঞাসা">Pre-Book Offers & Enquiries</h2>
+      <p data-en="Offer information is provided by the store. Please submit a request; availability, final price, any deposit and terms must be confirmed directly before a booking is accepted." data-bn="অফারের তথ্য দোকান থেকে দেওয়া হয়। অনুগ্রহ করে অনুরোধ পাঠান; বুকিং গ্রহণের আগে প্রাপ্যতা, চূড়ান্ত মূল্য, প্রযোজ্য অগ্রিম ও শর্ত সরাসরি নিশ্চিত করতে হবে।">Offer information is provided by the store. Please submit a request; availability, final price, any deposit and terms must be confirmed directly before a booking is accepted.</p>
       <div class="divider"></div>
     </div>
     <div class="prod-grid" style="margin-top:28px;">
       {% for o in offers %}
       <div class="reveal" style="background:#fff;border-radius:var(--rl);overflow:hidden;box-shadow:var(--shl);border:2px solid var(--gold);display:flex;flex-direction:column;position:relative;">
         <!-- HOT badge -->
-        <div style="position:absolute;top:10px;left:10px;z-index:2;background:var(--rust);color:#fff;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:50px;">🔥 PRE-BOOK</div>
+        <div style="position:absolute;top:10px;left:10px;z-index:2;background:var(--rust);color:#fff;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:50px;" data-en="🔥 PRE-BOOK" data-bn="🔥 প্রি-বুক">🔥 PRE-BOOK</div>
         <!-- Image -->
         <div style="aspect-ratio:4/3;background:var(--gray1);overflow:hidden;display:flex;align-items:center;justify-content:center;">
           {% if o.image() %}
@@ -61,28 +61,28 @@
           {% endif %}
         </div>
         <div style="padding:14px 14px 8px;flex:1;display:flex;flex-direction:column;gap:6px;">
-          {% if o.product_brand %}<div style="font-size:.68rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.06em;">{{ o.product_brand }}</div>{% endif %}
-          <h3 style="font-size:.92rem;font-weight:700;color:var(--text);line-height:1.3;">{{ o.product_name }}</h3>
+          {% if o.product_brand %}<div style="font-size:.68rem;font-weight:700;color:var(--g3);text-transform:uppercase;letter-spacing:.06em;"><span data-en="{{ o.product_brand|e }}" data-bn="{{ (o.product_brand_bn or o.product_brand)|e }}">{{ o.product_brand }}</span></div>{% endif %}
+          <h3 style="font-size:.92rem;font-weight:700;color:var(--text);line-height:1.3;"><span data-en="{{ o.product_name|e }}" data-bn="{{ (o.product_name_bn or o.product_name)|e }}">{{ o.product_name }}</span></h3>
           {% if o.product_model %}<div style="font-size:.72rem;color:var(--tlt);font-style:italic;">{{ o.product_model }}</div>{% endif %}
-          {% if o.description %}<p style="font-size:.78rem;color:var(--tmid);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">{{ o.description }}</p>{% endif %}
+          {% if o.description %}<p style="font-size:.78rem;color:var(--tmid);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;"><span data-en="{{ (o.description or '')|e }}" data-bn="{{ (o.description_bn or o.description or '')|e }}">{{ o.description }}</span></p>{% endif %}
 
           <!-- Price comparison -->
           <div style="background:var(--cream);border-radius:8px;padding:10px 12px;font-size:.8rem;">
             {% if o.current_price %}
             <div style="display:flex;justify-content:space-between;padding:3px 0;">
-              <span style="color:var(--tlt);">Current Price:</span>
+              <span style="color:var(--tlt);" data-en="Current Price:" data-bn="বর্তমান মূল্য:">Current Price:</span>
               <span style="font-weight:700;color:var(--g3);">{{ o.current_price }}</span>
             </div>
             {% endif %}
             {% if o.expected_price %}
             <div style="display:flex;justify-content:space-between;padding:3px 0;border-top:1px dashed var(--gray2);margin-top:3px;">
-              <span style="color:var(--tlt);">Expected Price:</span>
+              <span style="color:var(--tlt);" data-en="Expected Price:" data-bn="সম্ভাব্য মূল্য:">Expected Price:</span>
               <span style="font-weight:700;color:var(--rust);">{{ o.expected_price }}</span>
             </div>
             {% endif %}
             {% if o.deposit_required %}
             <div style="display:flex;justify-content:space-between;padding:3px 0;border-top:1px dashed var(--gray2);margin-top:3px;">
-              <span style="color:var(--tlt);">Deposit:</span>
+              <span style="color:var(--tlt);" data-en="Deposit:" data-bn="অগ্রিম:">Deposit:</span>
               <span style="font-weight:700;color:var(--gold);">{{ o.deposit_required }}</span>
             </div>
             {% endif %}
@@ -90,19 +90,19 @@
 
           {% if o.reason %}
           <div style="font-size:.74rem;color:var(--tlt);font-style:italic;line-height:1.5;">
-            ℹ️ {{ o.reason }}
+            ℹ️ <span data-en="{{ o.reason|e }}" data-bn="{{ (o.reason_bn or o.reason)|e }}">{{ o.reason }}</span>
           </div>
           {% endif %}
           {% if o.offer_deadline %}
-          <div style="font-size:.73rem;font-weight:600;color:var(--rust);">⏰ {{ o.offer_deadline }}</div>
+          <div style="font-size:.73rem;font-weight:600;color:var(--rust);">⏰ <span data-en="{{ o.offer_deadline|e }}" data-bn="{{ (o.offer_deadline_bn or o.offer_deadline)|e }}">{{ o.offer_deadline }}</span></div>
           {% endif %}
         </div>
         <div style="padding:9px 14px 14px;display:flex;gap:7px;">
-          <a href="https://wa.me/{{ whatsapp }}?text={{ (o.product_name + ' Pre-Book করতে চাই — আজকের দামে বুক করব।')|urlencode }}"
+          <a href="https://wa.me/{{ whatsapp }}?text={{ ('I would like to enquire about pre-booking ' + o.product_name)|urlencode }}" data-wa-phone="{{ whatsapp }}" data-wa-en="{{ ('I would like to enquire about pre-booking ' + o.product_name)|e }}" data-wa-bn="{{ ((o.product_name_bn or o.product_name) + ' সম্পর্কে প্রি-বুকের তথ্য জানতে চাই।')|e }}"
              class="p-wa" target="_blank" rel="noopener" style="flex:1;">
-            <i class="fab fa-whatsapp"></i> Book via WhatsApp
+            <i class="fab fa-whatsapp"></i> <span data-en="Book via WhatsApp" data-bn="WhatsApp-এ প্রি-বুক করুন">Book via WhatsApp</span>
           </a>
-          <a href="#booking-form" class="p-call" style="background:var(--gold);color:var(--g0);" title="Fill booking form" data-prefill-product="{{ o.product_name }}" data-prefill-category="{{ o.category or '' }}" data-prefill-description="{{ o.description or '' }}">
+          <a href="#booking-form" class="p-call" style="background:var(--gold);color:var(--g0);" title="Fill booking form" data-prefill-product="{{ o.product_name|e }}" data-prefill-product-bn="{{ (o.product_name_bn or o.product_name)|e }}" data-prefill-category="{{ o.category or '' }}" data-prefill-description="{{ o.description|e if o.description else '' }}" data-prefill-description-bn="{{ o.description_bn|e if o.description_bn else (o.description|e if o.description else '') }}">
             <i class="fas fa-edit"></i>
           </a>
         </div>
@@ -119,9 +119,9 @@
     <div class="booking-layout prebook-layout" style="display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;">
       <div>
         <div class="sec-head reveal">
-          <span class="sec-label" style="background:var(--gold);color:var(--g0);">📋 Pre-Book Form</span>
-          <h2>Book Any Product at Today's Price</h2>
-          <p>Fill in the details below to pre-book any product. We will contact you to confirm the deposit and finalize your booking.</p>
+          <span class="sec-label" style="background:var(--gold);color:var(--g0);" data-en="📋 Pre-Book Form" data-bn="📋 প্রি-বুক ফর্ম">📋 Pre-Book Form</span>
+          <h2 data-en="Request a Product Pre-Book" data-bn="পণ্য প্রি-বুকের অনুরোধ করুন">Request a Product Pre-Book</h2>
+          <p data-en="Complete the form. Our team will contact you to confirm availability, final price, booking terms and whether a deposit is required. No payment is taken by this form." data-bn="ফর্মটি পূরণ করুন। প্রাপ্যতা, চূড়ান্ত মূল্য, বুকিংয়ের শর্ত এবং অগ্রিম প্রয়োজন কি না তা নিশ্চিত করতে আমাদের টিম যোগাযোগ করবে। এই ফর্মের মাধ্যমে কোনো পেমেন্ট নেওয়া হয় না।">Complete the form. Our team will contact you to confirm availability, final price, booking terms and whether a deposit is required. No payment is taken by this form.</p>
           <div class="divider"></div>
         </div>
 
@@ -130,87 +130,87 @@
         <div class="form-honey" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <!-- Customer Details -->
           <div style="background:#fff;border-radius:var(--rl);padding:24px;box-shadow:var(--sh);margin-bottom:20px;" class="reveal">
-            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;"><span>👤</span> Your Details</h3>
+            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;">👤 <span data-en="Your Details" data-bn="আপনার তথ্য">Your Details</span></h3>
             <div class="form-grid">
               <div class="form-group">
-                <label>Full Name <span style="color:var(--rust);">*</span></label>
-                <input type="text" name="customer_name" required placeholder="e.g. Md. Karim Hossain"/>
+                <label data-en="Full Name" data-bn="পূর্ণ নাম">Full Name</label> <span style="color:var(--rust);">*</span>
+                <input type="text" name="customer_name" required placeholder="e.g. Md. Karim Hossain" data-placeholder-en="e.g. Md. Karim Hossain" data-placeholder-bn="যেমন: মোঃ করিম হোসেন"/>
               </div>
               <div class="form-group">
-                <label>Phone Number <span style="color:var(--rust);">*</span></label>
-                <input type="tel" name="customer_phone" required placeholder="01XXXXXXXXX"/>
+                <label data-en="Phone Number" data-bn="ফোন নম্বর">Phone Number</label> <span style="color:var(--rust);">*</span>
+                <input type="tel" name="customer_phone" required minlength="7" maxlength="20" pattern="[0-9+()\s-]{7,20}" autocomplete="tel" placeholder="01XXXXXXXXX" data-placeholder-en="01XXXXXXXXX" data-placeholder-bn="01XXXXXXXXX"/>
               </div>
               <div class="form-group">
-                <label>Your District</label>
+                <label data-en="Your District" data-bn="আপনার জেলা">Your District</label>
                 <select name="customer_district">
-                  <option value="">-- Select District --</option>
-                  <option>Jamalpur</option><option>Sherpur</option><option>Mymensingh</option>
-                  <option>Netrokona</option><option>Tangail</option><option>Kishorganj</option>
-                  <option>Dhaka</option><option>Other</option>
+                  <option value="" data-en="-- Select District --" data-bn="-- জেলা নির্বাচন করুন --">-- Select District --</option>
+                  <option data-en="Jamalpur" data-bn="জামালপুর">Jamalpur</option><option data-en="Sherpur" data-bn="শেরপুর">Sherpur</option><option data-en="Mymensingh" data-bn="ময়মনসিংহ">Mymensingh</option>
+                  <option data-en="Netrokona" data-bn="নেত্রকোনা">Netrokona</option><option data-en="Tangail" data-bn="টাঙ্গাইল">Tangail</option><option data-en="Kishorganj" data-bn="কিশোরগঞ্জ">Kishorganj</option>
+                  <option data-en="Dhaka" data-bn="ঢাকা">Dhaka</option><option data-en="Other" data-bn="অন্যান্য">Other</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Full Address</label>
-                <input type="text" name="customer_address" placeholder="Village, Upazila, District"/>
+                <label data-en="Full Address" data-bn="সম্পূর্ণ ঠিকানা">Full Address</label>
+                <input type="text" name="customer_address" placeholder="Village, Upazila, District" data-placeholder-en="Village, Upazila, District" data-placeholder-bn="গ্রাম, উপজেলা, জেলা"/>
               </div>
             </div>
           </div>
 
           <!-- Product Details -->
           <div style="background:#fff;border-radius:var(--rl);padding:24px;box-shadow:var(--sh);margin-bottom:20px;" class="reveal">
-            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;"><span>📦</span> Product to Pre-Book</h3>
+            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;">📦 <span data-en="Product to Pre-Book" data-bn="প্রি-বুকের পণ্য">Product to Pre-Book</span></h3>
             <div class="form-grid">
               <div class="form-group full">
-                <label>Product Name <span style="color:var(--rust);">*</span></label>
-                <input type="text" name="product_name" required placeholder="e.g. Changchai Engine ZS1110, LEO Jet Pump 1HP"/>
+                <label data-en="Product Name" data-bn="পণ্যের নাম">Product Name</label> <span style="color:var(--rust);">*</span>
+                <input type="text" name="product_name" required placeholder="e.g. Changchai Engine ZS1110, LEO Jet Pump 1HP" data-placeholder-en="e.g. Changchai Engine ZS1110, LEO Jet Pump 1HP" data-placeholder-bn="যেমন: চাংচাই ইঞ্জিন ZS1110, LEO জেট পাম্প ১ এইচপি"/>
               </div>
               <div class="form-group">
-                <label>Category</label>
+                <label data-en="Category" data-bn="বিভাগ">Category</label>
                 <select name="product_category">
-                  <option value="">-- Category --</option>
-                  <option>Machines & Engines</option><option>Generators</option>
-                  <option>Motors & Pumps</option><option>Oils</option>
-                  <option>Pipes & Tubewell</option><option>Home & Kitchen</option>
-                  <option>Fittings</option><option>Other</option>
+                  <option value="" data-en="-- Category --" data-bn="-- বিভাগ --">-- Category --</option>
+                  <option data-en="Machines & Engines" data-bn="যন্ত্রপাতি ও ইঞ্জিন">Machines & Engines</option><option data-en="Generators" data-bn="জেনারেটর">Generators</option>
+                  <option data-en="Motors & Pumps" data-bn="মোটর ও পাম্প">Motors & Pumps</option><option data-en="Oils" data-bn="তেল">Oils</option>
+                  <option data-en="Pipes & Tubewell" data-bn="পাইপ ও নলকূপ">Pipes & Tubewell</option><option data-en="Home & Kitchen" data-bn="ঘর ও রান্নাঘর">Home & Kitchen</option>
+                  <option data-en="Fittings" data-bn="ফিটিংস">Fittings</option><option data-en="Other" data-bn="অন্যান্য">Other</option>
                 </select>
               </div>
               <div class="form-group">
-                <label>Quantity</label>
+                <label data-en="Quantity" data-bn="পরিমাণ">Quantity</label>
                 <input type="number" name="quantity" min="1" value="1"/>
               </div>
               <div class="form-group full">
-                <label>Description / Specifications</label>
-                <textarea name="product_description" rows="3" placeholder="Any specific size, model, brand preference..."></textarea>
+                <label data-en="Description / Specifications" data-bn="বিবরণ / স্পেসিফিকেশন">Description / Specifications</label>
+                <textarea name="product_description" rows="3" placeholder="Any specific size, model, brand preference..." data-placeholder-en="Any specific size, model, brand preference..." data-placeholder-bn="নির্দিষ্ট সাইজ, মডেল বা পছন্দের ব্র্যান্ড জানান..."></textarea>
               </div>
             </div>
           </div>
 
           <!-- Booking Preferences -->
           <div style="background:#fff;border-radius:var(--rl);padding:24px;box-shadow:var(--sh);margin-bottom:20px;" class="reveal">
-            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;"><span>⚙️</span> Booking Preferences</h3>
+            <h3 style="font-family:var(--fh);color:var(--g1);font-size:1.05rem;margin-bottom:18px;">⚙️ <span data-en="Booking Preferences" data-bn="বুকিংয়ের পছন্দ">Booking Preferences</span></h3>
             <div class="form-grid">
               <div class="form-group">
-                <label>Preferred Collection / Delivery</label>
-                <input type="text" name="preferred_delivery" placeholder="e.g. Within 2 months, Before Eid"/>
+                <label data-en="Preferred Collection / Delivery" data-bn="পণ্য সংগ্রহ / ডেলিভারির পছন্দ">Preferred Collection / Delivery</label>
+                <input type="text" name="preferred_delivery" placeholder="e.g. Within 2 months, Before Eid" data-placeholder-en="e.g. Within 2 months, Before Eid" data-placeholder-bn="যেমন: ২ মাসের মধ্যে, ঈদের আগে"/>
               </div>
               <div class="form-group">
-                <label>Deposit Amount You Can Pay</label>
-                <input type="text" name="deposit_amount" placeholder="e.g. ৳500, ৳1000"/>
+                <label data-en="Optional deposit preference (not a payment)" data-bn="ঐচ্ছিক অগ্রিমের পছন্দ (এটি পেমেন্ট নয়)">Optional deposit preference (not a payment)</label>
+                <input type="text" name="deposit_amount" maxlength="50" placeholder="Optional — discuss with our team" data-placeholder-en="Optional — discuss with our team" data-placeholder-bn="ঐচ্ছিক — আমাদের টিমের সাথে আলোচনা করুন"/>
               </div>
               <div class="form-group full">
-                <label>Special Notes</label>
-                <textarea name="special_notes" rows="2" placeholder="Any additional information..."></textarea>
+                <label data-en="Special Notes" data-bn="বিশেষ তথ্য">Special Notes</label>
+                <textarea name="special_notes" rows="2" placeholder="Any additional information..." data-placeholder-en="Any additional information..." data-placeholder-bn="অতিরিক্ত তথ্য লিখুন..."></textarea>
               </div>
             </div>
             <input type="hidden" name="urgency" value="flexible"/>
           </div>
 
           <div style="background:var(--cream);border-radius:12px;padding:14px 16px;font-size:.82rem;color:var(--tmid);line-height:1.7;margin-bottom:18px;" class="reveal">
-            <strong style="color:var(--g1);">📋 What happens next?</strong><br>
-            We will call or WhatsApp you within 24 hours to confirm the deposit amount and finalize your pre-booking. Your booking number will be sent to you.
+            <strong style="color:var(--g1);" data-en="📋 What happens next?" data-bn="📋 এরপর কী হবে?">📋 What happens next?</strong><br>
+            <span data-en="Your request receives a reference number. The store team will review it and contact you to confirm availability, final price, any deposit and terms. Sending this form does not confirm a booking or make a payment." data-bn="আপনার অনুরোধের জন্য একটি রেফারেন্স নম্বর দেওয়া হবে। দোকানের টিম যাচাই করে প্রাপ্যতা, চূড়ান্ত মূল্য, প্রযোজ্য অগ্রিম ও শর্ত নিশ্চিত করতে যোগাযোগ করবে। ফর্ম পাঠালেই বুকিং বা পেমেন্ট সম্পন্ন হয় না।">Your request receives a reference number. The store team will review it and contact you to confirm availability, final price, any deposit and terms. Sending this form does not confirm a booking or make a payment.</span>
           </div>
           <button type="submit" class="btn btn-primary reveal" style="width:100%;justify-content:center;padding:14px;font-size:.95rem;">
-            <i class="fas fa-bookmark"></i> Confirm Pre-Book Request
+            <i class="fas fa-bookmark"></i> <span data-en="Submit Pre-Book Request" data-bn="প্রি-বুকের অনুরোধ পাঠান">Submit Pre-Book Request</span>
           </button>
         </form>
       </div>
@@ -218,19 +218,19 @@
       <!-- Sidebar -->
       <div>
         <div style="background:var(--g1);border-radius:var(--rl);padding:22px;margin-bottom:16px;" class="reveal">
-          <h3 style="font-family:var(--fh);color:#fff;font-size:1rem;margin-bottom:14px;">💬 Book via WhatsApp</h3>
-          <p style="color:rgba(255,255,255,.68);font-size:.8rem;line-height:1.65;margin-bottom:16px;">Prefer to chat directly? Message us on WhatsApp with the product name and we will arrange your pre-booking.</p>
+          <h3 style="font-family:var(--fh);color:#fff;font-size:1rem;margin-bottom:14px;" data-en="💬 Book via WhatsApp" data-bn="💬 WhatsApp-এ প্রি-বুক করুন">💬 Book via WhatsApp</h3>
+          <p style="color:rgba(255,255,255,.68);font-size:.8rem;line-height:1.65;margin-bottom:16px;" data-en="Prefer to chat directly? Message us on WhatsApp with the product name and we will arrange your pre-booking." data-bn="সরাসরি কথা বলতে চান? পণ্যের নাম লিখে WhatsApp করুন, আমরা আপনার প্রি-বুক অনুরোধ নেব।">Prefer to chat directly? Message us on WhatsApp with the product name and we will arrange your pre-booking.</p>
           <a href="https://wa.me/{{ whatsapp }}?text=আমি একটি পণ্য প্রি-বুক করতে চাই আজকের দামে।" class="btn btn-wa" style="width:100%;justify-content:center;" target="_blank" rel="noopener">
-            <i class="fab fa-whatsapp"></i> WhatsApp Pre-Book
+            <i class="fab fa-whatsapp"></i> <span data-en="WhatsApp Pre-Book" data-bn="WhatsApp-এ প্রি-বুক করুন">WhatsApp Pre-Book</span>
           </a>
         </div>
         <div style="background:#fff;border-radius:var(--rl);padding:22px;box-shadow:var(--sh);" class="reveal">
-          <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:12px;">🔍 Track Your Pre-Book</h3>
+          <h3 style="font-family:var(--fh);color:var(--g1);font-size:1rem;margin-bottom:12px;" data-en="🔍 Track Your Pre-Book" data-bn="🔍 প্রি-বুকের অবস্থা জানুন">🔍 Track Your Pre-Book</h3>
           <form action="{{ url_for('prebook_track') }}" method="GET">
             <div class="form-group" style="margin-bottom:10px;">
-              <input type="text" name="order_number" placeholder="Enter booking no. e.g. PB-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx"/>
+              <input type="text" name="order_number" placeholder="Enter booking no. e.g. PB-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx" data-placeholder-en="Enter booking no. e.g. PB-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx" data-placeholder-bn="বুকিং নম্বর লিখুন, যেমন PB-YYYYMMDD-xxxxxxxxxxxxxxxxxxxxxxxx"/>
             </div>
-            <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;"><i class="fas fa-search"></i> Track</button>
+            <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;"><i class="fas fa-search"></i> <span data-en="Track" data-bn="ট্র্যাক করুন">Track</span></button>
           </form>
         </div>
       </div>

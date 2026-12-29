@@ -6,18 +6,18 @@
 <!-- PAGE HERO -->
 <section class="page-hero">
   <div class="ph-inner">
-    <span class="sec-label">📹 Product Videos</span>
-    <h1>See Our Products in Action</h1>
-    <p>Watch real demos of diesel engines, pumps, tillers and more. Customers also share their own videos after buying from us.</p>
+    <span class="sec-label" data-en="📹 Product Videos" data-bn="📹 পণ্যের ভিডিও">📹 Product Videos</span>
+    <h1 data-en="See Our Products in Action" data-bn="আমাদের পণ্য কাজের অবস্থায় দেখুন">See Our Products in Action</h1>
+    <p data-en="Watch real demos of diesel engines, pumps, tillers and more. Customers can also share videos of products they purchased." data-bn="ডিজেল ইঞ্জিন, পাম্প, টিলারসহ বিভিন্ন পণ্যের বাস্তব ডেমো দেখুন। ক্রেতারাও কেনা পণ্যের ভিডিও শেয়ার করতে পারেন।">Watch real demos of diesel engines, pumps, tillers and more. Customers can also share videos of products they purchased.</p>
   </div>
 </section>
 
 <!-- BREADCRUMB -->
 <div class="breadcrumb">
   <div class="bc-wrap">
-    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('index') }}" data-en="Home" data-bn="হোম">Home</a>
     <span>›</span>
-    <span>Product Videos</span>
+    <span data-en="Product Videos" data-bn="পণ্যের ভিডিও">Product Videos</span>
   </div>
 </div>
 
@@ -27,9 +27,9 @@
     {% if videos %}
     <!-- Filter tabs -->
     <div class="sub-tabs" style="margin-bottom:28px;">
-      <button class="sub-tab active" onclick="filterVideos('all', this)">🎬 All Videos</button>
-      <button class="sub-tab" onclick="filterVideos('admin', this)">🏪 Store Videos</button>
-      <button class="sub-tab" onclick="filterVideos('customer', this)">👨‍🌾 Customer Videos</button>
+      <button class="sub-tab active" onclick="filterVideos('all', this)" data-en="🎬 All Videos" data-bn="🎬 সব ভিডিও">🎬 All Videos</button>
+      <button class="sub-tab" onclick="filterVideos('admin', this)" data-en="🏪 Store Videos" data-bn="🏪 দোকানের ভিডিও">🏪 Store Videos</button>
+      <button class="sub-tab" onclick="filterVideos('customer', this)" data-en="👨‍🌾 Customer Videos" data-bn="👨‍🌾 গ্রাহকের ভিডিও">👨‍🌾 Customer Videos</button>
     </div>
 
     <div class="prod-grid" id="video-grid">
@@ -40,7 +40,7 @@
           {% if v.video_file %}
             <div style="width:100%;height:100%;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;">
               <div style="font-size:2.5rem;">🎬</div>
-              <div style="color:rgba(255,255,255,.7);font-size:.72rem;font-weight:600;">Uploaded Video</div>
+              <div style="color:rgba(255,255,255,.7);font-size:.72rem;font-weight:600;" data-en="Uploaded Video" data-bn="আপলোড করা ভিডিও">Uploaded Video</div>
             </div>
           {% elif v.thumbnail_url %}
             <img src="{{ v.thumbnail_url }}" alt="{{ v.title }}" loading="lazy"/>
@@ -49,7 +49,7 @@
           {% endif %}
           <div class="vid-play-btn"><i class="fas fa-play"></i></div>
           <div class="vid-type-badge {{ 'admin-badge' if v.video_type == 'admin' else 'cust-badge' }}">
-            {{ '🏪 Store' if v.video_type == 'admin' else '👨‍🌾 Customer' }}
+            <span data-en="{{ '🏪 Store' if v.video_type == 'admin' else '👨‍🌾 Customer' }}" data-bn="{{ '🏪 দোকান' if v.video_type == 'admin' else '👨‍🌾 গ্রাহক' }}">{{ '🏪 Store' if v.video_type == 'admin' else '👨‍🌾 Customer' }}</span>
           </div>
         </div>
         <div class="vid-body">
@@ -69,7 +69,7 @@
         </div>
         <div class="prod-actions">
           <button onclick="openVideo('{{ url_for('approved_video', filename=v.video_file) if v.video_file else v.get_embed_url() }}', '{{ v.title|e }}', {{ 'true' if v.video_file else 'false' }})" class="p-wa" style="background:var(--g3);">
-            <i class="fas fa-play"></i> Watch Video
+            <i class="fas fa-play"></i> <span data-en="Watch Video" data-bn="ভিডিও দেখুন">Watch Video</span>
           </button>
           <a href="https://wa.me/{{ whatsapp }}?text={{ (v.title + ' ভিডিও দেখলাম — এই পণ্যের দাম জানতে চাই।')|urlencode }}"
              class="p-call" target="_blank" rel="noopener" title="WhatsApp about this product">
@@ -83,8 +83,8 @@
     {% else %}
     <div class="empty-state">
       <div class="big-icon">📹</div>
-      <h3 style="font-family:var(--fh);color:var(--g1);margin-bottom:8px;">No Videos Yet</h3>
-      <p style="color:var(--tlt);font-size:.88rem;">Be the first to share a product video! Submit yours below.</p>
+      <h3 style="font-family:var(--fh);color:var(--g1);margin-bottom:8px;" data-en="No Videos Yet" data-bn="এখনো কোনো ভিডিও নেই">No Videos Yet</h3>
+      <p style="color:var(--tlt);font-size:.88rem;" data-en="Be the first to share a product video! Submit yours below." data-bn="প্রথম পণ্য ভিডিওটি আপনিই শেয়ার করুন! নিচের ফর্মে পাঠান।">Be the first to share a product video! Submit yours below.</p>
     </div>
     {% endif %}
   </div>
@@ -95,9 +95,9 @@
   <div class="container">
     <div style="max-width:680px;margin:0 auto;">
       <div class="sec-head center reveal">
-        <span class="sec-label">📤 Share Your Video</span>
-        <h2>Did You Buy From Us?</h2>
-        <p>Record a video of our product and upload it directly. Max 100MB, max 5 minutes. After admin approval, your video will appear on this page to help other customers.</p>
+        <span class="sec-label" data-en="📤 Share Your Video" data-bn="📤 আপনার ভিডিও শেয়ার করুন">📤 Share Your Video</span>
+        <h2 data-en="Did You Buy From Us?" data-bn="আমাদের কাছ থেকে পণ্য কিনেছেন?">Did You Buy From Us?</h2>
+        <p data-en="Record a video of a product you purchased and upload it. Maximum 100 MB and 5 minutes. The video appears after admin review." data-bn="আপনার কেনা পণ্যের ভিডিও ধারণ করে পাঠান। সর্বোচ্চ ১০০ এমবি এবং ৫ মিনিট। অ্যাডমিন যাচাইয়ের পর ভিডিও প্রকাশ করা হবে।">Record a video of a product you purchased and upload it. Maximum 100 MB and 5 minutes. The video appears after admin review.</p>
         <div class="divider"></div>
       </div>
 
@@ -107,54 +107,54 @@
         <div class="form-honey" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-grid">
             <div class="form-group full">
-              <label>Video Title <span style="color:var(--rust);">*</span></label>
+              <label><span data-en="Video Title" data-bn="ভিডিওর শিরোনাম">Video Title</span> <span style="color:var(--rust);">*</span></label>
               <input type="text" name="title" required placeholder="e.g. Changchai Engine Demo — আমার কেনা ইঞ্জিন"/>
             </div>
             <div class="form-group">
-              <label>Your Name <span style="color:var(--rust);">*</span></label>
+              <label><span data-en="Your Name" data-bn="আপনার নাম">Your Name</span> <span style="color:var(--rust);">*</span></label>
               <input type="text" name="uploader_name" required placeholder="e.g. Md. Karim Hossain"/>
             </div>
             <div class="form-group">
-              <label>Your Location</label>
+              <label data-en="Your Location" data-bn="আপনার অবস্থান">Your Location</label>
               <input type="text" name="uploader_location" placeholder="e.g. Jamalpur Sadar, Sherpur"/>
             </div>
             <div class="form-group">
-              <label>Your Phone (optional)</label>
+              <label data-en="Your Phone (optional)" data-bn="আপনার ফোন (ঐচ্ছিক)">Your Phone (optional)</label>
               <input type="tel" name="uploader_phone" placeholder="01XXXXXXXXX"/>
             </div>
             <div class="form-group">
-              <label>Product Category</label>
+              <label data-en="Product Category" data-bn="পণ্যের বিভাগ">Product Category</label>
               <select name="category">
-                <option value="">-- Select Category --</option>
-                <option>Machines & Engines</option>
-                <option>Generators & Power</option>
-                <option>Motors & Pumps</option>
-                <option>Oils & Lubricants</option>
-                <option>Pipes & Tubewell</option>
-                <option>Home & Kitchen</option>
-                <option>Fittings</option>
-                <option>Other</option>
+                <option value="" data-en="-- Select Category --" data-bn="-- বিভাগ নির্বাচন করুন --">-- Select Category --</option>
+                <option data-en="Machines & Engines" data-bn="যন্ত্রপাতি ও ইঞ্জিন">Machines & Engines</option>
+                <option data-en="Generators & Power" data-bn="জেনারেটর ও বিদ্যুৎ">Generators & Power</option>
+                <option data-en="Motors & Pumps" data-bn="মোটর ও পাম্প">Motors & Pumps</option>
+                <option data-en="Oils & Lubricants" data-bn="তেল ও লুব্রিকেন্ট">Oils & Lubricants</option>
+                <option data-en="Pipes & Tubewell" data-bn="পাইপ ও নলকূপ">Pipes & Tubewell</option>
+                <option data-en="Home & Kitchen" data-bn="ঘর ও রান্নাঘর">Home & Kitchen</option>
+                <option data-en="Fittings" data-bn="ফিটিংস">Fittings</option>
+                <option data-en="Other" data-bn="অন্যান্য">Other</option>
               </select>
             </div>
             <div class="form-group full">
-              <label>Upload Your Video <span style="color:var(--rust);">*</span></label>
+              <label><span data-en="Upload Your Video" data-bn="আপনার ভিডিও আপলোড করুন">Upload Your Video</span> <span style="color:var(--rust);">*</span></label>
               <input type="file" name="video_file" required accept="video/mp4,video/mov,video/avi,video/webm,video/3gpp"
                      style="padding:8px;border:2px dashed var(--gray2);border-radius:8px;background:var(--gray1);width:100%;"/>
               <small style="color:var(--tlt);font-size:.74rem;margin-top:6px;display:block;">
-                📁 Accepted: MP4, MOV, AVI, WEBM · Max size: 100MB · Max duration: 5 minutes<br>
-                📱 You can record and upload directly from your phone.
+                <span data-en="📁 Accepted: MP4, MOV, AVI, WEBM · Max size: 100 MB · Max duration: 5 minutes" data-bn="📁 MP4, MOV, AVI, WEBM গ্রহণযোগ্য · সর্বোচ্চ ১০০ এমবি · সর্বোচ্চ ৫ মিনিট">📁 Accepted: MP4, MOV, AVI, WEBM · Max size: 100 MB · Max duration: 5 minutes</span><br>
+                <span data-en="📱 You can record and upload directly from your phone." data-bn="📱 মোবাইল থেকেই ভিডিও ধারণ করে আপলোড করতে পারেন।">📱 You can record and upload directly from your phone.</span>
               </small>
             </div>
             <div class="form-group full">
-              <label>Description (optional)</label>
+              <label data-en="Description (optional)" data-bn="বিবরণ (ঐচ্ছিক)">Description (optional)</label>
               <textarea name="description" rows="3" placeholder="Tell us about the product, when you bought it, your experience..."></textarea>
             </div>
           </div>
           <div style="background:var(--cream);border-radius:10px;padding:12px 14px;font-size:.8rem;color:var(--tmid);margin-bottom:18px;line-height:1.6;">
-            <strong>📋 Note:</strong> Your video will be reviewed by our admin before appearing on the site. This usually takes 1–2 business days.
+            <strong data-en="📋 Note:" data-bn="📋 নোট:">📋 Note:</strong> <span data-en="Your video will be reviewed by our admin before appearing on the site. This usually takes 1–2 business days." data-bn="ওয়েবসাইটে প্রকাশের আগে অ্যাডমিন ভিডিওটি যাচাই করবেন। সাধারণত ১–২ কর্মদিবস সময় লাগতে পারে।">Your video will be reviewed by our admin before appearing on the site. This usually takes 1–2 business days.</span>
           </div>
           <button type="submit" class="btn btn-green" style="width:100%;justify-content:center;">
-            <i class="fas fa-paper-plane"></i> Submit Video for Review
+            <i class="fas fa-paper-plane"></i> <span data-en="Submit Video for Review" data-bn="যাচাইয়ের জন্য ভিডিও পাঠান">Submit Video for Review</span>
           </button>
         </form>
       </div>

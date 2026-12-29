@@ -47,8 +47,8 @@
                style="width:46px;height:46px;object-fit:cover;border-radius:9px;display:block;">
         </div>
         <div class="logo-text" style="text-align:left;">
-          <div class="logo-n">M/s Sotota Machineries</div>
-          <div class="logo-s">Station Road, Jamalpur · Est. 2005</div>
+          <div class="logo-n" data-en="M/s Sotota Machineries" data-bn="মেসার্স সততা মেশিনারিজ">M/s Sotota Machineries</div>
+          <div class="logo-s" data-en="Station Road, Jamalpur · Est. 2005" data-bn="স্টেশন রোড, জামালপুর · প্রতিষ্ঠিত ২০০৫">Station Road, Jamalpur · Est. 2005</div>
         </div>
       </a>
 
@@ -90,8 +90,8 @@
     <div style="display:flex;align-items:center;gap:10px;min-width:0;">
       <img src="{{ url_for('static', filename='img/store-logo.png') }}" alt="Sotota Machineries logo" style="width:36px;height:36px;border-radius:8px;object-fit:cover;">
       <div>
-        <div style="color:#fff;font-family:'Playfair Display',serif;font-size:.88rem;font-weight:900;line-height:1.2;">M/s Sotota Machineries</div>
-        <div style="color:rgba(255,255,255,.65);font-size:.6rem;text-transform:uppercase;letter-spacing:.04em;">Station Road, Jamalpur</div>
+        <div style="color:#fff;font-family:'Playfair Display',serif;font-size:.88rem;font-weight:900;line-height:1.2;" data-en="M/s Sotota Machineries" data-bn="মেসার্স সততা মেশিনারিজ">M/s Sotota Machineries</div>
+        <div style="color:rgba(255,255,255,.65);font-size:.6rem;text-transform:uppercase;letter-spacing:.04em;" data-en="Station Road, Jamalpur" data-bn="স্টেশন রোড, জামালপুর">Station Road, Jamalpur</div>
       </div>
     </div>
     <button class="mob-close" onclick="closeMob()" aria-label="Close navigation">✕</button>
@@ -139,8 +139,8 @@
 <footer>
   <div class="foot-grid">
     <div class="foot-brand">
-      <div class="foot-name">M/s Sotota Machineries</div>
-      <p>"Where Quality Meets Convenience — your one-stop shop for top-quality agricultural and home essentials at Station Road, Jamalpur."</p>
+      <div class="foot-name" data-en="M/s Sotota Machineries" data-bn="মেসার্স সততা মেশিনারিজ">M/s Sotota Machineries</div>
+      <p data-en="Your local point of contact for agricultural machinery, pumps, fittings and selected home essentials at Station Road, Jamalpur." data-bn="জামালপুর স্টেশন রোডে কৃষি যন্ত্রপাতি, পাম্প, ফিটিংস ও নির্বাচিত গৃহস্থালি পণ্যের জন্য আপনার স্থানীয় যোগাযোগ কেন্দ্র।">Your local point of contact for agricultural machinery, pumps, fittings and selected home essentials at Station Road, Jamalpur.</p>
       <div class="foot-socials">
         <a href="https://www.facebook.com/SototaMachineries" class="soc" target="_blank" rel="noopener" aria-label="Facebook">
           <i class="fab fa-facebook-f"></i>
@@ -151,53 +151,53 @@
       </div>
     </div>
     <div>
-      <h4>Quick Links</h4>
+      <h4 data-en="Quick Links" data-bn="দ্রুত লিংক">Quick Links</h4>
       <ul>
-        <li><a href="{{ url_for('index') }}">Home</a></li>
-        <li><a href="{{ url_for('public_catalog') }}">Product Catalogue</a></li>
-        <li><a href="{{ url_for('machines') }}">Machines & Engines</a></li>
-        <li><a href="{{ url_for('generators') }}">Generators & Power</a></li>
-        <li><a href="{{ url_for('motors') }}">Motors & Pumps</a></li>
-        <li><a href="{{ url_for('oils') }}">Oils & Lubricants</a></li>
-        <li><a href="{{ url_for('home_kitchen') }}">Home & Kitchen</a></li>
-        <li><a href="{{ url_for('fittings') }}">Fittings</a></li>
-        <li><a href="{{ url_for('pipes') }}">Pipes</a></li>
-        <li><a href="{{ url_for('tubewell') }}">Tubewell</a></li>
-        <li><a href="{{ url_for('videos') }}">📹 Product Videos</a></li>
-        <li><a href="{{ url_for('prebook') }}" style="color:var(--gl);">📋 Pre-Book (Lock Price)</a></li>
-        <li><a href="{{ url_for('preorder') }}" style="color:#7dffb3;">🛒 Pre-Order (Out of Stock)</a></li>
+        <li><a href="{{ url_for('index') }}" data-en="Home" data-bn="হোম">Home</a></li>
+        <li><a href="{{ url_for('public_catalog') }}" data-en="Product Catalogue" data-bn="পণ্যের তালিকা">Product Catalogue</a></li>
+        <li><a href="{{ url_for('machines') }}" data-en="Machines & Engines" data-bn="মেশিন ও ইঞ্জিন">Machines & Engines</a></li>
+        <li><a href="{{ url_for('generators') }}" data-en="Generators & Power" data-bn="জেনারেটর ও বিদ্যুৎ">Generators & Power</a></li>
+        <li><a href="{{ url_for('motors') }}" data-en="Motors & Pumps" data-bn="মোটর ও পাম্প">Motors & Pumps</a></li>
+        <li><a href="{{ url_for('oils') }}" data-en="Oils & Lubricants" data-bn="তেল ও লুব্রিকেন্ট">Oils & Lubricants</a></li>
+        <li><a href="{{ url_for('home_kitchen') }}" data-en="Home & Kitchen" data-bn="ঘর ও রান্নাঘর">Home & Kitchen</a></li>
+        <li><a href="{{ url_for('fittings') }}" data-en="Fittings" data-bn="ফিটিংস">Fittings</a></li>
+        <li><a href="{{ url_for('pipes') }}" data-en="Pipes" data-bn="পাইপ">Pipes</a></li>
+        <li><a href="{{ url_for('tubewell') }}" data-en="Tubewell" data-bn="নলকূপ">Tubewell</a></li>
+        <li><a href="{{ url_for('videos') }}" data-en="📹 Product Videos" data-bn="📹 পণ্যের ভিডিও">📹 Product Videos</a></li>
+        <li><a href="{{ url_for('prebook') }}" style="color:var(--gl);" data-en="📋 Pre-Book (Request)" data-bn="📋 প্রি-বুক (অনুরোধ)">📋 Pre-Book (Request)</a></li>
+        <li><a href="{{ url_for('preorder') }}" style="color:#7dffb3;" data-en="🛒 Pre-Order (Source on Demand)" data-bn="🛒 প্রি-অর্ডার (চাহিদায় সংগ্রহ)">🛒 Pre-Order (Source on Demand)</a></li>
       </ul>
     </div>
     <div>
-      <h4>Information</h4>
+      <h4 data-en="Information" data-bn="তথ্য">Information</h4>
       <ul>
-        <li><a href="{{ url_for('about') }}">About Us</a></li>
-        <li><a href="{{ url_for('contact') }}">Contact & Support</a></li>
-        <li><a href="{{ url_for('send_query') }}">Send Query</a></li>
-        <li><a href="{{ url_for('admin_dashboard') }}">Product Admin</a></li>
+        <li><a href="{{ url_for('about') }}" data-en="About Us" data-bn="আমাদের সম্পর্কে">About Us</a></li>
+        <li><a href="{{ url_for('contact') }}" data-en="Contact & Support" data-bn="যোগাযোগ ও সহায়তা">Contact & Support</a></li>
+        <li><a href="{{ url_for('send_query') }}" data-en="Send Query" data-bn="জিজ্ঞাসা পাঠান">Send Query</a></li>
+        <li><a href="{{ url_for('admin_login') }}" data-en="Admin Login" data-bn="অ্যাডমিন লগইন">Admin Login</a></li>
       </ul>
     </div>
     <div>
-      <h4>Store Info</h4>
+      <h4 data-en="Store Information" data-bn="দোকানের তথ্য">Store Information</h4>
       <div class="return-box">
-        <strong>📍 Station Road, Jamalpur</strong><br>
-        Mymensingh Division, Bangladesh<br><br>
-        <strong>🕐 Open:</strong> Monday–Thursday & Saturday–Sunday<br>        10:00 AM – 10:00 PM<br>        <strong>📵 Closed:</strong> Friday<br><br>
-        <strong>↩️ Return Policy:</strong> Conditional returns — contact via phone or WhatsApp. Products must be unused & in original packaging.
+        <strong data-en="📍 Station Road, Jamalpur" data-bn="📍 স্টেশন রোড, জামালপুর">📍 Station Road, Jamalpur</strong><br>
+        <span data-en="Mymensingh Division, Bangladesh" data-bn="ময়মনসিংহ বিভাগ, বাংলাদেশ">Mymensingh Division, Bangladesh</span><br><br>
+        <strong data-en="🕐 Open:" data-bn="🕐 খোলা:">🕐 Open:</strong> <span data-en="Monday–Thursday & Saturday–Sunday" data-bn="সোমবার–বৃহস্পতিবার ও শনিবার–রবিবার">Monday–Thursday & Saturday–Sunday</span><br>        <span data-en="10:00 AM – 10:00 PM" data-bn="সকাল ১০টা – রাত ১০টা">10:00 AM – 10:00 PM</span><br>        <strong data-en="📵 Closed:" data-bn="📵 বন্ধ:">📵 Closed:</strong> <span data-en="Friday" data-bn="শুক্রবার">Friday</span><br><br>
+        <strong data-en="↩️ Return Policy:" data-bn="↩️ ফেরত নীতি:">↩️ Return Policy:</strong> <span data-en="Returns are subject to store approval. Contact us by phone or WhatsApp before returning an unused product in its original packaging." data-bn="পণ্য ফেরত দোকানের অনুমোদন সাপেক্ষ। অব্যবহৃত পণ্য আসল প্যাকেজিংসহ ফেরত দেওয়ার আগে ফোন বা WhatsApp-এ যোগাযোগ করুন।">Returns are subject to store approval. Contact us by phone or WhatsApp before returning an unused product in its original packaging.</span>
       </div>
     </div>
   </div>
   <div class="foot-bottom">
     © {{ now.year }} M/s Sotota Machineries, Station Road, Jamalpur, Bangladesh. All Rights Reserved. |
-    <a href="https://www.facebook.com/SototaMachineries" target="_blank" rel="noopener">Facebook Page</a>
+    <a href="https://www.facebook.com/SototaMachineries" target="_blank" rel="noopener" data-en="Facebook Page" data-bn="ফেসবুক পেজ">Facebook Page</a>
     <div class="foot-contact">
-      <strong>Contact / যোগাযোগ</strong>
-      <p>Station Road, Jamalpur, Jamalpur Sadar Upazila, Bangladesh 2000</p>
+      <strong data-en="Contact" data-bn="যোগাযোগ">Contact</strong>
+      <p data-en="Station Road, Jamalpur, Jamalpur Sadar Upazila, Bangladesh 2000" data-bn="স্টেশন রোড, জামালপুর, জামালপুর সদর উপজেলা, বাংলাদেশ ২০০০">Station Road, Jamalpur, Jamalpur Sadar Upazila, Bangladesh 2000</p>
       <p><a href="tel:+8801921515615">+880 1921-515615</a></p>
       <p><a href="mailto:info.sototamachineries@gmail.com">info.sototamachineries@gmail.com</a></p>
-      <p>Mon–Thu & Sat–Sun: 10:00 AM–10:00 PM · Friday: Closed</p>
-      <p>Service: Jamalpur · Mymensingh · Sherpur · Nationwide delivery</p>
-      <a href="{{ url_for('privacy_policy') }}">Privacy policy</a>
+      <p data-en="Mon–Thu & Sat–Sun: 10:00 AM–10:00 PM · Friday: Closed" data-bn="সোম–বৃহস্পতি ও শনি–রবি: সকাল ১০টা–রাত ১০টা · শুক্রবার বন্ধ">Mon–Thu & Sat–Sun: 10:00 AM–10:00 PM · Friday: Closed</p>
+      <p data-en="Service: Jamalpur · Mymensingh · Sherpur · Nationwide delivery enquiries" data-bn="সেবা: জামালপুর · ময়মনসিংহ · শেরপুর · দেশব্যাপী ডেলিভারি সংক্রান্ত জিজ্ঞাসা">Service: Jamalpur · Mymensingh · Sherpur · Nationwide delivery enquiries</p>
+      <a href="{{ url_for('privacy_policy') }}" data-en="Privacy policy" data-bn="গোপনীয়তা নীতি">Privacy policy</a>
     </div>
   </div>
 </footer>
@@ -210,29 +210,29 @@
 
 <!-- Bilingual AI sales assistant. The API key remains server-side. -->
 <div class="sotota-ai" id="sotota-ai" data-enabled="{{ 'true' if ai_assistant_enabled else 'false' }}">
-  <button class="sotota-ai-launch" id="sotota-ai-launch" type="button" aria-expanded="false" aria-controls="sotota-ai-panel">🤖 <span>Ask Sotota AI</span></button>
+  <button class="sotota-ai-launch" id="sotota-ai-launch" type="button" aria-expanded="false" aria-controls="sotota-ai-panel">🤖 <span data-en="Ask Sotota AI" data-bn="সততা এআই-কে জিজ্ঞাসা করুন">Ask Sotota AI</span></button>
   <section class="sotota-ai-panel" id="sotota-ai-panel" hidden aria-label="Sotota Machineries AI assistant">
-    <header class="sotota-ai-head"><div><strong>মেসার্স সততা মেশিনারিজ</strong><small>AI Sales Assistant · বাংলা / English</small></div><button type="button" id="sotota-ai-close" aria-label="Close assistant">×</button></header>
+    <header class="sotota-ai-head"><div><strong>মেসার্স সততা মেশিনারিজ</strong><small data-en="AI Sales Assistant · বাংলা / English" data-bn="এআই বিক্রয় সহকারী · বাংলা / English">AI Sales Assistant · বাংলা / English</small></div><button type="button" id="sotota-ai-close" aria-label="Close assistant">×</button></header>
     <div class="sotota-ai-messages" id="sotota-ai-messages" aria-live="polite">
-      <div class="sotota-ai-message bot">Assalamu Alaikum! Ask me about machinery, pumps, motors or delivery. I can reply in বাংলা, English or Banglish.</div>
+      <div class="sotota-ai-message bot" data-en="Assalamu Alaikum! Ask me about machinery, pumps, motors or delivery. I can reply in বাংলা, English or Banglish." data-bn="আসসালামু আলাইকুম! যন্ত্রপাতি, পাম্প, মোটর বা ডেলিভারি সম্পর্কে জিজ্ঞাসা করুন। আমি বাংলা, English বা Banglish-এ উত্তর দিতে পারি।">Assalamu Alaikum! Ask me about machinery, pumps, motors or delivery. I can reply in বাংলা, English or Banglish.</div>
     </div>
     <form class="sotota-ai-chat-form" id="sotota-ai-chat-form">
-      <label class="sr-only" for="sotota-ai-input">Your question</label>
-      <input id="sotota-ai-input" name="message" maxlength="1400" autocomplete="off" placeholder="Ask about a product..." required>
+      <label class="sr-only" for="sotota-ai-input" data-en="Your question" data-bn="আপনার প্রশ্ন">Your question</label>
+      <input id="sotota-ai-input" name="message" maxlength="1400" autocomplete="off" placeholder="Ask about a product..." data-placeholder-en="Ask about a product..." data-placeholder-bn="পণ্য সম্পর্কে জিজ্ঞাসা করুন..." required>
       <button type="submit" aria-label="Send question">➤</button>
     </form>
-    <div class="sotota-ai-actions"><button type="button" id="sotota-ai-lead-toggle">Request a call / Callback</button><a href="{{ url_for('send_query') }}">Send full query</a><a href="tel:+8801921515615">Call now</a></div>
+    <div class="sotota-ai-actions"><button type="button" id="sotota-ai-lead-toggle" data-en="Request a callback" data-bn="কলব্যাকের অনুরোধ">Request a callback</button><a href="{{ url_for('send_query') }}" data-en="Send full query" data-bn="বিস্তারিত জিজ্ঞাসা পাঠান">Send full query</a><a href="tel:+8801921515615" data-en="Call now" data-bn="এখনই কল করুন">Call now</a></div>
     <form class="sotota-ai-lead-form" id="sotota-ai-lead-form" hidden>
-      <strong>Request a callback / কলব্যাক চান?</strong>
-      <input name="customer_name" placeholder="Your name / নাম" maxlength="150" required>
-      <input name="phone" type="tel" placeholder="Phone / WhatsApp" maxlength="25" required>
-      <input name="location" placeholder="District / জেলা" maxlength="150">
-      <input name="requested_products" placeholder="Product needed / পণ্য" maxlength="1000" required>
-      <select name="order_type"><option value="callback">Request a callback</option><option value="prebook">Pre-book</option><option value="preorder">Pre-order</option><option value="information">Product information</option><option value="bulk">Bulk / custom</option></select>
-      <select name="language"><option value="en">English</option><option value="bn">বাংলা</option><option value="banglish">Banglish</option></select>
-      <textarea name="conversation_summary" placeholder="What should our team know?" maxlength="4000" rows="2"></textarea>
+      <strong data-en="Request a callback" data-bn="কলব্যাকের অনুরোধ">Request a callback</strong>
+      <input name="customer_name" placeholder="Your name / নাম" data-placeholder-en="Your name" data-placeholder-bn="আপনার নাম" maxlength="150" required>
+      <input name="phone" type="tel" placeholder="Phone / WhatsApp" data-placeholder-en="Phone / WhatsApp" data-placeholder-bn="ফোন / WhatsApp" maxlength="25" required>
+      <input name="location" placeholder="District / জেলা" data-placeholder-en="District / location" data-placeholder-bn="জেলা / অবস্থান" maxlength="150">
+      <input name="requested_products" placeholder="Product needed / পণ্য" data-placeholder-en="Product needed" data-placeholder-bn="প্রয়োজনীয় পণ্য" maxlength="1000" required>
+      <select name="order_type"><option value="callback" data-en="Request a callback" data-bn="কলব্যাকের অনুরোধ">Request a callback</option><option value="prebook" data-en="Pre-book" data-bn="প্রি-বুক">Pre-book</option><option value="preorder" data-en="Pre-order" data-bn="প্রি-অর্ডার">Pre-order</option><option value="information" data-en="Product information" data-bn="পণ্যের তথ্য">Product information</option><option value="bulk" data-en="Bulk / custom" data-bn="বাল্ক / বিশেষ অর্ডার">Bulk / custom</option></select>
+      <select name="language"><option value="en" data-en="English" data-bn="ইংরেজি">English</option><option value="bn">বাংলা</option><option value="banglish" data-en="Banglish" data-bn="বাংলিশ">Banglish</option></select>
+      <textarea name="conversation_summary" placeholder="What should our team know?" data-placeholder-en="What should our team know?" data-placeholder-bn="আমাদের টিমের কী জানা দরকার?" maxlength="4000" rows="2"></textarea>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="sotota-ai-honeypot" aria-hidden="true">
-      <button type="submit">Send request</button>
+      <button type="submit" data-en="Send request" data-bn="অনুরোধ পাঠান">Send request</button>
     </form>
   </section>
 </div>
@@ -245,8 +245,26 @@
   const applyLanguage = (language) => {
     const lang = language === 'bn' ? 'bn' : 'en';
     document.documentElement.lang = lang;
+    const field = lang === 'bn' ? 'bn' : 'en';
     document.querySelectorAll('[data-en][data-bn]').forEach((node) => {
-      node.textContent = node.dataset[lang === 'bn' ? 'bn' : 'en'];
+      // These translation nodes are authored as text-only elements to preserve icon markup.
+      node.textContent = node.dataset[field];
+    });
+    document.querySelectorAll('[data-placeholder-en][data-placeholder-bn]').forEach((node) => {
+      node.setAttribute('placeholder', (field === 'bn' ? node.dataset.placeholderBn : node.dataset.placeholderEn));
+    });
+    document.querySelectorAll('[data-title-en][data-title-bn]').forEach((node) => {
+      node.setAttribute('title', (field === 'bn' ? node.dataset.titleBn : node.dataset.titleEn));
+    });
+    document.querySelectorAll('[data-aria-en][data-aria-bn]').forEach((node) => {
+      node.setAttribute('aria-label', (field === 'bn' ? node.dataset.ariaBn : node.dataset.ariaEn));
+    });
+    document.querySelectorAll('optgroup[data-label-en][data-label-bn]').forEach((node) => {
+      node.label = field === 'bn' ? node.dataset.labelBn : node.dataset.labelEn;
+    });
+    document.querySelectorAll('a[data-wa-phone][data-wa-en][data-wa-bn]').forEach((node) => {
+      const message = field === 'bn' ? node.dataset.waBn : node.dataset.waEn;
+      node.href = `https://wa.me/${node.dataset.waPhone}?text=${encodeURIComponent(message || '')}`;
     });
     buttons.forEach((item) => {
       item.textContent = lang === 'bn' ? 'বাংলা / EN' : 'EN / বাংলা';

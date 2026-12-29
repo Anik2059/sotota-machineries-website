@@ -46,8 +46,8 @@ function filterProducts() {
   const q     = (document.getElementById('srch')?.value || '').toLowerCase();
   const badge = document.getElementById('badge-filter')?.value || '';
   document.querySelectorAll('.prod-card').forEach(card => {
-    const name  = (card.dataset.name  || '').toLowerCase();
-    const brand = (card.dataset.brand || '').toLowerCase();
+    const name  = `${card.dataset.name || ''} ${card.dataset.nameBn || ''}`.toLowerCase();
+    const brand = `${card.dataset.brand || ''} ${card.dataset.brandBn || ''}`.toLowerCase();
     const model = (card.dataset.model || '').toLowerCase();
     const b     = card.dataset.badge || '';
     const matchQ = !q    || name.includes(q) || brand.includes(q) || model.includes(q);
@@ -124,13 +124,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = document.querySelector('#booking-form input[name="product_name"]');
       const category = document.querySelector('#booking-form select[name="product_category"]');
       const description = document.querySelector('#booking-form textarea[name="product_description"]');
-      if (name) name.value = link.dataset.prefillProduct || '';
+      if (name) name.value = document.documentElement.lang === 'bn' ? (link.dataset.prefillProductBn || link.dataset.prefillProduct || '') : (link.dataset.prefillProduct || '');
       if (category && link.dataset.prefillCategory) {
         const wanted = link.dataset.prefillCategory.trim().toLowerCase();
         const option = Array.from(category.options).find(item => item.text.trim().toLowerCase() === wanted || item.value.toLowerCase() === wanted);
         if (option) category.value = option.value;
       }
-      if (description) description.value = link.dataset.prefillDescription || '';
+      if (description) description.value = document.documentElement.lang === 'bn' ? (link.dataset.prefillDescriptionBn || link.dataset.prefillDescription || '') : (link.dataset.prefillDescription || '');
     });
   });
 
