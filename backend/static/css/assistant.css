@@ -1,0 +1,33 @@
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sotota-ai{position:fixed;right:22px;bottom:88px;z-index:1200;font-family:Arial,sans-serif;color:#173323}
+.sotota-ai-launch{border:0;border-radius:999px;background:#123d29;color:#fff;padding:13px 19px;font-weight:800;box-shadow:0 8px 28px rgba(0,0,0,.25);cursor:pointer;font-size:14px}
+.sotota-ai-launch:hover{background:#1b6540}
+.sotota-ai-panel{position:absolute;right:0;bottom:58px;width:min(390px,calc(100vw - 28px));height:min(600px,calc(100dvh - 150px));min-height:380px;background:#fff;border:1px solid #d9e5dc;border-radius:18px;box-shadow:0 18px 55px rgba(0,0,0,.24);display:flex;flex-direction:column;overflow:hidden}
+.sotota-ai-panel[hidden],.sotota-ai-lead-form[hidden]{display:none}
+.sotota-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#123d29;color:#fff;padding:15px 16px}
+.sotota-ai-head strong{display:block;font-size:14px}.sotota-ai-head small{display:block;margin-top:4px;color:#d4e8db;font-size:11px}
+.sotota-ai-head button{border:0;background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.sotota-ai-messages{flex:1;overflow:auto;padding:14px;background:#f5f8f5;display:flex;flex-direction:column;gap:10px}
+.sotota-ai-message{max-width:91%;padding:10px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55}
+.sotota-ai-message.bot{align-self:flex-start;background:#fff;border:1px solid #e2e9e3;color:#23382c;border-bottom-left-radius:4px}
+.sotota-ai-message.user{align-self:flex-end;background:#d9efe0;color:#153b27;border-bottom-right-radius:4px}
+.sotota-ai-message a{color:#17613a;text-decoration:underline;display:block;margin-top:5px;font-size:12px}
+.sotota-ai-chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e5ece6;background:#fff}
+.sotota-ai-chat-form input{flex:1;min-width:0;border:1px solid #cfdad1;border-radius:9px;padding:11px;font-size:13px}
+.sotota-ai-chat-form button,.sotota-ai-lead-form button{border:0;border-radius:9px;background:#17613a;color:#fff;padding:0 15px;font-weight:800;cursor:pointer}
+.sotota-ai-actions{display:flex;justify-content:space-around;gap:6px;padding:7px 10px 10px;background:#fff;border-top:1px solid #edf1ed;font-size:11px}
+.sotota-ai-actions button,.sotota-ai-actions a{border:0;background:none;color:#17613a;text-decoration:underline;font-size:11px;cursor:pointer;padding:4px}
+.sotota-ai-lead-form{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#f5f8f5;border-top:1px solid #e1e8e2;max-height:220px;overflow:auto}
+.sotota-ai-lead-form strong,.sotota-ai-lead-form textarea,.sotota-ai-lead-form button{grid-column:1/-1}
+.sotota-ai-lead-form input,.sotota-ai-lead-form select,.sotota-ai-lead-form textarea{width:100%;min-width:0;border:1px solid #cfdad1;border-radius:7px;padding:8px;font-size:12px;background:#fff}
+.sotota-ai-lead-form button{padding:10px}
+.sotota-ai-honeypot{position:absolute!important;left:-10000px!important;opacity:0!important;height:1px!important}
+.sotota-gallery-admin{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.sotota-gallery-admin-item{width:124px;padding:8px;border:1px solid #dbe4dc;border-radius:9px;background:#fafcfa;cursor:grab;display:flex;flex-direction:column;gap:5px;font-size:11px}
+.sotota-gallery-admin-item img{width:100%;height:85px;object-fit:cover;border-radius:6px}
+.sotota-gallery-admin-item.dragging{opacity:.4;border:2px dashed #17613a}
+.sotota-gallery-admin-item label{font-size:11px}
+.sotota-gallery-admin-item label input{width:auto}
+@media(max-width:600px){.sotota-ai{right:12px;bottom:78px}.sotota-ai-launch{padding:12px 15px}.sotota-ai-panel{right:-4px;bottom:54px;width:calc(100vw - 24px);height:min(68dvh,560px);min-height:370px}.sotota-ai-lead-form{grid-template-columns:1fr}.sotota-ai-lead-form strong,.sotota-ai-lead-form textarea,.sotota-ai-lead-form button{grid-column:auto}}
+
+.prod-availability{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:5px 9px;border-radius:999px;margin:4px 0 8px}.availability-in{background:#e6f5eb;color:#176534}.availability-limited{background:#fff4d6;color:#7a5100}.availability-prebook{background:#e8efff;color:#254b8e}.availability-unknown{background:#f0f1f2;color:#4d5660}

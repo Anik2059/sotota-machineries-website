@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Product Catalogue – M/s Sotota Machineries{% endblock %}
+{% block meta_desc %}Browse machinery, diesel engines, pumps, motors, generators, pipes and fittings at M/s Sotota Machineries, Jamalpur.{% endblock %}
+{% block extra_js %}{% include "_product_popup_js.html" %}{% endblock %}
+{% block content %}
+<main class="container" style="padding:2rem 1rem 4rem;max-width:1240px">
+  <header style="margin-bottom:1.5rem">
+    <p class="section-eyebrow">SOTOTA MACHINERIES · JAMALPUR</p>
+    <h1>Product Catalogue / পণ্যের তালিকা</h1>
+    <p>Browse available categories and products. Product prices are confirmed directly by our team.</p>
+  </header>
+  <form method="get" class="catalog-filter" style="display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0">
+    <input type="search" name="q" value="{{ search_term }}" placeholder="Search product, brand or model" aria-label="Search catalogue" style="flex:1;min-width:220px;padding:.8rem;border:1px solid #ccc;border-radius:8px">
+    {% if subcategories %}<select name="subcategory" style="min-width:180px;padding:.8rem;border:1px solid #ccc;border-radius:8px"><option value="">All subcategories</option>{% for sc in subcategories %}<option value="{{ sc.id }}" {{ 'selected' if selected_subcategory == sc.id }}>{{ sc.name }}</option>{% endfor %}</select>{% endif %}
+    <button class="btn btn-green" type="submit">Search</button>
+  </form>
+  <nav aria-label="Product categories" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.5rem">
+    <a class="btn btn-sm {{ 'btn-green' if not active_category else 'btn-outline' }}" href="{{ url_for('public_catalog') }}">All categories</a>
+    {% for cat in categories %}<a class="btn btn-sm {{ 'btn-green' if active_category and active_category.id == cat.id else 'btn-outline' }}" href="{{ url_for('public_catalog', slug=cat.slug) }}">{{ cat.icon or '•' }} {{ cat.name }}</a>{% endfor %}
+  </nav>
+  {% if active_category %}<h2>{{ active_category.icon or '' }} {{ active_category.name }}</h2>{% endif %}
+  {% if products.items %}
+  <div class="prod-grid">{% for p in products.items %}{% include "_product_card.html" %}{% endfor %}</div>
+  {% else %}<p>No matching products are listed yet. Please <a href="{{ url_for('send_query') }}">send us a query</a> and our team will help you.</p>{% endif %}
+  {% if products.pages > 1 %}<nav aria-label="Catalogue pages" style="display:flex;gap:.5rem;margin-top:2rem;justify-content:center">{% if products.has_prev %}<a class="btn btn-outline" href="{{ url_for('public_catalog', slug=active_category.slug) if active_category else url_for('public_catalog') }}?page={{ products.prev_num }}&q={{ search_term|urlencode }}{% if selected_subcategory %}&subcategory={{ selected_subcategory }}{% endif %}">Previous</a>{% endif %}<span style="padding:.7rem">Page {{ products.page }} of {{ products.pages }}</span>{% if products.has_next %}<a class="btn btn-outline" href="{{ url_for('public_catalog', slug=active_category.slug) if active_category else url_for('public_catalog') }}?page={{ products.next_num }}&q={{ search_term|urlencode }}{% if selected_subcategory %}&subcategory={{ selected_subcategory }}{% endif %}">Next</a>{% endif %}</nav>{% endif %}
+  <section style="margin-top:2.5rem;padding:1.5rem;background:#f4f7f4;border-radius:12px"><h2>Need help selecting a machine?</h2><p>Tell us your land area, water source, required flow, power source and district.</p><a class="btn btn-green" href="{{ url_for('send_query') }}">Send Query</a> <a class="btn btn-outline" href="https://www.facebook.com/SototaMachineries" target="_blank" rel="noopener">Facebook Store</a></section>
+</main>
+{% endblock %}
+{% block extra_js %}{% include "_product_popup_js.html" %}{% endblock %}

@@ -1,3 +1,51 @@
-.env
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment/secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local runtime data
+instance/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.pid
+
+# Uploads and backups
+backend/static/uploads/*
+!backend/static/uploads/.gitkeep
+backups/
+*.dump
+*.sql.gz
+
+# Build/test/editor
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+# Python virtual environments
+.venv/
+**/.venv/
+venv/
+**/venv/
+
+# Render production environment import file
+.env.render
+# Local VS Code settings
+.vscode/
+**/.vscode/

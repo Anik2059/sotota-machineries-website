@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Send a Product Inquiry – M/s Sotota Machineries{% endblock %}
+{% block meta_desc %}Send M/s Sotota Machineries a product or machinery inquiry. Ask about pumps, diesel engines, generators, pipes and delivery in Bangladesh.{% endblock %}
+{% block content %}
+<section class="page-hero" style="padding:48px 20px;text-align:center;background:linear-gradient(120deg,#103b28,#1b6540);color:#fff">
+  <h1>Send a Product Query</h1><p>Tell us what you need. Our Jamalpur team will contact you.</p>
+</section>
+<section style="max-width:880px;margin:36px auto;padding:0 18px">
+  <div class="admin-form" style="box-shadow:0 6px 25px rgba(0,0,0,.06)">
+    <h2>Inquiry Form / পণ্যের তথ্য জানতে</h2>
+    <form method="POST" action="{{ url_for('send_query') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-honey" aria-hidden="true"><label>Leave empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-grid">
+        <div class="form-group"><label>Your name *</label><input name="customer_name" maxlength="150" required autocomplete="name"></div>
+        <div class="form-group"><label>Phone / WhatsApp *</label><input name="phone" type="tel" maxlength="25" required autocomplete="tel" placeholder="01XXXXXXXXX"></div>
+        <div class="form-group"><label>District / Location</label><input name="location" maxlength="150" placeholder="Jamalpur, Sherpur, Mymensingh..."></div>
+        <div class="form-group"><label>Inquiry type</label><select name="order_type"><option value="information">Product information</option><option value="callback">Request a callback</option><option value="prebook">Pre-book</option><option value="preorder">Pre-order</option><option value="bulk">Bulk / custom requirement</option><option value="service">Service / after-sales</option></select></div>
+        <div class="form-group full"><label>Product / machine needed *</label><input name="requested_products" maxlength="1000" required placeholder="e.g. 2 HP irrigation pump, diesel engine, 2 inch delivery pipe"></div>
+        <div class="form-group"><label>Preferred language</label><select name="language"><option value="en">English</option><option value="bn">বাংলা</option><option value="banglish">Banglish</option></select></div>
+        <div class="form-group full"><label>More details</label><textarea name="conversation_summary" rows="5" maxlength="4000" placeholder="Mention land size, water depth, power supply, pipe size, quantity, delivery area or questions."></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-green" style="margin-top:16px">Send Query / পাঠান</button>
+    </form>
+  </div>
+  <p style="text-align:center;margin-top:20px">Need an immediate answer? <a href="tel:+8801921515615">Call +880 1921-515615</a> or <a href="https://wa.me/8801921515615" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+</section>
+{% endblock %}

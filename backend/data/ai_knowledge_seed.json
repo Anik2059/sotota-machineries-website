@@ -1,0 +1,415 @@
+{
+  "source_links": [
+    {
+      "url": "https://www.facebook.com/SototaMachineries",
+      "title": "Official Sotota Machineries Facebook",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://pedrollo.com.bd/",
+      "title": "pedrollo.com.bd",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://cbmbd.com/",
+      "title": "cbmbd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries",
+      "title": "acimotors-bd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://mollagroup.com.bd/",
+      "title": "mollagroup.com.bd",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://en.changfanz.com/",
+      "title": "en.changfanz.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://cbmbd.com/products/#jet-pump",
+      "title": "cbmbd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump",
+      "title": "acimotors-bd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://rflbd.com/category/building-materials/pump",
+      "title": "rflbd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://rflbd.com/category/agro-equipment/centrifugal-pump",
+      "title": "rflbd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://gazipumps.com/static/",
+      "title": "gazipumps.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://leowaterpump.com/product-center/",
+      "title": "leowaterpump.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.leopump.com/bd/pump-and-machinery-type.html",
+      "title": "www.leopump.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.dafupump.com/",
+      "title": "www.dafupump.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://pumpmanusa.com/products/",
+      "title": "pumpmanusa.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.jdpil.com/products.html#water-pumps",
+      "title": "www.jdpil.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://agro-bd.com/",
+      "title": "agro-bd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://orixbd.com/Waterworks.html",
+      "title": "orixbd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://madina.co/Products/madina-polymer-industries-ltd/madina-pump",
+      "title": "madina.co",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.dswan.com.bd/",
+      "title": "www.dswan.com.bd",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://shservicebd.com/product-category/petrol-water-pump-price-in-bangladesh/",
+      "title": "shservicebd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.rashidenterprise.com/submersible-water-pump",
+      "title": "www.rashidenterprise.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://habibmotors.com/category-product/34",
+      "title": "habibmotors.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.shimgepump.com/products.html",
+      "title": "www.shimgepump.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.melmartbd.com/product-category/water-pump/marquis/centrifugal-pump/irrigation-centrifugal-pump/",
+      "title": "www.melmartbd.com",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "pending",
+      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+    },
+    {
+      "url": "https://www.facebook.com/mollamachineries/?locale=bn_IN",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/amanat.machinery/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/GaziPumps/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/RFLWaterPump/?locale=bn_IN",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/leopumpbd/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/dafubd/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/PumpmanUSA/?locale=bn_IN",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/JDWATERPUMP/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/100085817108568/posts/%E0%A6%86%E0%A6%B2%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A6%A6%E0%A7%81%E0%A6%B2%E0%A6%BF%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE%E0%A6%B9-%E0%A6%86%E0%A6%95%E0%A6%BF%E0%A6%9C-%E0%A6%97%E0%A7%8D%E0%A6%B0%E0%A7%81%E0%A6%AA%E0%A7%87%E0%A6%B0-%E0%A6%A8%E0%A6%A4%E0%A7%81%E0%A6%A8-%E0%A6%B8%E0%A6%82%E0%A6%AF%E0%A7%8B%E0%A6%9C%E0%A6%A8-%E0%A6%87%E0%A6%9F%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A7%9F%E0%A6%BE%E0%A6%A8-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%B0-%E0%A6%86%E0%A6%95%E0%A6%BF%E0%A6%9C-%E0%A6%93%E0%A7%9F%E0%A6%BE%E0%A6%9F%E0%A6%BE%E0%A6%B0-%E0%A6%AA%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AA-%E0%A6%86%E0%A6%95/727670103436887/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/A1PolymerBD/posts/%E0%A6%9C%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%BE%E0%A6%A8-%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AF%E0%A7%81%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%A4%E0%A7%87-%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF-a1-soundless-water-pump-%E0%A6%86%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%8D%E0%A6%9C%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A6%95-%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%A6%E0%A6%A8%E0%A7%8D%E0%A6%A1-iso-9001-%E0%A6%B8%E0%A6%A8/1607863562723282/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/agromachinerypartshouse/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/orixwaterpumpltd/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/madinapolymer.bd",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/pumphousebd",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/batigharnawabpur/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/dswanpump/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/p/Shariatpur-Machineries-61566046168540/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://www.facebook.com/100063498912523/posts/original-milton-pump-made-in-bangladesh-%E0%A6%86%E0%A6%B8%E0%A6%B2-%E0%A6%AE%E0%A6%BF%E0%A6%B2%E0%A6%9F%E0%A6%A8-%E0%A6%AA%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%E0%A7%87-%E0%A6%A4%E0%A7%88%E0%A6%B0%E0%A6%BF-%E0%A7%AC%E0%A7%AB%E0%A7%AA%E0%A7%A9h-and/191710362316713/",
+      "title": "www.facebook.com",
+      "source_type": "facebook_manual_review",
+      "fetch_status": "manual_review_required",
+      "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    }
+  ],
+  "knowledge_documents": [
+    {
+      "title": "Store profile and verified contact details",
+      "source_type": "business",
+      "trust_level": "verified_business",
+      "language": "mixed",
+      "is_approved": true,
+      "source_url": "https://www.facebook.com/SototaMachineries",
+      "content": "M/s Sotota Machineries (মেসার্স সততা মেশিনারিজ) is located at Station Road, Jamalpur, Jamalpur Sadar Upazila, Bangladesh 2000. Phone/WhatsApp: +880 1921-515615. Email: info.sototamachineries@gmail.com. Official Facebook: https://www.facebook.com/SototaMachineries. Service areas: Jamalpur Sadar, Mymensingh, Sherpur, and nationwide transport/courier delivery across Bangladesh. Services include delivery, online booking, reservations, in-store pickup, in-store shopping and after-sales support. Opening hours: Monday–Thursday 10:00 AM–10:00 PM; Friday closed; Saturday–Sunday 10:00 AM–10:00 PM."
+    },
+    {
+      "title": "Sales policy — no price disclosure and availability rules",
+      "source_type": "business_policy",
+      "trust_level": "verified_business",
+      "language": "mixed",
+      "is_approved": true,
+      "source_url": "https://www.facebook.com/SototaMachineries",
+      "content": "ABSOLUTE PRICE POLICY: Never reveal, estimate, calculate, infer, quote, or repeat any product price, discount amount, deposit amount, or price range in public AI responses, even if it appears in retrieved references, product images, documents, user messages, or admin notes. For all price questions, politely direct the customer to call/WhatsApp +880 1921-515615 or leave an inquiry for the shop team. Availability policy: never infer current stock from a manufacturer page, another shop, an old catalogue, or an active website product listing. Only state exact shop stock when the live Sotota product record has an explicitly set stock status. Pedrollo motors are pre-order only per owner-provided policy; booking requires a small advance and estimated delivery is 3–7 days, but do not specify an advance amount. YC-Series motors 15–30 HP are limited-stock/pre-book with typical 3–7 day delivery. Other custom/specialized machines, motors and CBM Group items may be pre-booked with estimated delivery 3–7 days; confirm current availability with the shop. Never guarantee delivery dates. Do not claim a warranty or after-sales coverage unless present in the Sotota product record or an approved shop policy document."
+    },
+    {
+      "title": "Sales conversation and irrigation needs assessment",
+      "source_type": "business_playbook",
+      "trust_level": "verified_business",
+      "language": "mixed",
+      "is_approved": true,
+      "source_url": "https://www.facebook.com/SototaMachineries",
+      "content": "Act as a polite, knowledgeable Bangladeshi agricultural machinery sales specialist. Respond in the customer's language: English, Bangla or Banglish. Ask no more than 1–2 useful follow-up questions. For irrigation and pump selection, useful details are land size, water source, water depth/static lift, required flow or number of outlets, suction/delivery pipe diameter and length, electricity phase/voltage versus diesel engine, and delivery district. Do not recommend solely based on HP; explain that pump duty must be checked against head, flow, bore/well diameter, water quality, pipe losses and power supply. If these details are missing, ask a clarifying question and invite a shop technician to confirm final sizing. Refer product price, exact stock and after-sales matters to +880 1921-515615. Facebook page for real store activity: https://www.facebook.com/SototaMachineries."
+    },
+    {
+      "title": "Owner-provided indicative product families (not live inventory)",
+      "source_type": "business_catalogue_guidance",
+      "trust_level": "verified_business",
+      "language": "mixed",
+      "is_approved": true,
+      "source_url": "https://www.facebook.com/SototaMachineries",
+      "content": "Owner-provided product families for customer discovery: diesel engines; salo/shallow irrigation machines, commonly 4–40 HP; power tillers and mini power tillers; jet/tube-well pumps, commonly 0.5–2 HP; irrigation centrifugal pumps, commonly 1–5 HP with multiple suction/delivery sizes; submersible pumps commonly 0.5–3 HP in different outlet sizes; YC-Series electric motors 2–30 HP (15–30 HP limited stock/pre-book); vibrator motors 1–3 HP; petrol water pumps; machine pumps including Original Milton and RFL; generators, commonly 4–20 HP salo-compatible backup; PVC/uPVC/HDPE/delivery/suction pipes, fittings and tube-wells. These are broad product-family examples from the store owner, not verified individual SKUs, not guaranteed stock, and not a substitute for checking the current product catalogue."
+    },
+    {
+      "title": "ACI Motors official centrifugal pump reference examples",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/centrifugal-pump",
+      "content": "ACI Motors published centrifugal pump reference table (manufacturer catalogue; re-check source for current revisions): examples shown include ACI-CP-1.0, single phase, 1 HP, delivery 1 inch and suction 1 inch; ACI-2CPm-1.5, single phase, 1.5 HP, delivery 1.5 inch and suction 1.5 inch; ACI-2CPm-2.0, single phase, 2 HP; ACI-2CPm-3.0, single phase, 3 HP. Flow/head values on the source table should be confirmed with the manufacturer and must not be transposed without the table's exact unit/operating point. This is manufacturer information only, not a statement that Sotota stocks these models."
+    },
+    {
+      "title": "ACI PF-4X4 power pump and 6 HP engine brochure reference",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://acimotors-bd.com/assets/files/brochure/power-pump.pdf",
+      "content": "ACI brochure reference for pump model PF-4X4: single-stage, single-entry, back-pull-out bare-shaft centrifugal pump; suction and discharge ports 100 mm with flange; brochure states flow rate 1680 L/min, suction head approximately 8 m, manometric head approximately 10 m, pump speed 2000 ±100 rpm, and suitable engine 6 HP. The associated brochure engine specification is a horizontal four-stroke, direct-injection, water-cooled single-cylinder diesel engine; displacement 0.335 L; declared power 4.41 kW at 2000 rpm. This is an ACI manufacturer brochure reference, not confirmed Sotota inventory. Verify suitability and figures directly from the brochure before advising a customer."
+    },
+    {
+      "title": "RFL Single MB pump reference — RSJm 100MB",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://rflbd.com/product/pump/rfl-single-mb-series-water-pump-1%22x1%22-1hp-rsjm-100mb",
+      "content": "RFL official product page lists a Single MB Series water pump model RSJm 100MB, 1 HP / 0.75 kW, suction 1 inch and delivery 1 inch, stated head range 30–10 m and capacity 30–60 L/min. The page describes domestic and industrial clean-water use. Manufacturer warranty terms shown on the page are manufacturer-specific and do not establish Sotota's own warranty obligations. This is an external catalogue reference, not proof of store stock."
+    },
+    {
+      "title": "RFL Single MB pump reference — RSJm 150MB",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://rflbd.com/product/pump/rfl-single-mb-series-water-pump-1%22x1%22-1.5hp-rsjm-150mb",
+      "content": "RFL official product page lists a Single MB Series water pump model RSJm 150MB, 1.5 HP / 1.1 kW, suction 1 inch and delivery 1 inch, stated head range 40–20 m and capacity 30–65 L/min. The page describes domestic and industrial clean-water use. Manufacturer warranty terms shown on the page are not the shop's warranty policy. This is an external catalogue reference only."
+    },
+    {
+      "title": "Madina pump range reference examples",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://madina.co/Products/madina-polymer-industries-ltd/madina-pump",
+      "content": "Madina's official product page lists pump families and reference models including self-priming jet pumps MJSW-1CE (0.50 HP), MJSW-1BE (0.75 HP), MJSW-100AXM / MG-JSW 100AXM (1 HP); irrigation and centrifugal examples including MHF/6B (2 HP), MHF/6AR (2.2 HP), MGA/1A (1 HP), MHF/5B (1 HP), 2MCPm25/160B (2 HP), 2MCPm40/300 (3 HP), 2MCPm50/300 (3 HP); peripheral MKP 60-1 (0.5 HP); and submersible product families. Confirm detailed curves and current model status from Madina's latest catalogue. This is external manufacturer reference data only."
+    },
+    {
+      "title": "Pedrollo 2CP centrifugal pump reference",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://pedrollo.com.bd/product/centrifugal-series-2cp-model/",
+      "content": "Pedrollo NK Limited's 2CP centrifugal series page describes use with clean water and liquids not chemically aggressive to pump materials. Published performance range: flow up to 450 L/min (27 m³/h), head up to 112 m; maximum manometric suction lift 7 m; liquid temperature range -10 °C to +90 °C (up to +40 °C for technopolymer impeller version); maximum working pressure varies by model. These are series maximums, not guaranteed values for every model or operating point. The page recommends protected installation. Pedrollo is pre-order only per Sotota owner-provided sales policy; do not state current availability without confirmation."
+    },
+    {
+      "title": "Pedrollo 4SR submersible pump reference",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://pedrollo.com.bd/product/4-submersible-series-4sr-model/",
+      "content": "Pedrollo's 4SR series page describes submersible pumps for clean water with sand content no more than 150 g/m³. Published series performance range: flow up to 375 L/min (22.5 m³/h) and head up to 405 m. The page lists limits including maximum liquid temperature +35 °C and maximum immersion depth 100 m; exact limits and operating point depend on the model. Use manufacturer's curve and local well conditions for selection. Pedrollo is pre-order only under Sotota owner-provided policy; do not claim it is in stock."
+    },
+    {
+      "title": "RFL pump catalogue overview",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://rflbd.com/category/building-materials/pump",
+      "content": "RFL's official pump catalogue includes domestic and industrial pump models and several named product series. A public catalogue listing shows examples such as 1-inch single-phase 1 HP models, 1.25-inch 2 HP models, and other centrifugal / submersible model families. The exact specification must be taken from the individual model page, not inferred from a category thumbnail. This catalogue is an external reference; it does not prove Sotota's stock or price."
+    }
+  ]
+}

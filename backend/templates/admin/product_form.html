@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>{{ 'Edit' if product else 'Add' }} Product – Sotota Machineries Admin</title>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="icon" href="/static/img/store-logo.png" type="image/png"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/assistant.css') }}"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="admin-body">
+
+<div class="admin-nav">
+  <a href="{{ url_for('index') }}" class="admin-nav-brand">
+    <img src="/static/img/store-logo.png" alt="Logo" style="width:38px;height:38px;border-radius:8px;object-fit:cover;display:block;"/>
+    <div><div class="admin-nav-name">Sotota Machineries</div><div class="admin-nav-sub">Product Admin Panel</div></div>
+  </a>
+  <div style="display:flex;gap:8px;">
+    <a href="{{ url_for('admin_products') }}" class="btn btn-outline btn-sm" style="font-size:.77rem;padding:6px 13px;"><i class="fas fa-arrow-left"></i> Back</a>
+    <form method="POST" action="{{ url_for('admin_logout') }}" class="logout-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-sm" style="background:var(--rust);color:#fff;font-size:.77rem;padding:6px 13px;"><i class="fas fa-sign-out-alt"></i> Logout</button></form>
+  </div>
+</div>
+
+<div class="admin-wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}
+  {% endwith %}
+
+  <div class="admin-sidebar">
+    <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a href="{{ url_for('admin_products') }}"><i class="fas fa-box"></i> Products</a>
+    <a href="{{ url_for('admin_add_product') }}" class="{{ 'active' if not product }}"><i class="fas fa-plus"></i> Add Product</a>
+    <a href="{{ url_for('admin_reviews') }}"><i class="fas fa-star"></i> Reviews</a>
+  </div>
+
+  <div class="admin-form">
+    <h2>
+      <i class="fas fa-{{ 'edit' if product else 'plus-circle' }}" style="color:var(--g3);margin-right:8px;"></i>
+      {{ 'Edit Product: ' + product.name if product else 'Add New Product' }}
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-honey" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="form-grid">
+
+        <!-- Name -->
+        <div class="form-group full">
+          <label>Product Name *</label>
+          <input type="text" name="name" required value="{{ product.name if product else '' }}"
+                 placeholder="e.g. Changchai ZS1110 Diesel Engine"/>
+        </div>
+
+        <!-- Brand -->
+        <div class="form-group">
+          <label>Brand *</label>
+          <input type="text" name="brand" required value="{{ product.brand if product else '' }}"
+                 placeholder="e.g. Changchai, LEO Pump, ACI Motors"/>
+        </div>
+
+        <!-- Model -->
+        <div class="form-group">
+          <label>Model / Specification</label>
+          <input type="text" name="model_no" value="{{ product.model_no if product else '' }}"
+                 placeholder="e.g. ZS1110, 1HP, 3×3 inch"/>
+        </div>
+
+        <div class="form-group">
+          <label>Live Store Availability</label>
+          <select name="stock_status">
+            {% set stock_value = product.stock_status if product else 'unknown' %}
+            <option value="unknown" {{ 'selected' if stock_value == 'unknown' }}>Not confirmed</option>
+            <option value="in_stock" {{ 'selected' if stock_value == 'in_stock' }}>In Stock</option>
+            <option value="limited_stock" {{ 'selected' if stock_value == 'limited_stock' }}>Limited Stock</option>
+            <option value="prebook_only" {{ 'selected' if stock_value == 'prebook_only' }}>Pre-Book Only</option>
+            <option value="call_for_price" {{ 'selected' if stock_value == 'call_for_price' }}>Call to Confirm</option>
+          </select>
+          <small>The AI only states availability from this live store field.</small>
+        </div>
+        <div class="form-group">
+          <label>Availability / Fulfilment Note</label>
+          <input type="text" name="availability_note" maxlength="500" value="{{ product.availability_note or '' if product else '' }}" placeholder="e.g. Pre-book; confirm delivery district"/>
+        </div>
+        <div class="form-group full">
+          <label>Manufacturer Reference URL (optional)</label>
+          <input type="url" name="external_reference_url" value="{{ product.external_reference_url or '' if product else '' }}" placeholder="https://manufacturer.example/product-page"/>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label>Category *</label>
+          <select name="category_id" id="category_id" required onchange="toggleSubCategory()">
+            <option value="">— Select Category —</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" data-slug="{{ c.slug }}" {{ 'selected' if product and product.category_id == c.id }}>
+              {{ c.icon }} {{ c.name }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Dynamic admin-managed subcategory -->
+        <div class="form-group">
+          <label>Managed Subcategory</label>
+          <select name="subcategory_id" id="subcategory_id">
+            <option value="">— None —</option>
+            {% for sc in subcategories %}
+              <option value="{{ sc.id }}" data-category="{{ sc.category_id }}" {{ 'selected' if product and product.subcategory_id == sc.id }}>{{ sc.category.icon }} {{ sc.category.name }} / {{ sc.icon or '' }} {{ sc.name }}</option>
+            {% endfor %}
+          </select>
+          <small>Maintain these options in Admin → Catalogue Structure.</small>
+        </div>
+        <!-- Legacy section field retained to preserve existing catalogue routes -->
+        <div class="form-group" id="sub-category-wrap">
+          <label>Legacy Section (optional)</label>
+          <select name="sub_category" id="sub_category">
+            <option value="">— Select Section —</option>
+            <option value="diesel" {{ 'selected' if product and product.sub_category == 'diesel' }}>Diesel Engines</option>
+            <option value="tiller" {{ 'selected' if product and product.sub_category == 'tiller' }}>Power Tillers</option>
+            <option value="harvester" {{ 'selected' if product and product.sub_category == 'harvester' }}>Harvesters & Other</option>
+          </select>
+        </div>
+
+        <!-- Badge -->
+        <div class="form-group">
+          <label>Badge / Label</label>
+          <select name="badge">
+            <option value="">No Badge</option>
+            {% for b in ['Hot','New','Sale','Popular'] %}
+            <option value="{{ b }}" {{ 'selected' if product and product.badge == b }}>
+              {% if b == 'Hot' %}🔥{% elif b == 'New' %}🆕{% elif b == 'Sale' %}🏷️{% else %}⭐{% endif %} {{ b }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group full">
+          <label>Product Description *</label>
+          <textarea name="description" rows="4" required
+                    placeholder="Describe the product — key specs, use case, and why customers should buy it...">{{ product.description if product else '' }}</textarea>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="form-group full">
+          <label>Product Image — Upload from Device</label>
+          <input type="file" name="image_file" accept="image/*" onchange="previewImage(this)"
+                 style="padding:8px;background:var(--gray1);border-radius:7px;cursor:pointer;"/>
+          <img id="img-preview" class="img-preview"
+               {% if product and product.image_file %}src="{{ product.image() }}" style="display:block;"{% endif %}
+               alt="Image preview"/>
+          <small style="color:var(--tlt);">JPG, PNG, WEBP, JFIF — max 5MB. Uploaded to Cloudinary automatically.</small>
+        </div>
+
+        <!-- Image URL -->
+        <div class="form-group full">
+          <label>OR — Paste External Image URL</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="image_url" name="image_url"
+                   value="{{ product.image_url or '' if product else '' }}"
+                   placeholder="https://example.com/product-image.jpg"
+                   oninput="previewImageUrl()"/>
+            <button type="button" onclick="previewImageUrl()" class="btn btn-sm btn-green">
+              <i class="fas fa-eye"></i> Preview
+            </button>
+          </div>
+          <img id="img-preview-url" class="img-preview"
+               {% if product and product.image_url and not product.image_file %}src="{{ product.image_url }}" style="display:block;"{% endif %}
+               alt="URL preview"/>
+        </div>
+
+        <!-- Extra Image 2 -->
+        <div class="form-group">
+          <label>Extra Image 2 — Upload</label>
+          <input type="file" name="image_file_2" accept="image/*" onchange="previewExtra(this,'prev2')" style="padding:8px;background:var(--gray1);border-radius:7px;cursor:pointer;"/>
+          <img id="prev2" class="img-preview"
+               {% if product and product.image_file_2 %}src="{{ product.image_file_2 if product.image_file_2.startswith('http') else '/static/uploads/' + product.image_file_2 }}" style="display:block;"{% endif %}
+               alt=""/>
+        </div>
+
+        <!-- Extra Image 2 URL -->
+        <div class="form-group">
+          <label>OR Extra Image 2 URL</label>
+          <input type="text" name="image_url_2" value="{{ product.image_url_2 or '' if product else '' }}" placeholder="https://..."/>
+        </div>
+
+        <!-- Extra Image 3 -->
+        <div class="form-group">
+          <label>Extra Image 3 — Upload</label>
+          <input type="file" name="image_file_3" accept="image/*" onchange="previewExtra(this,'prev3')" style="padding:8px;background:var(--gray1);border-radius:7px;cursor:pointer;"/>
+          <img id="prev3" class="img-preview"
+               {% if product and product.image_file_3 %}src="{{ product.image_file_3 if product.image_file_3.startswith('http') else '/static/uploads/' + product.image_file_3 }}" style="display:block;"{% endif %}
+               alt=""/>
+        </div>
+
+        <!-- Extra Image 3 URL -->
+        <div class="form-group">
+          <label>OR Extra Image 3 URL</label>
+          <input type="text" name="image_url_3" value="{{ product.image_url_3 or '' if product else '' }}" placeholder="https://..."/>
+        </div>
+
+        <!-- Admin-managed multi-image gallery -->
+        <div class="form-group full">
+          <label>Additional Product Gallery</label>
+          <p style="font-size:.8rem;color:var(--tlt);margin:.25rem 0 .75rem;">Upload more product photos. Drag saved thumbnails to reorder them. The main image and two legacy image fields remain supported.</p>
+          {% if product and product.gallery_images %}
+          <div id="gallery-admin-list" class="gallery-admin-list" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+            {% for gallery_image in product.gallery_images %}
+            <div class="gallery-admin-item" data-gallery-id="{{ gallery_image.id }}" draggable="true" style="width:120px;padding:8px;border:1px solid #ddd;border-radius:9px;background:#fff;cursor:grab;">
+              <img src="{{ gallery_image.image_url }}" alt="{{ gallery_image.alt_text or product.name }}" style="width:100%;height:80px;object-fit:cover;border-radius:6px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:.75rem;margin-top:7px;"><input type="checkbox" name="remove_gallery_ids" value="{{ gallery_image.id }}"> Remove</label>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}<p style="font-size:.78rem;color:var(--tlt);">No extra gallery photos saved yet.</p>{% endif %}
+          <input type="hidden" name="gallery_order" id="gallery-order" value="{% if product %}{{ product.gallery_images|map(attribute='id')|join(',') }}{% endif %}">
+          <input type="file" name="gallery_files" accept="image/jpeg,image/png,image/webp" multiple style="padding:8px;background:var(--gray1);border-radius:7px;max-width:100%;">
+          <small>Up to 20 new images per save, 10 MB per image and 60 MB total request limit. Cloudinary credentials are required.</small>
+        </div>
+
+        <!-- Custom WhatsApp Message -->
+        <div class="form-group full">
+          <label>Custom WhatsApp Message (optional)</label>
+          <input type="text" name="wa_message" value="{{ product.wa_message or '' if product else '' }}"
+                 placeholder="Leave blank to auto-generate from product name"/>
+        </div>
+
+        <!-- Checkboxes -->
+        <div class="form-group">
+          <label>Product Flags</label>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;">
+            <label class="form-check">
+              <input type="checkbox" name="is_hot" {{ 'checked' if product and product.is_hot }}/> 🔥 Mark as Hot Product
+            </label>
+            <label class="form-check">
+              <input type="checkbox" name="is_new_arrival" {{ 'checked' if product and product.is_new_arrival }}/> 🆕 Mark as New Arrival
+            </label>
+            <label class="form-check">
+              <input type="checkbox" name="is_featured" {{ 'checked' if product and product.is_featured }}/> ⭐ Feature on Homepage
+            </label>
+            {% if product %}
+            <label class="form-check">
+              <input type="checkbox" name="is_active" {{ 'checked' if product.is_active }}/> ✅ Active / Visible to customers
+            </label>
+            {% endif %}
+          </div>
+        </div>
+
+      </div><!-- /form-grid -->
+
+      <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+        <button type="submit" class="btn btn-green">
+          <i class="fas fa-save"></i> {{ 'Update Product' if product else 'Save Product' }}
+        </button>
+        <a href="{{ url_for('admin_products') }}" class="btn" style="background:var(--gray2);color:var(--tmid);">
+          <i class="fas fa-times"></i> Cancel
+        </a>
+        {% if product %}
+          <button type="submit" form="delete-product-form" class="btn btn-danger" onclick="return confirm('Delete this product permanently?')">
+            <i class="fas fa-trash"></i> Delete Product
+          </button>
+        {% endif %}
+      </div>
+    </form>
+    {% if product %}
+    <form id="delete-product-form" action="{{ url_for('admin_delete_product', pid=product.id) }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<script nonce="{{ csp_nonce|default('') }}" src="{{ url_for('static', filename='js/main.js') }}"></script>
+<script nonce="{{ csp_nonce|default('') }}">
+function previewExtra(input, previewId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById(previewId);
+    img.src = e.target.result;
+    img.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function toggleSubCategory() {
+  const sel = document.getElementById('category_id');
+  const opt = sel.options[sel.selectedIndex];
+  const slug = opt ? opt.dataset.slug : '';
+  const wrap = document.getElementById('sub-category-wrap');
+  wrap.style.display = slug === 'machines' ? 'block' : 'none';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  toggleSubCategory();
+  const category = document.getElementById('category_id');
+  const subcategory = document.getElementById('subcategory_id');
+  const filterSubcategories = () => {
+    const categoryId = category.value;
+    [...subcategory.options].forEach((option) => {
+      if (!option.value) return;
+      const visible = option.dataset.category === categoryId;
+      option.hidden = !visible;
+      if (!visible && option.selected) subcategory.value = '';
+    });
+  };
+  category.addEventListener('change', filterSubcategories);
+  filterSubcategories();
+  const gallery = document.getElementById('gallery-admin-list');
+  const orderInput = document.getElementById('gallery-order');
+  if (gallery && orderInput) {
+    let dragged = null;
+    gallery.querySelectorAll('[draggable="true"]').forEach((item) => {
+      item.addEventListener('dragstart', () => { dragged = item; item.classList.add('dragging'); });
+      item.addEventListener('dragend', () => { item.classList.remove('dragging'); dragged = null; syncOrder(); });
+      item.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        const target = item;
+        if (dragged && dragged !== target) {
+          const rect = target.getBoundingClientRect();
+          gallery.insertBefore(dragged, event.clientY > rect.top + rect.height / 2 ? target.nextSibling : target);
+        }
+      });
+    });
+    const syncOrder = () => { orderInput.value = [...gallery.querySelectorAll('[data-gallery-id]')].map(node => node.dataset.galleryId).join(','); };
+  }
+});
+</script>
+</body>
+</html>

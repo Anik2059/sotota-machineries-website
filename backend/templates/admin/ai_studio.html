@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Knowledge Studio – Sotota Machineries</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/assistant.css') }}">
+</head>
+<body class="admin-body">
+<div class="admin-nav"><a href="{{ url_for('admin_dashboard') }}" class="admin-nav-brand"><img src="{{ url_for('static', filename='img/store-logo.png') }}" alt="Sotota" style="width:40px;height:40px;border-radius:8px"><div><div class="admin-nav-name">Sotota Machineries</div><div class="admin-nav-sub">AI Knowledge Studio</div></div></a><a class="btn btn-outline btn-sm" href="{{ url_for('admin_dashboard') }}">Back to Admin</a></div>
+<div class="admin-wrap">
+{% with messages = get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}
+<div class="admin-form">
+  <h1>AI Sales Assistant & Knowledge Trainer</h1>
+  <p>Manage the approved information used by the bilingual assistant. New imported references stay pending until a person checks them.</p>
+  <div class="stat-cards">
+    <div class="stat-card"><div class="sc-n">{{ 'Connected' if assistant_configured else 'Not set' }}</div><div class="sc-l">AI API key</div></div>
+    <div class="stat-card"><div class="sc-n">{{ documents|selectattr('is_approved')|list|length }}</div><div class="sc-l">Approved documents</div></div>
+    <div class="stat-card"><div class="sc-n">{{ documents|rejectattr('is_approved')|list|length }}</div><div class="sc-l">Pending review</div></div>
+    <div class="stat-card"><div class="sc-n">{{ qas|length }}</div><div class="sc-l">Store Q&A pairs</div></div>
+  </div>
+  {% if not assistant_configured %}<div class="alert alert-warning">AI API is not connected yet. Add OPENAI_API_KEY to the host's secret environment settings; never paste it into this form or a source file. Current model setting: {{ model }}.</div>{% else %}<div class="alert alert-success">AI API key is configured. Run a staging conversation before enabling this for visitors.</div>{% endif %}
+</div>
+
+<div class="admin-form">
+  <h2>1. Import your supplied manufacturer references</h2>
+  <p>The reference register contains {{ source_links|length }} links from your master prompt. HTML import is limited to known manufacturer domains. Facebook and PDF sources require manual review/upload.</p>
+  <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Reference</th><th>Type / State</th><th>Action</th></tr></thead><tbody>
+  {% for source in source_links %}<tr>
+    <td><strong>{{ source.title }}</strong><br><small><a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.url }}</a></small><br><small>{{ source.notes or '' }}</small></td>
+    <td>{{ source.source_type }}<br><span class="badge-admin">{{ source.fetch_status or 'pending' }}</span></td>
+    <td>{% if source.source_type == 'facebook_manual_review' or '.pdf' in source.url|lower %}<span>Manual review / PDF upload required</span>{% else %}<form method="POST" action="{{ url_for('admin_ai_fetch_source', source_id=source.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-green" type="submit">Fetch for review</button></form>{% endif %}</td>
+  </tr>{% endfor %}
+  </tbody></table></div>
+</div>
+
+<div class="admin-form">
+  <h2>2. Add a shop document or FAQ</h2>
+  <p>Upload a selectable-text PDF (max 8 MB / 80 pages) or paste a verified store policy, product note or FAQ. Scanned PDFs need a separate OCR review. Every new document is pending until approved.</p>
+  <form method="POST" action="{{ url_for('admin_ai_add_document') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="form-group full"><label>Document title *</label><input name="title" maxlength="250" placeholder="e.g. Pump warranty and service policy"></div>
+      <div class="form-group"><label>Language</label><select name="language"><option value="mixed">English / Bangla</option><option value="en">English</option><option value="bn">Bangla</option></select></div>
+      <div class="form-group"><label>Source URL (optional)</label><input type="url" name="source_url" placeholder="https://..."></div>
+      <div class="form-group full"><label>Upload PDF (optional)</label><input type="file" name="document_file" accept="application/pdf"></div>
+      <div class="form-group full"><label>Or paste knowledge text *</label><textarea name="content" rows="7" maxlength="60000" placeholder="Only add verified shop information. Never add customer-facing prices, passwords or secrets."></textarea></div>
+    </div>
+    <button class="btn btn-green" type="submit">Save as Pending Review</button>
+  </form>
+</div>
+
+<div class="admin-form">
+  <h2>3. Review approved and pending knowledge</h2>
+  <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Knowledge item</th><th>Trust / status</th><th>Preview</th><th>Actions</th></tr></thead><tbody>
+  {% for doc in documents %}<tr>
+    <td><strong>{{ doc.title }}</strong><br><small>{{ doc.source_url or 'Shop-entered knowledge' }}</small></td>
+    <td>{{ doc.trust_level }}<br><span class="badge-admin">{{ 'Approved' if doc.is_approved else 'Pending' }}</span></td>
+    <td><details><summary>View extracted text</summary><pre style="white-space:pre-wrap;max-width:420px;max-height:260px;overflow:auto">{{ doc.content[:6000] }}</pre></details></td>
+    <td><form method="POST" action="{{ url_for('admin_ai_approve_document', document_id=doc.id) }}" style="margin-bottom:8px"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-green" type="submit">{{ 'Unapprove' if doc.is_approved else 'Approve' }}</button></form><form method="POST" action="{{ url_for('admin_ai_delete_document', document_id=doc.id) }}" onsubmit="return confirm('Delete this knowledge document?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-danger" type="submit">Delete</button></form></td>
+  </tr>{% else %}<tr><td colspan="4">No knowledge documents found.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+
+<div class="admin-form">
+  <h2>4. Store Q&A trainer</h2>
+  <form method="POST" action="{{ url_for('admin_ai_save_qa') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <div class="form-group full"><label>Customer question *</label><input name="question" required maxlength="1000"></div>
+      <div class="form-group full"><label>Approved store answer *</label><textarea name="answer" required rows="4" maxlength="4000"></textarea></div>
+      <div class="form-group"><label>Language</label><select name="language"><option value="mixed">English / Bangla</option><option value="en">English</option><option value="bn">Bangla</option><option value="banglish">Banglish</option></select></div>
+      <div class="form-group"><label>Search tags</label><input name="tags" maxlength="500" placeholder="pump, irrigation, service"></div>
+    </div><button class="btn btn-green" type="submit">Add Approved Q&A</button>
+  </form>
+  {% for qa in qas %}
+  <hr style="margin:18px 0;border:0;border-top:1px solid #ddd">
+  <form method="POST" action="{{ url_for('admin_ai_save_qa') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="qa_id" value="{{ qa.id }}">
+    <div class="form-group"><label>Question</label><input name="question" value="{{ qa.question }}" required></div>
+    <div class="form-group"><label>Answer</label><textarea name="answer" rows="3" required>{{ qa.answer }}</textarea></div>
+    <div class="form-grid"><div class="form-group"><label>Language</label><select name="language"><option value="mixed" {{ 'selected' if qa.language == 'mixed' }}>Mixed</option><option value="en" {{ 'selected' if qa.language == 'en' }}>English</option><option value="bn" {{ 'selected' if qa.language == 'bn' }}>Bangla</option><option value="banglish" {{ 'selected' if qa.language == 'banglish' }}>Banglish</option></select></div><div class="form-group"><label>Tags</label><input name="tags" value="{{ qa.tags or '' }}"></div></div>
+    <button class="btn btn-sm btn-green" type="submit">Update Q&A</button>
+    <button class="btn btn-sm btn-danger" type="submit" formaction="{{ url_for('admin_ai_delete_qa', qa_id=qa.id) }}" formmethod="POST" onclick="return confirm('Delete this Q&A?')">Delete</button>
+  </form>
+  {% endfor %}
+</div>
+</div>
+</body></html>

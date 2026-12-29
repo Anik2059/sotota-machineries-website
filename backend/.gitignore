@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment/secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime data
+instance/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.pid
+
+# Uploads and backups
+static/uploads/*
+!static/uploads/.gitkeep
+backups/
+*.dump
+*.sql.gz
+
+# Build/test/editor
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
