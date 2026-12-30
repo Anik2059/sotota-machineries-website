@@ -18,12 +18,17 @@
       <div class="hero-trust-points"><span data-en="📍 Station Road, Jamalpur" data-bn="📍 স্টেশন রোড, জামালপুর">📍 Station Road, Jamalpur</span><span data-en="🌾 Agricultural machinery" data-bn="🌾 কৃষি যন্ত্রপাতি">🌾 Agricultural machinery</span><span data-en="💬 Bangla & English support" data-bn="💬 বাংলা ও ইংরেজি সহায়তা">💬 Bangla & English support</span><span data-en="🚚 Delivery enquiries across Bangladesh" data-bn="🚚 দেশব্যাপী ডেলিভারি সংক্রান্ত জিজ্ঞাসা">🚚 Delivery enquiries across Bangladesh</span></div>
     </div>
     <div class="hero-imgs" style="grid-template-columns:1fr;grid-template-rows:1fr;">
-      <div class="h-card" style="border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.18);">
+      <button class="h-card store-banner-open" type="button" aria-haspopup="dialog" aria-controls="store-banner-dialog" aria-label="Open store photograph and shop details">
         <img src="{{ url_for('static', filename='img/store-banner.png') }}"
              alt="M/S. Sotota Machineries Store — Station Road Jamalpur"
              class="hero-store-banner" decoding="async" fetchpriority="high"/>
-        <div class="hlbl" style="font-size:.82rem;padding:12px 14px;" data-en="🏪 M/s Sotota Machineries · Station Road, Jamalpur" data-bn="🏪 মেসার্স সততা মেশিনারিজ · স্টেশন রোড, জামালপুর">🏪 M/s Sotota Machineries · Station Road, Jamalpur</div>
-      </div>
+        <span class="hlbl" data-en="🏪 View store photo & details" data-bn="🏪 দোকানের ছবি ও তথ্য দেখুন">🏪 View store photo & details</span>
+      </button>
+      <dialog class="store-banner-dialog" id="store-banner-dialog" aria-labelledby="store-banner-dialog-title">
+        <form method="dialog" class="store-banner-dialog-close"><button type="submit" aria-label="Close store photo">×</button></form>
+        <img src="{{ url_for('static', filename='img/store-banner.png') }}" alt="M/S. Sotota Machineries store and product display" />
+        <div class="store-banner-dialog-info"><h2 id="store-banner-dialog-title">M/s Sotota Machineries</h2><p data-en="Established 2005 · Station Road, Jamalpur" data-bn="প্রতিষ্ঠিত ২০০৫ · স্টেশন রোড, জামালপুর">Established 2005 · Station Road, Jamalpur</p><p>Jamalpur Sadar Upazila, Bangladesh 2000</p><p><a href="tel:+8801921515615">+880 1921-515615</a> · <a href="mailto:info.sototamachineries@gmail.com">info.sototamachineries@gmail.com</a></p><p data-en="Machinery, engines, pumps, motors, fittings and home essentials. Contact us to confirm product details and availability." data-bn="যন্ত্রপাতি, ইঞ্জিন, পাম্প, মোটর, ফিটিংস ও গৃহস্থালি সামগ্রী। পণ্যের বিবরণ ও প্রাপ্যতা নিশ্চিত করতে যোগাযোগ করুন।">Machinery, engines, pumps, motors, fittings and home essentials. Contact us to confirm product details and availability.</p></div>
+      </dialog>
     </div>
   </div>
 </section>

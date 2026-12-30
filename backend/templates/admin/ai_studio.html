@@ -7,19 +7,23 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/assistant.css') }}">
 </head>
 <body class="admin-body">
-<div class="admin-nav"><a href="{{ url_for('admin_dashboard') }}" class="admin-nav-brand"><img src="{{ url_for('static', filename='img/store-logo.png') }}" alt="Sotota" style="width:40px;height:40px;border-radius:8px"><div><div class="admin-nav-name">Sotota Machineries</div><div class="admin-nav-sub">AI Knowledge Studio</div></div></a><a class="btn btn-outline btn-sm" href="{{ url_for('admin_dashboard') }}">Back to Admin</a></div>
+<div class="admin-nav"><a href="{{ url_for('admin_dashboard') }}" class="admin-nav-brand"><img src="{{ url_for('static', filename='img/store-logo.png') }}" alt="Sotota" style="width:40px;height:40px;border-radius:8px"><div><div class="admin-nav-name">Sotota Machineries</div><div class="admin-nav-sub">AI Knowledge Studio</div></div></a><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-green btn-sm" href="{{ url_for('admin_assistant_conversations') }}">AI Chat Inbox</a><a class="btn btn-outline btn-sm" href="{{ url_for('admin_dashboard') }}">Back to Admin</a></div></div>
 <div class="admin-wrap">
 {% with messages = get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="alert alert-{{ cat }}">{{ msg }}</div>{% endfor %}{% endwith %}
 <div class="admin-form">
   <h1>AI Sales Assistant & Knowledge Trainer</h1>
-  <p>Manage the approved information used by the bilingual assistant. New imported references stay pending until a person checks them.</p>
+  <p>Manage the approved information used by the bilingual assistant. New imported references stay pending until a person checks them. Provider order: Groq (Global ZDR required) → Gemini (public-only context on unpaid tier) → Local FAQ.</p>
   <div class="stat-cards">
-    <div class="stat-card"><div class="sc-n">{{ 'Connected' if assistant_configured else 'Not set' }}</div><div class="sc-l">AI API key</div></div>
+    <div class="stat-card"><div class="sc-n">{{ 'Connected' if providers.groq.configured else 'Not set' }}</div><div class="sc-l">Groq API (Global ZDR required)</div></div>
+    <div class="stat-card"><div class="sc-n">{{ 'Connected' if providers.gemini.configured else 'Not set' }}</div><div class="sc-l">Gemini API (public-only context)</div></div>
+    <div class="stat-card"><div class="sc-n">{{ 'Enabled' if local_faq_enabled else 'Disabled' }}</div><div class="sc-l">Local FAQ fallback</div></div>
     <div class="stat-card"><div class="sc-n">{{ documents|selectattr('is_approved')|list|length }}</div><div class="sc-l">Approved documents</div></div>
     <div class="stat-card"><div class="sc-n">{{ documents|rejectattr('is_approved')|list|length }}</div><div class="sc-l">Pending review</div></div>
     <div class="stat-card"><div class="sc-n">{{ qas|length }}</div><div class="sc-l">Store Q&A pairs</div></div>
   </div>
-  {% if not assistant_configured %}<div class="alert alert-warning">AI API is not connected yet. Add OPENAI_API_KEY to the host's secret environment settings; never paste it into this form or a source file. Current model setting: {{ model }}.</div>{% else %}<div class="alert alert-success">AI API key is configured. Run a staging conversation before enabling this for visitors.</div>{% endif %}
+  <div class="alert alert-info">Provider order: {{ model }}. Groq is intentionally skipped until Global Zero Data Retention is enabled in Groq Console and <code>GROQ_ZDR_CONFIRMED=true</code> is set in the server environment. Gemini receives only redacted customer text and public product/manufacturer context; never add confidential notes or customer details to unpaid Gemini requests.</div>
+  {% if not assistant_configured %}<div class="alert alert-warning">No external AI provider key is configured. The local FAQ remains {{ 'enabled' if local_faq_enabled else 'disabled' }}. Add GROQ_API_KEY and/or GEMINI_API_KEY in the host's secret environment settings; never paste a key into this form or source files.</div>{% else %}<div class="alert alert-success">At least one external AI provider key is configured. The local FAQ fallback is {{ 'enabled' if local_faq_enabled else 'disabled' }}. Run a test conversation before relying on the service.</div>{% endif %}
+  <div class="stat-cards"><div class="stat-card"><div class="sc-n">{{ 'Confirmed' if providers.groq.privacy_gate_confirmed else 'Not confirmed' }}</div><div class="sc-l">Groq ZDR privacy gate</div></div><div class="stat-card"><div class="sc-n">{{ 'Cooling down' if providers.groq.cooldown_seconds else 'Ready / untested' }}</div><div class="sc-l">Groq provider</div></div><div class="stat-card"><div class="sc-n">{{ 'Cooling down' if providers.gemini.cooldown_seconds else 'Ready / untested' }}</div><div class="sc-l">Gemini provider</div></div></div>
 </div>
 
 <div class="admin-form">

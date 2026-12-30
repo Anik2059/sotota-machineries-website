@@ -30,7 +30,7 @@ Copy `backend/.env.example` only for local development. In production, configure
 - `SITE_URL=https://<your-domain>`
 - `RATELIMIT_STORAGE_URI` or `REDIS_URL` = shared Redis/Valkey URI for multi-worker rate limiting
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` only when product image uploads are required
-- `OPENAI_API_KEY` for the server-side bilingual AI assistant; optionally set `OPENAI_MODEL` to a model available to your API account
+- `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_ZDR_CONFIRMED`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AI_PROVIDER_TIMEOUT_SECONDS`, `AI_MAX_OUTPUT_TOKENS`, `AI_LOCAL_FAQ_ENABLED` for the Groq → Gemini → Local FAQ assistant
 - `PHONE_NUMBER=+880 1921-515615`, `WHATSAPP_NUMBER=8801921515615`, `STORE_EMAIL=info.sototamachineries@gmail.com`
 - Keep `CUSTOMER_VIDEO_UPLOADS_ENABLED=false` unless a persistent private media location is configured. If enabling it, set `PRIVATE_UPLOAD_FOLDER` to a writable non-public persistent disk and arrange antivirus scanning/regular review first.
 
@@ -88,8 +88,8 @@ Do not use `python app.py` for production. The new public booking references hav
 
 ## 4. AI knowledge setup and admin operation
 
-1. Create an API key in the OpenAI Platform and store it as `OPENAI_API_KEY` in the hosting provider's secret manager. Do not place it in source code, `.env` in Git, the browser, or the floating chat script. AI API usage is billed/limited separately from this repository; set provider-side usage controls and monitor it.
-2. Confirm `OPENAI_MODEL` is available to your API account. The example is `gpt-6.3-astra`; change it if your account uses another supported Responses API model.
+1. Configure Groq and Gemini using `docs/AI_MULTI_PROVIDER_SETUP.md`. Enable Groq Global ZDR before setting `GROQ_ZDR_CONFIRMED=true`.
+2. For unpaid Gemini, only public catalogue/manufacturer context and redacted current questions are sent; do not submit personal/customer/private business information. Keep the local FAQ enabled.
 3. Run the `002_ai_catalog_and_inquiries.sql` migration and `flask --app app seed-ai-knowledge` before deploying the application version that expects the new tables.
 4. Sign in and open `/admin/ai`. The register includes the 43 manufacturer / Facebook references from the master prompt. Fetch approved-domain HTML links individually; newly fetched pages are pending and do not enter AI answers until an administrator checks and approves them.
 5. Facebook sources require manual review or an owner-provided export. Source PDFs must be uploaded through the PDF field in the knowledge studio (selectable text only; 8 MB and 80-page limits). Scanned PDFs require a separate OCR workflow. Never scrape Facebook behind a login or copy a third party's restricted content without permission.

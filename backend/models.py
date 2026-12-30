@@ -4,7 +4,7 @@ M/S. Sotota Machineries Store
 """
 
 from flask_sqlalchemy import SQLAlchemy
-from datetime import datetime
+from datetime import datetime, timezone
 
 db = SQLAlchemy()
 
@@ -382,3 +382,18 @@ class SourceLink(db.Model):
     notes = db.Column(db.String(500))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+
+class AssistantConversation(db.Model):
+    """Customer-approved assistant transcript shared with the shop team."""
+    __tablename__ = 'assistant_conversations'
+
+    id = db.Column(db.Integer, primary_key=True)
+    conversation_key = db.Column(db.String(80), nullable=False, unique=True, index=True)
+    language = db.Column(db.String(12), nullable=False, default='en')
+    page_path = db.Column(db.String(500))
+    transcript = db.Column(db.Text, nullable=False)
+    message_count = db.Column(db.Integer, nullable=False, default=0)
+    is_reviewed = db.Column(db.Boolean, nullable=False, default=False, index=True)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc), index=True)
+    updated_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))

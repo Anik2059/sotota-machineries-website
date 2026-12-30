@@ -43,6 +43,7 @@
     <a href="{{ url_for('admin_prebook_offers') }}" class="{{ 'active' if request.endpoint in ['admin_prebook_offers','admin_add_prebook_offer','admin_edit_prebook_offer'] }}"><i class="fas fa-tag"></i> Pre-Book Offers</a>
     <a href="{{ url_for('admin_inquiries') }}"><i class="fas fa-inbox"></i> Customer Inquiries {% if stats.new_inquiries %}<span style="background:var(--rust);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:50px;margin-left:4px;">{{ stats.new_inquiries }}</span>{% endif %}</a>
     <a href="{{ url_for('admin_ai_studio') }}"><i class="fas fa-robot"></i> AI Knowledge Studio</a>
+    <a href="{{ url_for('admin_assistant_conversations') }}"><i class="fas fa-comments"></i> AI Chat Inbox {% if stats.pending_assistant_chats %}<span style="background:var(--rust);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:50px;margin-left:4px;">{{ stats.pending_assistant_chats }}</span>{% endif %}</a>
     <a href="{{ url_for('admin_catalog_structure') }}"><i class="fas fa-sitemap"></i> Catalogue Structure</a>
     <a href="{{ url_for('admin_orders') }}" class="{{ 'active' if request.endpoint == 'admin_orders' }}"><i class="fas fa-bookmark"></i> Pre-Books {% if stats.pending_orders %}<span style="background:var(--rust);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:50px;margin-left:4px;">{{ stats.pending_orders }}</span>{% endif %}</a>
     <a href="{{ url_for('admin_preorders') }}" class="{{ 'active' if request.endpoint == 'admin_preorders' }}"><i class="fas fa-shopping-cart"></i> Pre-Orders {% if stats.pending_preorders %}<span style="background:var(--rust);color:#fff;font-size:.65rem;padding:2px 7px;border-radius:50px;margin-left:4px;">{{ stats.pending_preorders }}</span>{% endif %}</a>
@@ -73,6 +74,7 @@
     <a href="{{ url_for('admin_prebook_offers') }}" class="btn" style="background:var(--g1);color:#fff;"><i class="fas fa-tag"></i> Manage PB Offers</a>
     <a href="{{ url_for('admin_inquiries') }}" class="btn btn-green"><i class="fas fa-inbox"></i> Inquiry Inbox</a>
     <a href="{{ url_for('admin_ai_studio') }}" class="btn btn-primary"><i class="fas fa-robot"></i> AI Training</a>
+    <a href="{{ url_for('admin_assistant_conversations') }}" class="btn btn-outline"><i class="fas fa-comments"></i> AI Chat Inbox ({{ stats.pending_assistant_chats }} new)</a>
     <a href="{{ url_for('admin_catalog_structure') }}" class="btn btn-outline"><i class="fas fa-sitemap"></i> Categories</a>
   </div>
 

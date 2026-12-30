@@ -10,7 +10,7 @@ python -m venv .venv
 . .venv/bin/activate             # Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
 cp .env.example .env
-# Set a unique SECRET_KEY, ADMIN_PASSWORD_HASH and (for AI) OPENAI_API_KEY.
+# Set a unique SECRET_KEY, ADMIN_PASSWORD_HASH and optional GROQ_API_KEY / GEMINI_API_KEY.
 flask --app app init-db
 python app.py
 ```
@@ -19,11 +19,11 @@ For Neon, use the pooled `DATABASE_URL` for the app and the direct `DATABASE_URL
 
 ## AI knowledge system
 
-The assistant uses retrieval-augmented generation with keyword matching across active catalogue items, approved documents and admin-managed Q&A. The source register includes 43 links from the master prompt and the project seeds 12 curated knowledge notes/documents. Public HTML references must be imported and approved from `/admin/ai`; Facebook and PDFs need manual review/upload. This does not fine-tune model weights, and an OpenAI API key is not included. The store's zero-price policy is encoded in the server-side system rules and output guard.
+The assistant uses one shared retrieval knowledge layer with Groq (only after Global Zero Data Retention is confirmed), Gemini (redacted prompts and public-only manufacturer/catalogue context for unpaid-tier use), and a deterministic local FAQ fallback. Approved internal shop notes and admin Q&A are sent only to Groq after ZDR confirmation; unpaid Gemini does not receive internal notes, customer data or admin Q&A. The source register includes manufacturer references; public HTML references must be imported and approved from `/admin/ai`; Facebook and PDFs need manual review/upload. This is retrieval-augmented generation, not model-weight fine-tuning. The shop's zero-price policy is encoded in central server rules and an output guard.
 
 ## Important limitations
 
-This is not a live deployment or a zero-bug certification. Runtime integration and browser QA still need a staging host, dependencies, PostgreSQL/Redis/Cloudinary configuration and an OpenAI API key. Full translation of every legacy page, payment/webhook integration, automated owner email/SMS alerts, CAPTCHA, antivirus scanning, browser-side WebP/AVIF conversion and vector embeddings are not included. Do not enable customer video uploads without persistent private storage and malware scanning.
+This is not a live deployment or a zero-bug certification. Runtime integration and browser QA still need a staging host, dependencies, PostgreSQL/Redis/Cloudinary configuration and valid provider keys/quotas. Full translation of every legacy page, payment/webhook integration, automated owner email/SMS alerts, CAPTCHA, antivirus scanning, browser-side WebP/AVIF conversion and vector embeddings are not included. Do not enable customer video uploads without persistent private storage and malware scanning.
 
 ## Release status
 

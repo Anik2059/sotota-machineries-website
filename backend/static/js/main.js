@@ -143,3 +143,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
+
+
+// Accessible store-image lightbox: the complete banner is shown without cropping.
+document.addEventListener('DOMContentLoaded', () => {
+  const dialog = document.getElementById('store-banner-dialog');
+  const opener = document.querySelector('.store-banner-open');
+  if (!dialog || !opener || typeof dialog.showModal !== 'function') return;
+  opener.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && dialog.open) dialog.close();
+  });
+});

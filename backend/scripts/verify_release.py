@@ -5,7 +5,7 @@ Run from the backend directory with:
     python scripts/verify_release.py
 
 This verifies syntax/template compilation only; it does not replace live
-PostgreSQL, OpenAI, Cloudinary, booking, or browser testing.
+PostgreSQL, Groq/Gemini live calls, Cloudinary, booking, or browser testing.
 """
 from __future__ import annotations
 
@@ -21,7 +21,11 @@ REQUIRED = [
     ROOT / "app.py",
     ROOT / "models.py",
     ROOT / "ai_support.py",
+    ROOT / "ai_provider_router.py",
+    ROOT / "scripts" / "test_ai_providers.py",
+    ROOT / "tests" / "test_ai_provider_router.py",
     ROOT / "migrations" / "004_feedback_catalog_bilingual_and_reviews.sql",
+    ROOT / "migrations" / "005_assistant_conversation_inbox.sql",
     ROOT / "static" / "css" / "style.css",
     ROOT / "static" / "css" / "assistant.css",
     ROOT / "static" / "js" / "main.js",
@@ -35,7 +39,7 @@ for path in REQUIRED:
     if not path.is_file():
         errors.append(f"Missing required file: {path.relative_to(ROOT)}")
 
-for path in (ROOT / "app.py", ROOT / "models.py", ROOT / "ai_support.py"):
+for path in (ROOT / "app.py", ROOT / "models.py", ROOT / "ai_support.py", ROOT / "ai_provider_router.py", ROOT / "scripts" / "test_ai_providers.py", ROOT / "tests" / "test_ai_provider_router.py"):
     if path.is_file():
         try:
             ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
@@ -46,6 +50,8 @@ try:
     from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
     env = Environment(loader=FileSystemLoader(str(TEMPLATE_DIR)))
+    import json
+    env.filters["from_json"] = lambda value: json.loads(value or "[]")
     templates = sorted(env.list_templates())
     for name in templates:
         try:
@@ -55,6 +61,18 @@ try:
     notes.append(f"Jinja templates compiled: {len(templates) - sum('Template error in ' in x for x in errors)}/{len(templates)}")
 except Exception as exc:
     errors.append(f"Could not run Jinja template checks: {type(exc).__name__}: {exc}")
+
+try:
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_ai_provider_router.py", "-v"],
+        cwd=str(ROOT), capture_output=True, text=True, timeout=30,
+    )
+    if result.returncode:
+        errors.append("AI provider router unit tests failed: " + (result.stdout + result.stderr)[-4000:])
+    else:
+        notes.append("AI provider router unit tests: passed")
+except Exception as exc:
+    errors.append(f"Could not run AI provider router unit tests: {type(exc).__name__}: {exc}")
 
 node = shutil.which("node")
 if node:
@@ -87,6 +105,17 @@ if migration.is_file():
         if dangerous in sql:
             errors.append(f"Unexpected destructive SQL found in V3.2 migration: {dangerous}")
     notes.append("V3.2 migration structure: checked")
+
+migration_005 = (ROOT / "migrations" / "005_assistant_conversation_inbox.sql")
+if migration_005.is_file():
+    sql = migration_005.read_text(encoding="utf-8").lower()
+    for expected in ("begin;", "commit;", "create table if not exists assistant_conversations", "create index if not exists"):
+        if expected not in sql:
+            errors.append(f"Migration 005 safety/content check missing: {expected}")
+    for dangerous in ("truncate table", "drop table", "delete from"):
+        if dangerous in sql:
+            errors.append(f"Unexpected destructive SQL found in V3.3 migration: {dangerous}")
+    notes.append("V3.3 assistant-inbox migration structure: checked")
 
 for note in notes:
     print(f"[OK] {note}")

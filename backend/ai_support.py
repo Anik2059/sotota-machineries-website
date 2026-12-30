@@ -227,7 +227,7 @@ def _overlap_score(query_tokens: set[str], text: str) -> float:
     return overlap / max(1.0, len(query_tokens) ** 0.5)
 
 
-def build_retrieval_context(query: str, db_session) -> tuple[str, list[dict]]:
+def build_retrieval_context(query: str, db_session, *, public_only: bool = False) -> tuple[str, list[dict]]:
     """Retrieve a small, relevant set of live products and approved knowledge.
 
     Bounded row counts and excerpt sizes keep each assistant request predictable
@@ -280,12 +280,13 @@ def build_retrieval_context(query: str, db_session) -> tuple[str, list[dict]]:
             }.get(stock, "AVAILABILITY UNKNOWN; DO NOT CLAIM IN STOCK")
             clean_desc = _price_safe_text(product.description or "")[:650]
             row = (
-                f"LIVE STORE CATALOGUE: {product.name}; Bangla name: {product.name_bn or product.name}; brand: {product.brand or 'not specified'}; "
+                f"PUBLIC PRODUCT CATALOGUE: {product.name}; Bangla name: {product.name_bn or product.name}; brand: {product.brand or 'not specified'}; "
                 f"model/spec: {product.model_no or 'not specified'}; category: {category_name} / {category_name_bn}; "
                 f"subcategory: {(product.subcategory.name if product.subcategory else product.sub_category) or 'not specified'} / {(product.subcategory.name_bn if product.subcategory else '') or 'not specified'}; "
-                f"description: {clean_desc}; Bangla description: {_price_safe_text(product.description_bn or '')[:400]}; availability: {stock_label}; "
-                f"note: {_price_safe_text(product.availability_note or '')[:250]}"
+                f"description: {clean_desc}; Bangla description: {_price_safe_text(product.description_bn or '')[:400]}"
             )
+            if not public_only:
+                row += f"; availability: {stock_label}; note: {_price_safe_text(product.availability_note or '')[:250]}"
             product_rows.append((score, row))
     for score, row in sorted(product_rows, key=lambda item: item[0], reverse=True)[:5]:
         snippets.append((10.0 + score, row, None))
@@ -301,6 +302,10 @@ def build_retrieval_context(query: str, db_session) -> tuple[str, list[dict]]:
         )
     else:
         docs_query = KnowledgeDocument.query.filter_by(is_active=True, is_approved=True)
+    if public_only:
+        # Unpaid Gemini requests may be used to improve Google's products.
+        # Send only approved public manufacturer references, never internal shop notes.
+        docs_query = docs_query.filter(KnowledgeDocument.trust_level == "external_reference")
     docs = docs_query.order_by(KnowledgeDocument.updated_at.desc()).limit(40).all()
     for doc in docs:
         score = _overlap_score(qtokens, doc.title + " " + doc.content)
@@ -315,15 +320,18 @@ def build_retrieval_context(query: str, db_session) -> tuple[str, list[dict]]:
             meta = {"title": doc.title, "url": doc.source_url} if doc.source_url else None
             snippets.append((score, source_label, meta))
 
-    if search_terms:
-        qa_match = or_(*[
-            or_(KnowledgeQA.question.ilike(f"%{term}%"), KnowledgeQA.answer.ilike(f"%{term}%"), KnowledgeQA.tags.ilike(f"%{term}%"))
-            for term in search_terms
-        ])
-        qas_query = KnowledgeQA.query.filter(KnowledgeQA.is_active.is_(True), qa_match)
+    if not public_only:
+        if search_terms:
+            qa_match = or_(*[
+                or_(KnowledgeQA.question.ilike(f"%{term}%"), KnowledgeQA.answer.ilike(f"%{term}%"), KnowledgeQA.tags.ilike(f"%{term}%"))
+                for term in search_terms
+            ])
+            qas_query = KnowledgeQA.query.filter(KnowledgeQA.is_active.is_(True), qa_match)
+        else:
+            qas_query = KnowledgeQA.query.filter_by(is_active=True)
+        qas = qas_query.order_by(KnowledgeQA.updated_at.desc()).limit(30).all()
     else:
-        qas_query = KnowledgeQA.query.filter_by(is_active=True)
-    qas = qas_query.order_by(KnowledgeQA.updated_at.desc()).limit(30).all()
+        qas = []
     for qa in qas:
         score = _overlap_score(qtokens, qa.question + " " + (qa.tags or "") + " " + qa.answer)
         if score > 0:
@@ -351,3 +359,34 @@ def build_retrieval_context(query: str, db_session) -> tuple[str, list[dict]]:
 
 def sha256_text(text: str) -> str:
     return hashlib.sha256((text or "").encode("utf-8")).hexdigest()
+
+
+def find_local_faq_answer(query: str, language: str, db_session) -> str | None:
+    """Return a high-confidence admin-approved local Q&A without calling an API.
+
+    Conservative matching deliberately prefers a contact hand-off over a weak or
+    potentially misleading answer. Q&A answers are price-scrubbed before display.
+    """
+    qtokens = tokenize(query)
+    if not qtokens:
+        return None
+    qas = KnowledgeQA.query.filter_by(is_active=True).order_by(KnowledgeQA.updated_at.desc()).limit(250).all()
+    candidates = []
+    for qa in qas:
+        source_tokens = tokenize((qa.question or "") + " " + (qa.tags or ""))
+        overlap = len(qtokens & source_tokens)
+        if not overlap:
+            continue
+        score = overlap / max(1.0, len(qtokens) ** 0.5)
+        # A single-keyword match is accepted only for a very short query.
+        threshold = 0.95 if len(qtokens) <= 2 else 1.25
+        if overlap >= (1 if len(qtokens) <= 2 else 2) and score >= threshold:
+            lang_bonus = 0.12 if (qa.language or "mixed").lower() in {language, "mixed"} else 0.0
+            candidates.append((score + lang_bonus, overlap, _price_safe_text(qa.answer or "")))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    if len(candidates) > 1 and candidates[0][0] - candidates[1][0] < 0.08:
+        return None
+    answer = candidates[0][2].strip()
+    return answer[:2500] or None

@@ -5,7 +5,7 @@ Business website for **M/s Sotota Machineries (মেসার্স সতত�
 ## What this release includes
 
 - Existing Flask/Jinja storefront and pre-book/pre-order workflows, with additional admin security hardening.
-- AI sales assistant endpoint and floating public chat widget using the OpenAI Responses API. The API key stays server-side.
+- AI sales assistant endpoint and floating public chat widget using Groq → Gemini → Local FAQ. Provider keys stay server-side; the widget discloses external processing and warns customers not to submit personal/order details.
 - Retrieval-augmented answers from live active product records, approved knowledge documents and admin-managed Q&A. Retrieval currently uses keyword matching (not vector embeddings and not model fine-tuning).
 - A 43-link source register from the supplied master prompt. Public HTML pages on the allowlisted manufacturer domains can be imported one at a time from the Admin Knowledge Studio. Imported pages are held pending human review. Facebook links require manual review/export; PDF references must be uploaded by an admin.
 - Selectable-text PDF / pasted-text knowledge ingestion, approval controls, and editable Q&A in `/admin/ai`.
@@ -21,7 +21,7 @@ This is a retrieval-backed application feature, not model fine-tuning. It does n
 
 The source register stores all supplied links, but does **not** mean every page has already been imported or fact-checked. Admins must import public pages from the allowlisted domains and approve their contents. Facebook pages and source PDFs need manual review. Manufacturer claims are reference specifications, not evidence of Sotota stock or warranty promises.
 
-The AI service requires an OpenAI API key and separate API billing/limits configured outside this repository. No API key is included. If `OPENAI_API_KEY` is absent, the chat widget gives a clear contact fallback rather than a mock answer.
+The AI assistant uses a privacy-aware provider chain: Groq (only after Global Zero Data Retention is enabled and confirmed), Gemini (redacted prompts and public-only context for unpaid-tier use), then a local FAQ fallback. API keys are supplied only through server environment secrets; no key is included in this repository.
 
 The application does not currently include a payment gateway/webhook, owner email/SMS notifications, antivirus scanning service, automatic Google/Facebook data ingestion, complete translation of every legacy page, or a verified production browser/mobile QA pass. Cloudinary uploads require account credentials; large media storage should be external/persistent. No feature is described as production-live until configured and tested in staging.
 
@@ -34,7 +34,7 @@ The application does not currently include a payment gateway/webhook, owner emai
 - Short-lived navigation/API caching, static-asset cache headers, indexed catalog queries and bounded retrieval candidates to reduce repeated database work.
 - Redis/Valkey recommended for shared production rate limits
 - Cloudinary required for managed product image uploads
-- OpenAI API key required for AI responses
+- Optional Groq and Gemini API keys for natural-language responses; local FAQ remains available without them
 - `pypdf` used for selectable-text PDF knowledge ingestion
 
 ## Local setup
@@ -81,17 +81,20 @@ flask --app app check-db
 
 Do not run `db.create_all()` as a substitute for altering existing production tables; the SQL migration adds the new columns and tables safely. Verify `/api/health` after deployment.
 
-## Configure the AI assistant
+## Configure the multi-provider AI assistant
 
-1. Create an API key in your OpenAI Platform account and set `OPENAI_API_KEY` in the host's secret manager. Never paste it into a browser, chat widget, Git repository or source file.
-2. Set `OPENAI_MODEL` to an API model available to your account. The provided example defaults to `gpt-6.3-astra`; confirm model access before launch.
-3. Run the migration and `flask --app app seed-ai-knowledge`.
-4. Sign in to `/admin/ai`. Import manufacturer HTML links one at a time, upload reviewed PDFs or paste your shop-approved content, and approve every source before it can be retrieved by the assistant.
-5. Add shop-specific Q&A for warranty, service, accepted order types, delivery coverage and escalation rules. Never add customer-facing prices or secrets.
-6. Add the actual products and keep each product's stock status updated in `/admin/products`. The assistant treats unknown availability as unconfirmed.
-7. Test English, Bangla and Banglish questions in staging, including adversarial price requests, prompt-injection content, unknown product specs, and requests for stock confirmation.
+The request order is **Groq → Gemini → Local FAQ**.
 
-The admin screens are `/admin/ai`, `/admin/inquiries` and `/admin/catalog-structure`. Public catalogue browsing is `/catalog`; customer leads use `/send-query`.
+1. Create a Groq API key and store it as `GROQ_API_KEY` in Render Environment. In Groq Console → Data Controls, enable **Global Zero Data Retention**. Only after confirming that setting is enabled, set `GROQ_ZDR_CONFIRMED=true`. The application deliberately skips Groq until this flag is true.
+2. Set `GROQ_MODEL` to a model available on the account's current plan. The default is `openai/gpt-oss-20b`; verify the exact model and free-plan quota in the Groq Console before using it.
+3. Create a Gemini API key in Google AI Studio and store it as `GEMINI_API_KEY`. The default model is `gemini-3.8-flash`; verify that it is available to your AI Studio project.
+4. Gemini unpaid-tier prompts may be used by Google to improve products and may be reviewed by people. To limit exposure, the application sends Gemini only the current question after common phone/email redaction and public product/manufacturer context. It does not send chat history, internal shop notes, supplier-confidential information, customer records or admin Q&A to Gemini. Do not encourage customers to enter personal/order details in chat.
+5. Keep `AI_LOCAL_FAQ_ENABLED=true`. Fixed store answers and high-confidence admin-entered Q&A are handled locally before external calls and remain available as the final fallback.
+6. The router does not retry a failed provider automatically. It records a per-process cooldown and tries the next provider. Cooldown state is per Gunicorn worker and resets after worker restart/deploy.
+7. Use `python scripts/test_ai_providers.py` for a configuration-only check. Use `python scripts/test_ai_providers.py --live` only when you intend to send a tiny generic `Reply with exactly: OK` prompt and consume provider quota. Groq is skipped unless the ZDR flag is confirmed.
+8. Never paste keys into chat, browser code, source files, logs or Git. Store them only in Render Environment.
+
+The shared customer-support rules and retrieval layer are the same across providers, but data scope is intentionally different: Groq gets approved internal shop knowledge only after ZDR confirmation; unpaid Gemini gets public-only context; local FAQ can use approved admin Q&A without an external API.
 
 ## Production environment
 
@@ -105,7 +108,7 @@ Set these via the hosting provider's secret manager, not by uploading `.env`:
 - `ADMIN_PASSWORD_HASH` — new hash for a new admin password
 - `ALLOWED_HOSTS` — comma-separated production hostnames
 - `SITE_URL=https://your-real-domain`
-- `OPENAI_API_KEY` and optionally `OPENAI_MODEL`
+- `GROQ_API_KEY`, `GROQ_MODEL`, `GROQ_ZDR_CONFIRMED`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `AI_PROVIDER_TIMEOUT_SECONDS`, `AI_MAX_OUTPUT_TOKENS`, `AI_LOCAL_FAQ_ENABLED`
 - `RATELIMIT_STORAGE_URI` or `REDIS_URL` — shared Redis/Valkey URI for multi-worker limits
 - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` for product image uploads
 - `PHONE_NUMBER=+880 1921-515615`, `WHATSAPP_NUMBER=8801921515615`, `STORE_EMAIL=info.sototamachineries@gmail.com`

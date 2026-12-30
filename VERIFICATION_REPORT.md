@@ -35,7 +35,7 @@ Date: 29 December 2026
 | Real Neon connectivity / migration | NOT RUN | No Neon URLs or credentials were supplied. `DATABASE_URL` and `DATABASE_URL_UNPOOLED` must be set in the users secret manager. |
 | PostgreSQL migration and real backup/restore | NOT RUN | Requires `psql`, `pg_dump`, `pg_restore`, and a real Neon database. |
 | Flask startup / runtime test client | BLOCKED | Flask, Flask-SQLAlchemy, Flask-WTF, Flask-Limiter and psycopg2 are not installed in this restricted runner; package-index download was unavailable. |
-| OpenAI API authentication / model availability | NOT RUN | Requires the users own API key and billing/project access. |
+| Groq/Gemini API authentication / model availability | NOT RUN | Requires the users own API key and billing/project access. |
 | Cloudinary uploads | NOT RUN | Requires the users Cloudinary account credentials. |
 | Browser/mobile QA, HTTPS and penetration test | NOT RUN | Requires a deployed staging host and human security review. |
 
