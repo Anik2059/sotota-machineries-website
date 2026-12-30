@@ -12,6 +12,72 @@ def _normalise(text: str) -> str:
     return re.sub(r"[^a-z0-9\u0980-\u09ff ]+", " ", str(text or "").lower()).strip()
 
 
+
+def answer_assistant_identity(message: str, language: str = "en") -> str | None:
+    """Introduce the Sotota virtual assistant for greetings and identity questions.
+
+    This response is deterministic and is designed to run before FAQ retrieval or
+    external providers so simple identity questions never fall through to
+    "I don't have a verified answer".
+    """
+    text = _normalise(message)
+    if not text:
+        return None
+
+    greeting_phrases = {
+        "hi", "hello", "hey", "salam", "assalamu alaikum", "assalamualaikum",
+        "good morning", "good afternoon", "good evening",
+        "হাই", "হ্যালো", "সালাম", "আসসালামু আলাইকুম",
+    }
+    english_identity_phrases = (
+        "who are you", "what are you", "what is your name", "whats your name",
+        "are you a real person", "are you human", "are you a person",
+        "are you a bot", "are you ai", "are you an ai", "what can you do",
+        "what can you help", "how can you help", "how may you help",
+    )
+    bengali_identity_phrases = (
+        "আপনি কে", "তুমি কে", "তোমরা কারা", "আপনারা কারা", "আপনার নাম",
+        "তোমার নাম", "আপনি কি মানুষ", "আপনি কী মানুষ", "আপনি কি এআই",
+        "আপনি কী এআই", "আপনি কি বট", "আপনি কীভাবে সাহায্য করতে পারেন",
+        "আপনি কিভাবে সাহায্য করতে পারেন", "আপনি কী করতে পারেন",
+    )
+    banglish_identity_phrases = (
+        "apni ke", "tumi ke", "tomra kara", "apnara kara", "apnar nam",
+        "tomar nam", "apni ki manush", "tumi ki manush", "apni ki ai",
+        "apni ki bot", "apni ki korte paren", "tumi ki korte paro",
+        "apni kivabe help korte paren", "apni kivabe sahajjo korte paren",
+    )
+
+    is_greeting = text in greeting_phrases
+    is_identity = any(phrase in text for phrase in english_identity_phrases + bengali_identity_phrases + banglish_identity_phrases)
+    if not (is_greeting or is_identity):
+        return None
+
+    lang = (language or "en").lower()
+    if lang == "bn":
+        return (
+            "আসসালামু আলাইকুম! আমি মেসার্স সততা মেশিনারিজ, জামালপুরের ভার্চুয়াল AI সহকারী—মানুষ কর্মী নই। "
+            "পানির পাম্প, ডিজেল ইঞ্জিন, জেনারেটর, মোটর, কৃষি যন্ত্রপাতি, পণ্যের বিভাগ এবং ডেলিভারি-সংক্রান্ত তথ্য দিতে পারি। "
+            "আমি বাংলা, English অথবা Banglish-এ উত্তর দিতে পারি। নির্দিষ্ট পণ্যের স্টক, দাম, অর্ডার বা কারিগরি নির্বাচন "
+            "দোকানের টিমের মাধ্যমে নিশ্চিত করতে হবে। কীভাবে সাহায্য করতে পারি?\n"
+            "যোগাযোগ: +880 1921-515615 | info.sototamachineries@gmail.com"
+        )
+    if lang == "banglish":
+        return (
+            "Assalamu Alaikum! Ami M/s Sotota Machineries, Jamalpur-er virtual AI assistant—ami human staff noi. "
+            "Water pump, diesel engine, generator, motor, agricultural machinery, product category o delivery information niye help korte pari. "
+            "Ami Bangla, English ba Banglish-e reply dite pari. Exact stock, price, order ba technical selection shop team-er sathe confirm korte hobe. "
+            "Apnake kivabe help korte pari?\n"
+            "Call/WhatsApp: +880 1921-515615 | info.sototamachineries@gmail.com"
+        )
+    return (
+        "Hello! I’m the virtual AI assistant for M/s Sotota Machineries in Jamalpur—not a human staff member. "
+        "I can help with information about water pumps, diesel engines, generators, motors, agricultural machinery, product categories and delivery. "
+        "I can reply in English, বাংলা or Banglish. Exact stock, prices, orders and technical product selection must be confirmed with the shop team. "
+        "How can I help you today?\n"
+        "Call/WhatsApp: +880 1921-515615 | info.sototamachineries@gmail.com"
+    )
+
 def answer_known_intent(message: str, language: str = "en") -> str | None:
     """Return a conservative local answer for high-confidence shop intents."""
     text = _normalise(message)
@@ -258,6 +324,8 @@ _BANGLISH_MARKERS = {
     "valo", "bhalo", "jonno", "ache", "ase", "nai", "pani", "jomir", "jomi", "hobe",
     "korbo", "korte", "chai", "lagbe", "kemon", "konta", "kontar", "kibhabe", "ki",
     "pawa", "jabe", "parbo", "chalabo", "kinbo", "diben", "janaben", "theke",
+    "tumi", "tomar", "tomader", "apnara", "kara", "ke", "nam", "manush",
+    "sahajjo", "help", "korben", "parben", "paren", "paro", "korte", "kivabe",
 }
 
 

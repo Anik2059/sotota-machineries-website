@@ -77,10 +77,6 @@ class FaqRankingTests(unittest.TestCase):
         self.assertIn("diesel", ranked[0][3].lower())
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class LanguageAndCustomerExperienceTests(unittest.TestCase):
     def test_bengali_is_detected_even_when_browser_requests_english(self):
         message = "আমি ৫ বিঘা জমিতে সেচ দেওয়ার জন্য একটি পানির পাম্প চাই।"
@@ -198,3 +194,65 @@ class ProductStockSafetyTests(unittest.TestCase):
         self.assertIn("Phone/WhatsApp", answer)
         self.assertIn("Email", answer)
         self.assertIn("Friday weekly closed", answer)
+
+
+class AssistantIdentityTests(unittest.TestCase):
+    def test_english_identity_question_returns_virtual_assistant_intro(self):
+        from ai_local_intents import answer_assistant_identity
+
+        message = "hello who are you"
+        language = detect_customer_language(message, "en")
+        answer = answer_assistant_identity(message, language)
+        self.assertIn("virtual AI assistant", answer)
+        self.assertIn("M/s Sotota Machineries", answer)
+        self.assertIn("not a human staff member", answer)
+        self.assertIn("+880 1921-515615", answer)
+
+    def test_english_capabilities_question_is_answered_locally(self):
+        from ai_local_intents import answer_assistant_identity
+
+        answer = answer_assistant_identity("What can you do?", "en")
+        self.assertIn("water pumps", answer.lower())
+        self.assertIn("delivery", answer.lower())
+        self.assertIn("Banglish", answer)
+
+    def test_bengali_identity_question_is_detected_and_answered_in_bengali(self):
+        from ai_local_intents import answer_assistant_identity
+
+        message = "আপনি কে?"
+        language = detect_customer_language(message, "en")
+        answer = answer_assistant_identity(message, language)
+        self.assertEqual(language, "bn")
+        self.assertIn("ভার্চুয়াল AI সহকারী", answer)
+        self.assertIn("মানুষ কর্মী নই", answer)
+
+    def test_banglish_identity_question_is_detected_and_answered_in_banglish(self):
+        from ai_local_intents import answer_assistant_identity
+
+        message = "Tumi ke?"
+        language = detect_customer_language(message, "en")
+        answer = answer_assistant_identity(message, language)
+        self.assertEqual(language, "banglish")
+        self.assertIn("virtual AI assistant", answer)
+        self.assertIn("human staff noi", answer)
+
+    def test_plain_hello_also_introduces_the_assistant(self):
+        from ai_local_intents import answer_assistant_identity
+
+        answer = answer_assistant_identity("Hello", "en")
+        self.assertIn("virtual AI assistant", answer)
+
+    def test_are_you_a_real_person_is_answered_transparently(self):
+        from ai_local_intents import answer_assistant_identity
+
+        answer = answer_assistant_identity("Are you a real person?", "en")
+        self.assertIn("not a human staff member", answer)
+
+    def test_unrelated_questions_do_not_match_identity_intent(self):
+        from ai_local_intents import answer_assistant_identity
+
+        self.assertIsNone(answer_assistant_identity("Do you have an ORIX 3HP pump in stock?", "en"))
+
+
+if __name__ == "__main__":
+    unittest.main()

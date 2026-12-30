@@ -46,7 +46,7 @@ from models import (
 from ai_support import SYSTEM_PROMPT, safe_fetch_reference, build_retrieval_context, find_local_faq_answer, sha256_text
 from ai_provider_router import generate_with_fallback, provider_status
 from ai_local_intents import (
-    answer_known_intent, answer_product_stock_question, detect_customer_language,
+    answer_assistant_identity, answer_known_intent, answer_product_stock_question, detect_customer_language,
     is_product_stock_question, match_live_product_record, product_stock_identifiers,
 )
 
@@ -1453,15 +1453,12 @@ def _safe_ai_reply(reply):
 
 
 def _assistant_local_reply(message, language):
-    """Handle greetings and fixed store facts without requiring paid API calls."""
+    """Handle identity, greetings and fixed store facts without paid API calls."""
     normalized = re.sub(r"[^a-z0-9\u0980-\u09ff ]+", " ", message.lower()).strip()
-    greetings = {"hi", "hello", "hey", "salam", "assalamu alaikum", "assalamualaikum", "হাই", "হ্যালো", "আসসালামু আলাইকুম", "সালাম"}
-    if normalized in greetings:
-        if language == 'bn':
-            return "ওয়ালাইকুম আসসালাম! মেসার্স সততা মেশিনারিজে স্বাগতম। আপনি কোন যন্ত্র, পাম্প, মোটর বা গৃহস্থালি পণ্য খুঁজছেন? পণ্যের নাম বা ব্যবহার বলুন, আমি সাহায্য করার চেষ্টা করব।"
-        if language == 'banglish':
-            return "Wa Alaikum Assalam! Sotota Machineries-e shagotom. Apni kon machine, pump, motor ba home product khujchen? Product-er naam ba use bolun, ami guide korbo."
-        return "Wa Alaikum Assalam! Welcome to M/s Sotota Machineries. What machinery, pump, motor or home product are you looking for? Tell me the product name or intended use, and I’ll help you narrow it down."
+    # Identity and greeting prompts must be answered before FAQs/providers.
+    identity_reply = answer_assistant_identity(message, language)
+    if identity_reply:
+        return identity_reply
     price_terms = ("price", "cost", "how much", "দাম", "মূল্য", "কত টাকা")
     if any(term in normalized for term in price_terms):
         return (
