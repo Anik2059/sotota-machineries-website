@@ -16,6 +16,7 @@ from urllib.parse import urljoin, urlparse
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from models import Product, Subcategory, KnowledgeDocument, KnowledgeQA
+from ai_local_intents import rank_faq_items
 from sqlalchemy import or_
 from sqlalchemy.orm import joinedload
 
@@ -429,26 +430,13 @@ def find_local_faq_answer(query: str, language: str, db_session) -> str | None:
     knowledge document can supply a deterministic English excerpt. Weak matches
     still result in a shop hand-off rather than a guessed answer.
     """
-    qtokens = tokenize(query)
-    if not qtokens:
-        return None
-    qas = KnowledgeQA.query.filter_by(is_active=True).order_by(KnowledgeQA.updated_at.desc()).limit(250).all()
-    candidates = []
-    for qa in qas:
-        source_tokens = tokenize((qa.question or "") + " " + (qa.tags or ""))
-        overlap = len(qtokens & source_tokens)
-        if not overlap:
-            continue
-        score = overlap / max(1.0, len(qtokens) ** 0.5)
-        # A single-keyword match is accepted only for a very short query.
-        threshold = 0.95 if len(qtokens) <= 2 else 1.25
-        if overlap >= (1 if len(qtokens) <= 2 else 2) and score >= threshold:
-            lang_bonus = 0.12 if (qa.language or "mixed").lower() in {language, "mixed"} else 0.0
-            candidates.append((score + lang_bonus, overlap, _price_safe_text(qa.answer or "")))
+    qas = KnowledgeQA.query.filter_by(is_active=True).order_by(KnowledgeQA.updated_at.desc()).limit(300).all()
+    candidates = rank_faq_items(query, qas, language)
     if candidates:
+        # Do not return a weak or ambiguous match; preserve the safe shop hand-off.
         candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
-        if len(candidates) == 1 or candidates[0][0] - candidates[1][0] >= 0.08:
-            answer = candidates[0][2].strip()
+        if len(candidates) == 1 or candidates[0][0] - candidates[1][0] >= 0.10:
+            answer = _price_safe_text(candidates[0][2] or "").strip()
             if answer:
                 return answer[:2500]
     # A short local reference extract extends the no-API fallback beyond canned FAQs.

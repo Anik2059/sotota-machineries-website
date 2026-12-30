@@ -45,6 +45,7 @@ from models import (
 )
 from ai_support import SYSTEM_PROMPT, safe_fetch_reference, build_retrieval_context, find_local_faq_answer, sha256_text
 from ai_provider_router import generate_with_fallback, provider_status
+from ai_local_intents import answer_known_intent
 
 # ──────────────────────────────────────────────────────────────────────
 # CONFIGURATION
@@ -1466,8 +1467,16 @@ def _assistant_local_reply(message, language):
             "I can’t quote product prices here. Please call/WhatsApp +880 1921-515615 "
             "or use Send Query for current pricing."
         )
+    # Specific product/support intents must be answered before generic contact words.
+    # Example: a Pedrollo pre-order question may end with "how can I contact you".
+    specific_answer = answer_known_intent(message, language)
+    if specific_answer:
+        return specific_answer
     contact_terms = ("address", "location", "where are you", "phone", "contact", "ঠিকানা", "কোথায়", "ফোন", "যোগাযোগ")
-    if any(term in normalized for term in contact_terms):
+    product_context_terms = ("pedrollo", "pump", "motor", "engine", "generator", "machine", "stock", "preorder", "pre-order", "পাম্প", "মোটর", "ইঞ্জিন", "স্টক", "অর্ডার")
+    has_product_context = any(term in normalized for term in product_context_terms)
+    explicit_contact = any(term in normalized for term in ("shop address", "store address", "where are you located", "phone number", "contact details", "ঠিকানা", "ফোন নম্বর", "যোগাযোগের নম্বর"))
+    if any(term in normalized for term in contact_terms) and (explicit_contact or not has_product_context):
         return "আমাদের ঠিকানা: স্টেশন রোড, জামালপুর সদর, বাংলাদেশ ২০০০। ফোন/WhatsApp: +880 1921-515615." if language == 'bn' else "Our store is at Station Road, Jamalpur Sadar, Bangladesh 2000. Call/WhatsApp +880 1921-515615."
     hours_terms = ("opening", "open time", "hours", "opening time", "খোলা", "সময়সূচি", "কখন খোলা")
     if any(term in normalized for term in hours_terms):

@@ -22,8 +22,10 @@ REQUIRED = [
     ROOT / "models.py",
     ROOT / "ai_support.py",
     ROOT / "ai_provider_router.py",
+    ROOT / "ai_local_intents.py",
     ROOT / "scripts" / "test_ai_providers.py",
     ROOT / "tests" / "test_ai_provider_router.py",
+    ROOT / "tests" / "test_ai_local_intents.py",
     ROOT / "tests" / "test_knowledge_seed.py",
     ROOT / "scripts" / "verify_knowledge_seed.py",
     ROOT / "data" / "ai_knowledge_seed.json",
@@ -43,7 +45,7 @@ for path in REQUIRED:
     if not path.is_file():
         errors.append(f"Missing required file: {path.relative_to(ROOT)}")
 
-for path in (ROOT / "app.py", ROOT / "models.py", ROOT / "ai_support.py", ROOT / "ai_provider_router.py", ROOT / "scripts" / "test_ai_providers.py", ROOT / "tests" / "test_ai_provider_router.py", ROOT / "tests" / "test_knowledge_seed.py", ROOT / "scripts" / "verify_knowledge_seed.py"):
+for path in (ROOT / "app.py", ROOT / "models.py", ROOT / "ai_support.py", ROOT / "ai_provider_router.py", ROOT / "ai_local_intents.py", ROOT / "scripts" / "test_ai_providers.py", ROOT / "tests" / "test_ai_provider_router.py", ROOT / "tests" / "test_ai_local_intents.py", ROOT / "tests" / "test_knowledge_seed.py", ROOT / "scripts" / "verify_knowledge_seed.py"):
     if path.is_file():
         try:
             ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
@@ -115,6 +117,17 @@ if knowledge_import.is_file():
         if dangerous in sql:
             errors.append(f"Unexpected destructive statement in AI knowledge import: {dangerous}")
     notes.append("AI knowledge SQL import structure: checked")
+
+faq_patch = ROOT / "data" / "AI_FAQ_ANSWER_PATCH_2026-12-30.sql"
+if faq_patch.is_file():
+    sql = faq_patch.read_text(encoding="utf-8").lower()
+    for expected in ("begin;", "commit;", "insert into knowledge_qas", "where not exists"):
+        if expected not in sql:
+            errors.append(f"Local FAQ patch structure missing: {expected}")
+    for dangerous in ("delete from", "truncate", "drop table", "delete from products"):
+        if dangerous in sql:
+            errors.append(f"Unexpected destructive statement in local FAQ patch: {dangerous}")
+    notes.append("Local FAQ answer patch structure: checked")
 
 migration = (ROOT / "migrations" / "004_feedback_catalog_bilingual_and_reviews.sql")
 if migration.is_file():

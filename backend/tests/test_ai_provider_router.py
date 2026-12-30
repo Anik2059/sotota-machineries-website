@@ -6,6 +6,7 @@ from ai_provider_router import (
     contains_personal_disclosure,
     generate_with_fallback,
     redact_personal_data,
+    _has_substantive_answer,
 )
 
 
@@ -21,6 +22,13 @@ class PrivacyTests(unittest.TestCase):
         self.assertTrue(contains_personal_disclosure("My phone number is +880 1700 123456"))
         self.assertTrue(contains_personal_disclosure("আমার নাম রহিম"))
         self.assertFalse(contains_personal_disclosure("Which pump is suitable for irrigation?"))
+
+    def test_source_only_reply_is_rejected(self):
+        self.assertFalse(_has_substantive_answer("Reference: https://www.facebook.com/SototaMachineries"))
+        self.assertFalse(_has_substantive_answer("Sources:\nhttps://example.com"))
+
+    def test_real_short_answer_is_accepted(self):
+        self.assertTrue(_has_substantive_answer("Pedrollo is available by pre-order only. Please confirm the model with our shop."))
 
 
 class FailoverTests(unittest.TestCase):
