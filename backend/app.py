@@ -34,7 +34,7 @@ from flask_wtf.csrf import CSRFProtect, CSRFError
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from PIL import Image, UnidentifiedImageError
-from sqlalchemy import or_, text
+from sqlalchemy import and_, or_, text
 from sqlalchemy.orm import joinedload
 import cloudinary
 import cloudinary.uploader
@@ -45,7 +45,10 @@ from models import (
 )
 from ai_support import SYSTEM_PROMPT, safe_fetch_reference, build_retrieval_context, find_local_faq_answer, sha256_text
 from ai_provider_router import generate_with_fallback, provider_status
-from ai_local_intents import answer_known_intent
+from ai_local_intents import (
+    answer_known_intent, answer_product_stock_question, detect_customer_language,
+    is_product_stock_question, match_live_product_record, product_stock_identifiers,
+)
 
 # ──────────────────────────────────────────────────────────────────────
 # CONFIGURATION
@@ -1513,19 +1516,54 @@ def assistant_chat():
     user_message = str(payload.get("message", "")).strip()
     if len(user_message) < 2:
         return jsonify({"error": "Please enter a question."}), 400
-    preferred_language = str(payload.get("language", "en")).strip().lower()
-    if preferred_language not in {"en", "bn", "banglish"}:
-        preferred_language = "en"
+    requested_language = str(payload.get("language", "en")).strip().lower()
+    if requested_language not in {"en", "bn", "banglish"}:
+        requested_language = "en"
+    # Do not let a stale/default browser language override the language the
+    # customer actually typed (especially Bangla and romanized Banglish).
+    preferred_language = detect_customer_language(user_message, requested_language)
 
     # Deterministic store facts and approved FAQ answers should not consume API quota.
     local_reply = _assistant_local_reply(user_message, preferred_language)
     if local_reply:
-        return jsonify({"reply": _safe_ai_reply(local_reply), "sources": [], "provider": "local_faq", "local_answer": True})
+        return jsonify({"reply": _safe_ai_reply(local_reply), "sources": [], "provider": "local_faq", "local_answer": True, "language": preferred_language})
+
+    # Availability questions must be answered only from an exact live Sotota
+    # product identity + stock_status. Never let an external manufacturer page,
+    # distributor article or generic FAQ answer a current-stock question.
+    if is_product_stock_question(user_message):
+        matched_product = None
+        try:
+            identifiers = product_stock_identifiers(user_message)
+            clauses = []
+            for identifier in identifiers:
+                if identifier.endswith("hp") and identifier[:-2].isdigit():
+                    number = identifier[:-2]
+                    clauses.append(or_(Product.name.ilike(f"%{number}%"), Product.model_no.ilike(f"%{number}%")))
+                else:
+                    pattern = f"%{identifier}%"
+                    clauses.append(or_(Product.name.ilike(pattern), Product.brand.ilike(pattern), Product.model_no.ilike(pattern)))
+            if clauses:
+                candidates = Product.query.filter(
+                    Product.is_active.is_(True), and_(*clauses)
+                ).limit(40).all()
+                matched_product = match_live_product_record(user_message, candidates)
+        except Exception:
+            db.session.rollback()
+            logger.warning("Live product stock lookup failed; availability will remain unconfirmed")
+        stock_reply = answer_product_stock_question(user_message, preferred_language, matched_product)
+        verified_stock_status = str(getattr(matched_product, "stock_status", "unknown") or "unknown").lower() if matched_product else "unknown"
+        stock_fallback = verified_stock_status not in {"in_stock", "limited_stock", "prebook_only"}
+        return jsonify({
+            "reply": _safe_ai_reply(stock_reply), "sources": [], "provider": "local_faq",
+            "local_answer": True, "fallback": stock_fallback, "language": preferred_language,
+        })
+
     if AI_LOCAL_FAQ_ENABLED:
         try:
             faq_reply = find_local_faq_answer(user_message, preferred_language, db.session)
             if faq_reply:
-                return jsonify({"reply": _safe_ai_reply(faq_reply), "sources": [], "provider": "local_faq", "local_answer": True})
+                return jsonify({"reply": _safe_ai_reply(faq_reply), "sources": [], "provider": "local_faq", "local_answer": True, "language": preferred_language})
         except Exception:
             db.session.rollback()
             logger.warning("Local FAQ lookup failed; customer question suppressed")
@@ -1595,7 +1633,7 @@ def assistant_chat():
             logger.info("AI response provider=%s", provider_name)
             return jsonify({
                 "reply": safe_reply, "sources": sources, "provider": provider_name,
-                "lead_form": True, "fallback": False,
+                "lead_form": True, "fallback": False, "language": preferred_language,
             })
     except Exception as exc:
         logger.exception("Unexpected AI router failure type=%s", type(exc).__name__)
@@ -1605,11 +1643,13 @@ def assistant_chat():
         "এই প্রশ্নটির নির্ভরযোগ্য উত্তর এখন আমাদের স্বয়ংক্রিয় সহকারীর কাছে নেই। "
         "সঠিক তথ্যের জন্য +880 1921-515615 নম্বরে কল/WhatsApp করুন অথবা Send Query পাঠান।"
         if preferred_language == "bn" else
+        "Ei proshner verified uttor ekhon amar kache nei. Shothik tottho confirm korte +880 1921-515615-e call/WhatsApp korun ba Send Query pathan."
+        if preferred_language == "banglish" else
         "I don't have a verified answer for that question right now. Please call/WhatsApp +880 1921-515615 or use the Send Query form so our shop team can confirm the correct information."
     )
     return jsonify({
         "reply": fallback_text, "sources": [], "provider": "local_faq",
-        "local_answer": True, "fallback": True,
+        "local_answer": True, "fallback": True, "language": preferred_language,
         "message": "External providers were unavailable; local fallback answered safely.",
     }), 200
 

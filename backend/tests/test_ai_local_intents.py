@@ -3,7 +3,11 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from ai_local_intents import answer_known_intent, rank_faq_items
+from ai_local_intents import (
+    answer_known_intent, rank_faq_items, detect_customer_language,
+    is_product_stock_question, product_stock_identifiers, match_live_product_record,
+    answer_product_stock_question,
+)
 
 SEED = Path(__file__).resolve().parents[1] / "data" / "ai_knowledge_seed.json"
 
@@ -75,3 +79,122 @@ class FaqRankingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LanguageAndCustomerExperienceTests(unittest.TestCase):
+    def test_bengali_is_detected_even_when_browser_requests_english(self):
+        message = "আমি ৫ বিঘা জমিতে সেচ দেওয়ার জন্য একটি পানির পাম্প চাই।"
+        self.assertEqual(detect_customer_language(message, "en"), "bn")
+
+    def test_banglish_is_detected_even_when_browser_requests_english(self):
+        message = "Amar ekta diesel engine dorkar. 7 HP nibo naki 10 HP nibo? Amar kajer jonno konta valo hobe?"
+        self.assertEqual(detect_customer_language(message, "en"), "banglish")
+
+    def test_banglish_diesel_answer_compares_hp_without_recommending_blindly(self):
+        message = "Amar ekta diesel engine dorkar. 7 HP nibo naki 10 HP nibo? Amar kajer jonno konta valo hobe?"
+        language = detect_customer_language(message, "en")
+        answer = answer_known_intent(message, language)
+        self.assertIn("7 HP-er rated output", answer)
+        self.assertIn("10 HP", answer)
+        self.assertIn("technician", answer.lower())
+
+    def test_diesel_hp_range_explanation_compares_5_7_10_12_hp(self):
+        message = "Explain the difference between 5 HP, 7 HP, 10 HP and 12 HP diesel engines."
+        answer = answer_known_intent(message, "en")
+        self.assertIn("5 HP, 7 HP, 10 HP and 12 HP", answer)
+        self.assertIn("highest of these four", answer)
+        self.assertIn("nameplate", answer)
+
+    def test_beginner_pump_guide_is_stepwise(self):
+        message = "I am a new customer and do not understand agricultural machinery. Guide me step by step on choosing a water pump."
+        answer = answer_known_intent(message, "en")
+        self.assertIn("step-by-step", answer.lower())
+        self.assertIn("Water source", answer)
+        self.assertIn("single-phase", answer)
+        self.assertIn("verified pump curve", answer)
+
+    def test_full_business_details_include_email_and_friday_closure(self):
+        message = "Tell me your shop address, phone number, WhatsApp, email, opening hours and weekly closing day."
+        answer = answer_known_intent(message, "en")
+        self.assertIn("info.sototamachineries@gmail.com", answer)
+        self.assertIn("+880 1921-515615", answer)
+        self.assertIn("Friday closed", answer)
+        self.assertIn("10:00 AM–10:00 PM", answer)
+
+
+class ProductStockSafetyTests(unittest.TestCase):
+    def setUp(self):
+        self.question = "Do you currently have an ORIX 3HP water pump available in your shop? Can I order it today?"
+
+    def test_specific_stock_question_is_detected(self):
+        self.assertTrue(is_product_stock_question(self.question))
+        self.assertEqual(product_stock_identifiers(self.question), {"orix", "3hp"})
+
+    def test_generic_pump_stock_question_is_intercepted_without_guessing_a_model(self):
+        message = "Do you have any water pumps in stock today?"
+        self.assertTrue(is_product_stock_question(message))
+        self.assertEqual(product_stock_identifiers(message), set())
+
+    def test_unlisted_brand_with_spaced_hp_is_still_intercepted(self):
+        message = "Do you have a DAB 3 HP pump available today?"
+        self.assertTrue(is_product_stock_question(message))
+        self.assertEqual(product_stock_identifiers(message), {"dab", "3hp"})
+
+    def test_exact_live_product_identity_is_required(self):
+        exact = SimpleNamespace(
+            is_active=True, name="ORIX Water Pump", brand="ORIX", model_no="3 HP", stock_status="unknown"
+        )
+        wrong_model = SimpleNamespace(
+            is_active=True, name="ORIX Water Pump", brand="ORIX", model_no="2 HP", stock_status="in_stock"
+        )
+        self.assertIs(match_live_product_record(self.question, [exact, wrong_model]), exact)
+        self.assertIsNone(match_live_product_record(self.question, [wrong_model]))
+        wrong_brand = SimpleNamespace(
+            is_active=True, name="DAB Water Pump", brand="DAB", model_no="3 HP", stock_status="in_stock"
+        )
+        self.assertIsNone(match_live_product_record(self.question, [wrong_brand]))
+
+    def test_unknown_stock_never_uses_manufacturer_reference(self):
+        answer = answer_product_stock_question(self.question, "en", None)
+        self.assertIn("cannot verify the current stock", answer.lower())
+        self.assertIn("does not prove", answer.lower())
+        self.assertNotIn("Pedrollo", answer)
+        self.assertNotIn("pnlholdings", answer.lower())
+        self.assertNotIn("Reference:", answer)
+
+    def test_explicit_live_stock_status_is_required_to_claim_stock(self):
+        record = SimpleNamespace(stock_status="in_stock")
+        answer = answer_product_stock_question(self.question, "en", record)
+        self.assertIn("marked in stock", answer.lower())
+        limited = answer_product_stock_question(
+            self.question, "en", SimpleNamespace(stock_status="limited_stock")
+        )
+        self.assertIn("limited stock", limited.lower())
+        invalid_status = answer_product_stock_question(
+            self.question, "en", SimpleNamespace(stock_status="out_of_stock")
+        )
+        self.assertIn("cannot verify", invalid_status.lower())
+
+    def test_stock_answer_matches_bengali_and_banglish_language(self):
+        bn = answer_product_stock_question(self.question, "bn", None)
+        banglish = answer_product_stock_question(self.question, "banglish", None)
+        self.assertIn("বর্তমান স্টক", bn)
+        self.assertIn("current stock", banglish.lower())
+
+    def test_exact_bengali_irrigation_question_receives_bengali_stepwise_help(self):
+        message = "আমি ৫ বিঘা জমিতে সেচ দেওয়ার জন্য একটি পানির পাম্প কিনতে চাই। কোন ধরনের পাম্প আমার জন্য উপযুক্ত হবে? আমাকে কী কী তথ্য দিতে হবে?"
+        language = detect_customer_language(message, "en")
+        answer = answer_known_intent(message, language)
+        self.assertEqual(language, "bn")
+        self.assertIn("ধাপে ধাপে", answer)
+        self.assertIn("পানির উৎস", answer)
+        self.assertIn("সিঙ্গেল-ফেজ", answer)
+
+    def test_banglish_business_card_is_transliterated(self):
+        message = "Amar apnader shop-er address, phone, WhatsApp, email ar opening hours jante hobe."
+        language = detect_customer_language(message, "en")
+        answer = answer_known_intent(message, language)
+        self.assertEqual(language, "banglish")
+        self.assertIn("Phone/WhatsApp", answer)
+        self.assertIn("Email", answer)
+        self.assertIn("Friday weekly closed", answer)
