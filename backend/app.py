@@ -405,12 +405,24 @@ def index():
 
 @app.route('/machines')
 def machines():
-    return _render_category_landing('machines', 'machines')
+    # Preserve the established Machines & Engines page layout. The newer
+    # separate-section landing pages are limited to the categories requested
+    # in the customer feedback; Machines was not part of that redesign.
+    cat = Category.query.filter_by(slug='machines').first_or_404()
+    products = Product.query.filter_by(
+        category_id=cat.id, is_active=True
+    ).order_by(Product.created_at.desc()).all()
+    return render_template('machines.html', cat=cat, products=products)
 
 
 @app.route('/generators')
 def generators():
-    return _render_category_landing('generators', 'generators')
+    # Preserve the established Generators & Power page layout as well.
+    cat = Category.query.filter_by(slug='generators').first_or_404()
+    products = Product.query.filter_by(
+        category_id=cat.id, is_active=True
+    ).order_by(Product.created_at.desc()).all()
+    return render_template('generators.html', cat=cat, products=products)
 
 
 def _render_category_landing(category_slug, endpoint_name):
