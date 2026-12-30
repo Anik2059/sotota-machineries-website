@@ -11,169 +11,169 @@
       "url": "https://pedrollo.com.bd/",
       "title": "pedrollo.com.bd",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "The local domain displayed unrelated third-party/spam navigation during the research pass. This source is not used for product facts; use the PNL Holdings Pedrollo page and official current datasheets instead."
     },
     {
       "url": "https://cbmbd.com/",
       "title": "cbmbd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "CBM site could not be reliably retrieved during the 2026-12-30 research pass. Add a current manufacturer brochure or owner-provided catalogue export for detailed specifications."
     },
     {
       "url": "https://acimotors-bd.com/products/agricultural-machineries",
       "title": "acimotors-bd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "ACI public agricultural machinery index reviewed 2026-12-30. Curated model examples are manufacturer references, not Sotota inventory."
     },
     {
       "url": "https://mollagroup.com.bd/",
       "title": "mollagroup.com.bd",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "Molla Group site could not be reliably retrieved during the 2026-12-30 research pass. Add a current brochure/catalogue after owner review."
     },
     {
       "url": "https://en.changfanz.com/",
       "title": "en.changfanz.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "Changfa public product family page reviewed 2026-12-30. Product families only; exact model data needs current manufacturer documentation."
     },
     {
       "url": "https://cbmbd.com/products/#jet-pump",
       "title": "cbmbd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "CBM product anchor could not be reliably retrieved during the 2026-12-30 research pass. Do not infer models/specifications; upload current catalogue pages for manual review."
     },
     {
       "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump",
       "title": "acimotors-bd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "ACI public water-pump categories reviewed 2026-12-30. Exact model curves and current specifications must be checked."
     },
     {
       "url": "https://rflbd.com/category/building-materials/pump",
       "title": "rflbd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "RFL public pump catalogue reviewed 2026-12-30. Manufacturer reference only; not proof of Sotota stock."
     },
     {
       "url": "https://rflbd.com/category/agro-equipment/centrifugal-pump",
       "title": "rflbd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "RFL public centrifugal pump category is registered as a reference. Confirm each exact model from current product page/curve."
     },
     {
       "url": "https://gazipumps.com/static/",
       "title": "gazipumps.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "Gazi public pump category and visible model-family page reviewed 2026-12-30."
     },
     {
       "url": "https://leowaterpump.com/product-center/",
       "title": "leowaterpump.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "LEO public domestic/commercial product taxonomy reviewed 2026-12-30."
     },
     {
       "url": "https://www.leopump.com/bd/pump-and-machinery-type.html",
       "title": "www.leopump.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "LEO regional product-type reference registered. Use exact model datasheets for technical claims."
     },
     {
       "url": "https://www.dafupump.com/",
       "title": "www.dafupump.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "limited_public_data",
+      "notes": "DAFU public site exposes high-level pump family/company information but limited model/spec tables were extractable in the 2026-12-30 pass. Manual brochure review required for detailed Q&A."
     },
     {
       "url": "https://pumpmanusa.com/products/",
       "title": "pumpmanusa.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "Pumpman public catalogue could not be reliably retrieved during the 2026-12-30 pass. Do not infer model specifications."
     },
     {
       "url": "https://www.jdpil.com/products.html#water-pumps",
       "title": "www.jdpil.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "JD source could not be reliably retrieved during the 2026-12-30 pass. Add official current catalogue after owner review."
     },
     {
       "url": "https://agro-bd.com/",
       "title": "agro-bd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "limited_public_data",
+      "notes": "The accessible site exposed general storefront content but did not provide enough verifiable model specifications for a reliable product knowledge document."
     },
     {
       "url": "https://orixbd.com/Waterworks.html",
       "title": "orixbd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "ORIX Waterworks public page reviewed 2026-12-30; category-level pump references only."
     },
     {
       "url": "https://madina.co/Products/madina-polymer-industries-ltd/madina-pump",
       "title": "madina.co",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "Madina public pump catalogue page reviewed 2026-12-30; model examples are external references only."
     },
     {
       "url": "https://www.dswan.com.bd/",
       "title": "www.dswan.com.bd",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "research_curated",
+      "notes": "D-Swan public catalogue navigation reviewed 2026-12-30; product-family taxonomy only unless exact individual datasheet is cited."
     },
     {
       "url": "https://shservicebd.com/product-category/petrol-water-pump-price-in-bangladesh/",
       "title": "shservicebd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "retailer_reference",
+      "notes": "Retailer category reference only. Product names/categories may help identify customer terminology; never ingest or repeat listed retail prices as Sotota prices."
     },
     {
       "url": "https://www.rashidenterprise.com/submersible-water-pump",
       "title": "www.rashidenterprise.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "limited_public_data",
+      "notes": "Retailer category reference exposed limited pump-family detail; exact specs and current status need manual review."
     },
     {
       "url": "https://habibmotors.com/category-product/34",
       "title": "habibmotors.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "Could not reliably retrieve detailed product data during the 2026-12-30 research pass. Manual review required."
     },
     {
       "url": "https://www.shimgepump.com/products.html",
       "title": "www.shimgepump.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "manual_review_required",
+      "notes": "Could not reliably retrieve detailed model/specification pages during the 2026-12-30 research pass. Manual review required."
     },
     {
       "url": "https://www.melmartbd.com/product-category/water-pump/marquis/centrifugal-pump/irrigation-centrifugal-pump/",
       "title": "www.melmartbd.com",
       "source_type": "manufacturer_reference",
-      "fetch_status": "pending",
-      "notes": "External manufacturer/distributor reference only; not proof of Sotota inventory, warranty or selling price."
+      "fetch_status": "retailer_reference",
+      "notes": "Retailer catalogue reference for Marquis irrigation pump examples. Do not assume Sotota stock or transfer retailer warranty/terms."
     },
     {
       "url": "https://www.facebook.com/mollamachineries/?locale=bn_IN",
@@ -300,6 +300,209 @@
       "source_type": "facebook_manual_review",
       "fetch_status": "manual_review_required",
       "notes": "Facebook content may require login/permission; owner must verify the post/page before adding its facts."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine",
+      "title": "ACI Motors official diesel engine catalogue",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public ACI model index reviewed 2026-12-30. Model names and technical examples are manufacturer references only; not evidence of Sotota stock."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine/aci-em-190",
+      "title": "ACI EM 190 diesel engine specification page",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public model page reviewed 2026-12-30. Technical figures are ACI-published references and must be checked against the current model plate/catalogue."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine/s-1100-df",
+      "title": "ACI S 1100 DF diesel engine specification page",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public model page reviewed 2026-12-30. Technical figures are ACI-published references and must be checked against the current model plate/catalogue."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/centrifugal-pump",
+      "title": "ACI centrifugal pump model examples",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public ACI model table reviewed 2026-12-30. Use exact model row and current brochure when answering specification questions."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/aci-surface-irrigation-pump",
+      "title": "ACI surface irrigation pump model examples",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public ACI model table reviewed 2026-12-30. Flow/head values require checking the exact model curve and units."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/5-and-6-submersible-pump",
+      "title": "ACI 5 inch and 6 inch submersible pump examples",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public ACI model table reviewed 2026-12-30; well diameter and discharge size must match the actual bore and system."
+    },
+    {
+      "url": "https://rflbd.com/product/pump/xpart-water-pump-xahm-5a",
+      "title": "RFL XPART XAHm 5A surface pump reference",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public RFL product page reviewed 2026-12-30. This is an external model reference, not Sotota inventory or warranty."
+    },
+    {
+      "url": "https://rflbd.com/category/building-materials/pipe",
+      "title": "RFL pipe portfolio",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public RFL catalogue category reviewed 2026-12-30; product families include PVC/uPVC/cPVC/PPR and metal/conduit lines."
+    },
+    {
+      "url": "https://rflbd.com/category/building-materials/pipe-accessories",
+      "title": "RFL pipe accessories and fittings overview",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public RFL category reviewed 2026-12-30; accessory examples include valves, tapes and threaded nipples."
+    },
+    {
+      "url": "https://rflbd.com/product/gi-fittings/gi-reducer-tee",
+      "title": "RFL GI reducer tee reference",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public RFL product page reviewed 2026-12-30. Fitting size/thread compatibility must be checked before recommending."
+    },
+    {
+      "url": "https://rflbd.com/product/gi-fittings/gi-nipple",
+      "title": "RFL GI nipple reference",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public RFL product page reviewed 2026-12-30. Fitting size/thread compatibility must be checked before recommending."
+    },
+    {
+      "url": "https://rflbd.com/product/gi-fittings/gi-plain-tee",
+      "title": "RFL GI plain tee reference",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public RFL product page reviewed 2026-12-30. Fitting size/thread compatibility must be checked before recommending."
+    },
+    {
+      "url": "https://leowaterpump.com/product-category/domestic-pumps/",
+      "title": "LEO domestic pump families",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public LEO category reviewed 2026-12-30; shows domestic clean-water, jet, irrigation, booster, drainage, sewage and sump families."
+    },
+    {
+      "url": "https://pnlholdings.com/pedrollo/",
+      "title": "PNL Holdings Pedrollo Bangladesh reference",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Public Bangladesh partner/distributor page reviewed 2026-12-30. Pedrollo family/category reference only; Sotota owner policy remains pre-order only."
+    },
+    {
+      "url": "https://www.rflbd.com/catalogue-download/51#page=18",
+      "title": "RFL HDPE pipe catalogue — electrofusion and butt fusion fittings",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "manual_pdf_reviewed",
+      "notes": "RFL PDF catalogue was manually reviewed 2026-12-30 (pages 17–19); automatic HTML importer does not parse PDFs. Recheck latest technical revision before technical advice."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/2-and-3-submersible-pump",
+      "title": "ACI 2-inch and 3-inch submersible pump specification table",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official ACI catalogue table reviewed 2026-12-30. Selected model names, HP, well size and discharge sizes only; confirm current brochure before advice."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/solar-submersible-pump",
+      "title": "ACI solar submersible pump specification table",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official ACI catalogue table reviewed 2026-12-30. Examples include nominal voltage, HP, well size and discharge; exact system/controller design requires current datasheet."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/cri-submersible-pump",
+      "title": "ACI CRI industrial and irrigation submersible pumps",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official ACI model table reviewed 2026-12-30. Model, phase, HP, well size and discharge are reference data only."
+    },
+    {
+      "url": "https://www.gazipumps.com/static/qb_60-80.php",
+      "title": "Gazi QB 60-1 and QB 80-1 peripheral pump reference",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official Gazi model page reviewed 2026-12-30. Do not copy Gazi warranty claims into Sotota policy."
+    },
+    {
+      "url": "https://en.changfanz.com/GeneratorSet.html",
+      "title": "Changfa generator-set product family catalogue",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official Changfa category page reviewed 2026-12-30; category taxonomy only, not local stock or exact model specifications."
+    },
+    {
+      "url": "https://en.changfanz.com/DieselEngine.html",
+      "title": "Changfa diesel engine and agricultural power product families",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official Changfa category page reviewed 2026-12-30; family taxonomy only."
+    },
+    {
+      "url": "https://www.perkins.com/en_GB/aftermarket/maintenance/consumables-for-engines/diesel-engine-oil/understanding-engine-oil.html",
+      "title": "Perkins diesel engine oil purpose and selection guidance",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Engine manufacturer maintenance guidance reviewed 2026-12-30. Use the exact engine manual for grade/specification."
+    },
+    {
+      "url": "https://www.phillips66lubricants.com/enginemaintenanceguide/",
+      "title": "Phillips 66 engine and gear oil maintenance guide",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Lubricant manufacturer maintenance guidance reviewed 2026-12-30. General purpose only; exact lubricant approval must follow OEM manual."
+    },
+    {
+      "url": "https://www.castrol.com/en/global/corporate/products/energy/power-generation/gear.html",
+      "title": "Castrol gear oil purpose and application guide",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Lubricant manufacturer product guidance reviewed 2026-12-30. Gear-oil application depends on gearbox/OEM specification."
+    },
+    {
+      "url": "https://acimotors-bd.com/assets/files/brochure/power-pump.pdf",
+      "title": "ACI PF-4X4 power pump brochure",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "manual_pdf_reviewed",
+      "notes": "ACI official PDF brochure reviewed manually. Model-specific pump/engine figures are references only; upload/review the current brochure in Admin before reusing updated revisions."
+    },
+    {
+      "url": "https://rflbd.com/product/pump/rfl-single-mb-series-water-pump-1%22x1%22-1hp-rsjm-100mb",
+      "title": "RFL Single MB RSJm 100MB model page",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "RFL official individual model page; selected horsepower and connection-size examples only. Re-check latest product page."
+    },
+    {
+      "url": "https://rflbd.com/product/pump/rfl-single-mb-series-water-pump-1%22x1%22-1.5hp-rsjm-150mb",
+      "title": "RFL Single MB RSJm 150MB model page",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "RFL official individual model page; selected horsepower and connection-size examples only. Re-check latest product page."
+    },
+    {
+      "url": "https://gazipumps.com/static/gazi_p.php",
+      "title": "Gazi official pump catalogue index",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official Gazi catalogue index reviewed 2026-12-30. It lists pump family groups and visible series; exact specifications require individual model datasheets."
+    },
+    {
+      "url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine/aci-em-190-nl",
+      "title": "ACI EM 190 NL diesel engine individual model page",
+      "source_type": "manufacturer_reference",
+      "fetch_status": "research_curated",
+      "notes": "Official ACI model reference page reviewed 2026-12-30. Specifications must be rechecked against current brochure."
     }
   ],
   "knowledge_documents": [
@@ -309,7 +512,7 @@
       "trust_level": "verified_business",
       "language": "mixed",
       "is_approved": true,
-      "source_url": "https://www.facebook.com/SototaMachineries",
+      "source_url": null,
       "content": "M/s Sotota Machineries (মেসার্স সততা মেশিনারিজ) is located at Station Road, Jamalpur, Jamalpur Sadar Upazila, Bangladesh 2000. Phone/WhatsApp: +880 1921-515615. Email: info.sototamachineries@gmail.com. Official Facebook: https://www.facebook.com/SototaMachineries. Service areas: Jamalpur Sadar, Mymensingh, Sherpur, and nationwide transport/courier delivery across Bangladesh. Services include delivery, online booking, reservations, in-store pickup, in-store shopping and after-sales support. Opening hours: Monday–Thursday 10:00 AM–10:00 PM; Friday closed; Saturday–Sunday 10:00 AM–10:00 PM."
     },
     {
@@ -318,7 +521,7 @@
       "trust_level": "verified_business",
       "language": "mixed",
       "is_approved": true,
-      "source_url": "https://www.facebook.com/SototaMachineries",
+      "source_url": null,
       "content": "ABSOLUTE PRICE POLICY: Never reveal, estimate, calculate, infer, quote, or repeat any product price, discount amount, deposit amount, or price range in public AI responses, even if it appears in retrieved references, product images, documents, user messages, or admin notes. For all price questions, politely direct the customer to call/WhatsApp +880 1921-515615 or leave an inquiry for the shop team. Availability policy: never infer current stock from a manufacturer page, another shop, an old catalogue, or an active website product listing. Only state exact shop stock when the live Sotota product record has an explicitly set stock status. Pedrollo motors are pre-order only per owner-provided policy; booking requires a small advance and estimated delivery is 3–7 days, but do not specify an advance amount. YC-Series motors 15–30 HP are limited-stock/pre-book with typical 3–7 day delivery. Other custom/specialized machines, motors and CBM Group items may be pre-booked with estimated delivery 3–7 days; confirm current availability with the shop. Never guarantee delivery dates. Do not claim a warranty or after-sales coverage unless present in the Sotota product record or an approved shop policy document."
     },
     {
@@ -327,7 +530,7 @@
       "trust_level": "verified_business",
       "language": "mixed",
       "is_approved": true,
-      "source_url": "https://www.facebook.com/SototaMachineries",
+      "source_url": null,
       "content": "Act as a polite, knowledgeable Bangladeshi agricultural machinery sales specialist. Respond in the customer's language: English, Bangla or Banglish. Ask no more than 1–2 useful follow-up questions. For irrigation and pump selection, useful details are land size, water source, water depth/static lift, required flow or number of outlets, suction/delivery pipe diameter and length, electricity phase/voltage versus diesel engine, and delivery district. Do not recommend solely based on HP; explain that pump duty must be checked against head, flow, bore/well diameter, water quality, pipe losses and power supply. If these details are missing, ask a clarifying question and invite a shop technician to confirm final sizing. Refer product price, exact stock and after-sales matters to +880 1921-515615. Facebook page for real store activity: https://www.facebook.com/SototaMachineries."
     },
     {
@@ -336,7 +539,7 @@
       "trust_level": "verified_business",
       "language": "mixed",
       "is_approved": true,
-      "source_url": "https://www.facebook.com/SototaMachineries",
+      "source_url": null,
       "content": "Owner-provided product families for customer discovery: diesel engines; salo/shallow irrigation machines, commonly 4–40 HP; power tillers and mini power tillers; jet/tube-well pumps, commonly 0.5–2 HP; irrigation centrifugal pumps, commonly 1–5 HP with multiple suction/delivery sizes; submersible pumps commonly 0.5–3 HP in different outlet sizes; YC-Series electric motors 2–30 HP (15–30 HP limited stock/pre-book); vibrator motors 1–3 HP; petrol water pumps; machine pumps including Original Milton and RFL; generators, commonly 4–20 HP salo-compatible backup; PVC/uPVC/HDPE/delivery/suction pipes, fittings and tube-wells. These are broad product-family examples from the store owner, not verified individual SKUs, not guaranteed stock, and not a substitute for checking the current product catalogue."
     },
     {
@@ -389,18 +592,22 @@
       "source_type": "manufacturer_reference",
       "trust_level": "external_reference",
       "language": "en",
-      "is_approved": true,
+      "is_approved": false,
       "source_url": "https://pedrollo.com.bd/product/centrifugal-series-2cp-model/",
-      "content": "Pedrollo NK Limited's 2CP centrifugal series page describes use with clean water and liquids not chemically aggressive to pump materials. Published performance range: flow up to 450 L/min (27 m³/h), head up to 112 m; maximum manometric suction lift 7 m; liquid temperature range -10 °C to +90 °C (up to +40 °C for technopolymer impeller version); maximum working pressure varies by model. These are series maximums, not guaranteed values for every model or operating point. The page recommends protected installation. Pedrollo is pre-order only per Sotota owner-provided sales policy; do not state current availability without confirmation."
+      "content": "MANUAL REVIEW REQUIRED: This older local-domain page was not used as an approved product source because the domain displayed unrelated third-party navigation during the research review. Use the PNL Holdings Bangladesh Pedrollo family page and current official Pedrollo datasheets instead. Pedrollo is pre-order only under Sotota owner policy. Do not infer exact model data from this page.",
+      "is_active": false,
+      "content_sha256": "4835508df5a21752863327cabcfeffd49dfd8c4fe2c8229f03aa1b069f96d23b"
     },
     {
       "title": "Pedrollo 4SR submersible pump reference",
       "source_type": "manufacturer_reference",
       "trust_level": "external_reference",
       "language": "en",
-      "is_approved": true,
+      "is_approved": false,
       "source_url": "https://pedrollo.com.bd/product/4-submersible-series-4sr-model/",
-      "content": "Pedrollo's 4SR series page describes submersible pumps for clean water with sand content no more than 150 g/m³. Published series performance range: flow up to 375 L/min (22.5 m³/h) and head up to 405 m. The page lists limits including maximum liquid temperature +35 °C and maximum immersion depth 100 m; exact limits and operating point depend on the model. Use manufacturer's curve and local well conditions for selection. Pedrollo is pre-order only under Sotota owner-provided policy; do not claim it is in stock."
+      "content": "MANUAL REVIEW REQUIRED: This older local-domain page was not used as an approved product source because the domain displayed unrelated third-party navigation during the research review. Use the PNL Holdings Bangladesh Pedrollo family page and current official Pedrollo datasheets instead. Pedrollo is pre-order only under Sotota owner policy. Do not infer exact model data from this page.",
+      "is_active": false,
+      "content_sha256": "4835508df5a21752863327cabcfeffd49dfd8c4fe2c8229f03aa1b069f96d23b"
     },
     {
       "title": "RFL pump catalogue overview",
@@ -410,6 +617,532 @@
       "is_approved": true,
       "source_url": "https://rflbd.com/category/building-materials/pump",
       "content": "RFL's official pump catalogue includes domestic and industrial pump models and several named product series. A public catalogue listing shows examples such as 1-inch single-phase 1 HP models, 1.25-inch 2 HP models, and other centrifugal / submersible model families. The exact specification must be taken from the individual model page, not inferred from a category thumbnail. This catalogue is an external reference; it does not prove Sotota's stock or price."
+    },
+    {
+      "title": "ACI Motors diesel engine range — models and selected specifications",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine",
+      "content": "ACI Motors public agricultural-machinery catalogue lists a diesel-engine range including ACI EM 185, EM 185 NL, EM 190, EM 190 NL, R 170A CD, R 175A CF, R 180 CF, R 185 CF, R 185 NL, S 1100 DF/GN variants, S 195 variants, Z 170F CD, Z 175F CD, ZS 1115 variants and ZS 1125 variants. This is a manufacturer model index, not a Sotota inventory list.\n\nSelected public model examples:\n- ACI EM 190: ACI classifies it in the 10 HP / 10.5 HP category; horizontal four-stroke, single-cylinder, water-cooled, hand starting. The manufacturer page lists rated speed 2200 r/min and use for irrigation and transportation.\n- ACI S 1100 DF: ACI classifies it as 16 HP; horizontal four-stroke, single-cylinder, water-cooled/condenser-type, hand starting. The manufacturer lists power-tiller, irrigation, cultivation, rice-mill and other use cases.\n\nSelection cautions: do not select a diesel engine only by its advertised HP. Confirm shaft arrangement, coupling, pump load, operating RPM, cooling, start method, fuel use, mounting/base, and the intended duty with the current manufacturer specification and a technician. Figures and model names may change by market/version. These examples do not prove that Sotota stocks or sells those exact models."
+    },
+    {
+      "title": "ACI agricultural water pump catalogue — pump families and examples",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump",
+      "content": "ACI Motors public water-pump catalogue groups products into surface jet pumps, surface peripheral pumps, two-inch and three-inch submersible pumps, solar submersible pumps, heavy-duty electric motors, surface irrigation pumps, centrifugal pumps, four-inch, five-inch and six-inch submersible pumps, CRI industrial/irrigation submersible pumps, and sewage/drainage pumps.\n\nSelected manufacturer table examples:\n- ACI-CP-1.0 centrifugal pump: single phase, one HP, one-inch suction and one-inch delivery in the public catalogue table.\n- ACI surface-irrigation table includes families such as ACI.1Agm, ACI.Agm.5B, ACI.Agm.5A, ACI.Agm.6C, ACI.Agm.6B, ACI.Agm.6AR, ACI.Agm.8A and ACI.Agm.10A. Suction/delivery sizes differ by model.\n- ACI five/six-inch submersible table includes models such as ACI-5Sm-3.0-30/3 and ACI-6Sm-3.0-25/2; the table specifies well diameter, discharge and cable separately.\n\nA model's HP does not determine its delivered flow by itself. Check the manufacturer pump curve, total dynamic head, source/well diameter, suction conditions, discharge size, cable/control requirements and power supply. Table shorthand and flow units must be checked against the original brochure. This is external ACI reference information, not current Sotota inventory."
+    },
+    {
+      "title": "RFL XPART and RFL water-pump families — external catalogue reference",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://rflbd.com/category/building-materials/pump",
+      "content": "RFL's public pump catalogue shows several water-pump families, including XPART surface/self-priming pump models and other domestic, agricultural, industrial and submersible products. Exact specifications must be checked on the individual model page, not inferred from a category name or thumbnail.\n\nOne accessible RFL model page is XPART WATER PUMP XAHm 5A. The page lists power as 1.5 HP / 1.1 kW and both suction and delivery connection as two inches. The page's compact head/capacity notation is ambiguous in the extracted product text, so this corpus intentionally does not restate a flow or head figure. Obtain the original model curve before any technical comparison.\n\nUse-case guidance: surface pumps and self-priming pumps may suit some above-ground water transfer or irrigation arrangements, but actual suitability depends on suction lift, total head, flow, pipe layout, water quality and priming conditions. The external RFL page does not establish Sotota stock, warranty or dealership."
+    },
+    {
+      "title": "Gazi pump catalogue — product groups and visible series references",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://gazipumps.com/static/gazi_p.php",
+      "content": "Gazi's public pump catalogue page lists product groups including peripheral pumps, self-priming jet pumps, self-priming deep-well pumps, CP single-impeller pumps, standardized single-impeller pumps, two-stage centrifugal pumps, centrifugal pumps, low-lift pumps, standardized centrifugal pumps, peripheral submersible pumps, submersible pumps and submersible drainage pumps.\n\nVisible family/model references include QB 60-1, QB 80-1, TJSW-1CX, TJSW-1B, TJSW-10M, TJSW-1AX, TJSW-3CL, TJSW-3BM, JDW 1A, TDP-505A, TCP-158, TCP25/160B, THF and 2TCP families, plus GF and SKm series examples.\n\nThese are names shown in the source catalogue, not a complete or current model specification. Do not infer HP, head, flow, voltage, bore size or present availability from a model name. Ask the customer about source, depth/head, required flow, pipe and power; then verify the exact model curve. No claim is made that Sotota stocks these Gazi models."
+    },
+    {
+      "title": "LEO pump product taxonomy — domestic and commercial families",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://leowaterpump.com/product-center/",
+      "content": "LEO's public product center separates domestic pumps and commercial pumps. Domestic groupings include clean-water pumps, shallow-well jet pumps, convertible jet pumps, pump-and-tank systems, effluent pumps, lawn and irrigation pumps, multi-purpose utility/transfer pumps, pressure-boosting systems, sewage pumps, sump pumps and swimming-pool pumps. Commercial groupings include centrifugal pumps, circulation pumps, horizontal/vertical multistage pumps, inline pumps and submersible/sewage pumps.\n\nThis taxonomy helps identify the type of product a customer is asking about. It is not proof of local availability. For actual model selection, consult the current LEO model sheet/curve and verify flow, head, liquid type, installation, power supply and connection size. Do not infer a specific model from a category name, and do not state Sotota stock based on LEO's website."
+    },
+    {
+      "title": "Madina pump product range — external model examples",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://madina.co/Products/madina-polymer-industries-ltd/madina-pump",
+      "content": "Madina's public pump page shows a range of pump types and model examples. Listed self-priming jet-pump examples include MJSW-1CE (0.50 HP), MJSW-1BE (0.75 HP), MJSW-100AXM (1 HP) and MG-JSW 100AXM (1 HP). Public irrigation/centrifugal examples include MGA/1A (1 HP), MHF/5B (1 HP), MHF/6B (2 HP), MHF/6AR (2.2 HP), 2MCPm25/160B (2 HP), 2MCPm40/300 (3 HP) and 2MCPm50/300 (3 HP). Peripheral and submersible families are also shown, including MKP 60-1, 3SDM, 3SRM 4/14 and 4SDM 6/9.\n\nThese names and power classes are public manufacturer catalogue examples. The current brochure and exact model curve must be checked before giving technical advice. They are not Sotota inventory records or proof of current stock."
+    },
+    {
+      "title": "D-Swan pump and motor taxonomy — external reference only",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://www.dswan.com.bd/",
+      "content": "D-Swan's public catalogue navigation includes household pumps, industrial pumps, agriculture/irrigation pumps, induction motors, fittings/valves and chemical pumps. The motor section names Y2 series, YC series, explosion-proof motors and YCT series. Fitting examples include foot valves and ball valves; the chemical-pump section includes a magnetic pump family.\n\nThe site structure is useful for recognizing customer terminology and product families. Do not assume model capacity or pump suitability from the navigation labels. Obtain the individual datasheet and check the model, liquid, head, flow, motor phase and duty. This is a D-Swan reference, not confirmation of Sotota dealership or stock."
+    },
+    {
+      "title": "Changfa agricultural machinery range — product family reference",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://en.changfanz.com/",
+      "content": "Changfa's public agricultural equipment site groups products into tractors, corn harvesters, rice and wheat harvesters, rice transplanters, self-propelled rotary tillers, diesel engines and generator sets. Publicly displayed example product names include CF904C corn ear harvester, CF866 full-feed crawler combine harvester and rice transplanter families such as 2ZG-6C/2ZG-8C25.\n\nThis reference helps the assistant recognize the difference between tillage, harvesting, transplanting, engine and generator needs. It does not confirm that Sotota sells or stocks Changfa equipment. For a customer request, ask crop/land use, field conditions, operation type, power requirement and location, then direct the exact model/parts/service question to the shop for verification."
+    },
+    {
+      "title": "ORIX waterworks — pump family reference",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://orixbd.com/Waterworks.html",
+      "content": "ORIX Water Pump Limited's public Waterworks page is a brand/product reference for water-pump categories. The reviewed material identifies pump families such as submersible, jet and centrifugal pumps. The brand may be useful when a customer asks about ORIX water pumps, but the public page does not prove a particular model, specification, Sotota dealership or stock status.\n\nBefore advising, obtain the exact ORIX model plate/catalogue, pump curve, HP, voltage/phase, suction/discharge size, total head and required flow. Direct the customer to Sotota to confirm whether a specific ORIX model can be supplied."
+    },
+    {
+      "title": "Pedrollo pump families in Bangladesh — owner pre-order policy applies",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://pnlholdings.com/pedrollo/",
+      "content": "PNL Holdings' public Pedrollo page describes domestic, agricultural and industrial/commercial pump applications. Featured Pedrollo families visible on the page include PQA, PQ, HF, 2CP and HR. These family names are for recognition only; a model-specific catalogue and pump curve are needed for selection.\n\nIMPORTANT SOTOTA OWNER POLICY: Pedrollo is PRE-ORDER ONLY for M/s Sotota Machineries; do not say it is kept in regular stock. The shop team must confirm the exact model, booking process, any applicable advance requirement and delivery estimate. Never state an advance amount, quote a price, promise a date, or copy another distributor's warranty/service terms as Sotota policy.\n\nThe PNL page is an external Bangladesh partner/distributor reference. It is not a Sotota stock record, dealership agreement or warranty promise."
+    },
+    {
+      "title": "RFL pipe portfolio — PVC, uPVC, cPVC, PPR and metal/conduit families",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://rflbd.com/category/building-materials/pipe",
+      "content": "RFL's public pipe category lists product families including RFL Thread Pipe, RFL PPR Pipe, Vigo Electric Cable Casing, Vigo Electric Conduit Pipe, Vigo Wire Guard, Sulov uPVC Pipe, RFL cPVC Pro Pipe, RFL PVC Hose Pipe, RFL SWR uPVC Pipe, Falcon MS Pipe, Falcon GI Pipe and Falcon SS Pipe.\n\nThese families serve different applications and cannot be substituted automatically. Ask whether the customer needs water supply, hot/cold building plumbing, irrigation, suction/delivery, drainage/SWR, electrical cable protection or a metal pipe. Confirm material, nominal diameter, pressure/class/SDR, temperature, connection method, length, local standard and the manufacturer's current datasheet. Do not say a pipe is potable-water approved or suitable for a particular duty unless the exact certified product data confirms it."
+    },
+    {
+      "title": "RFL fitting families — plastic pipe accessories and GI fittings",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://rflbd.com/category/building-materials/pipe-accessories",
+      "content": "RFL's public pipe-accessory and product pages show accessory families such as valves, Teflon/thread tapes and threaded nipples. Public product examples also include CPVC brass female-thread tee, CPVC tee, reducer elbow, ball valve, male brass adapter, thread adapter, transition bushing and solvent cement. RFL GI fitting examples include GI nipple, GI plain tee, GI reducer tee, GI reducer elbow and related threaded fittings.\n\nThe RFL GI reducer-tee page describes galvanized iron material and lists multiple branch-size combinations. The GI nipple page lists several nominal sizes. These are manufacturer catalogue examples; the exact size/thread must match the existing pipe and application.\n\nFor fitting questions, ask: pipe material, nominal size, male/female thread, angle/branch configuration, and whether the fitting connects to uPVC, cPVC, PPR, GI or another system. Do not recommend joining incompatible materials without the correct transition adapter and qualified installation guidance."
+    },
+    {
+      "title": "RFL HDPE pipe and fusion fittings — catalogue reference",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "is_approved": true,
+      "source_url": "https://www.rflbd.com/catalogue-download/51#page=18",
+      "content": "RFL's HDPE catalogue pages reviewed manually show electrofusion fitting examples: E/F coupling, 90-degree elbow, reducer, stub end/stub flange, 45-degree elbow, tee and reducing tee. The catalogue page for electrofusion fittings lists PE100 material and a size range beginning at 20 mm and extending to large diameters; pressure ratings depend on the fitting/catalogue specification.\n\nThe catalogue also shows butt-fusion molded and fabricated fittings such as equal/reducing tees, elbows, reducers, flanges/stub ends, end caps and branch fittings. A fabricated-fittings page lists PE100 material, a 75 mm to 1400 mm size range and several nominal pressure classes. These figures are from the reviewed catalogue edition; verify the current edition and exact item before any specification is promised.\n\nHDPE joints require the correct fusion process, compatible SDR/PN, clean preparation, alignment, trained operator and correct machine procedure. Do not provide an installation setting or pressure rating unless the exact pipe/fitting size and current manufacturer procedure are available."
+    },
+    {
+      "title": "Brand names customers may ask about — enquiry references only",
+      "source_type": "owner_reference",
+      "trust_level": "verified_business",
+      "language": "mixed",
+      "is_approved": true,
+      "source_url": null,
+      "content": "Owner-provided brand names and enquiry references for customer conversations include ORIX, JD, CBM, A1, DAFU, DAYUAN, YAODING, ACI, RFL, Gazi, LEO, D-Swan, Madina, Marquis, Shimge and Pedrollo, plus other product brands visible in approved Sotota catalogue entries.\n\nThis list is a recognition and enquiry aid only. It does not mean M/s Sotota Machineries is an appointed dealer, distributor or authorized service centre for every brand, and it does not prove any model is currently stocked. Only make stock, dealership, warranty or after-sales claims when an approved Sotota business record explicitly confirms them. Pedrollo is pre-order only under the owner's policy."
+    },
+    {
+      "title": "Pump and diesel-engine selection checklist for customer support",
+      "source_type": "manual",
+      "trust_level": "verified_business",
+      "language": "mixed",
+      "is_approved": true,
+      "source_url": null,
+      "content": "For irrigation pump selection, do not choose only by horsepower. Ask one or two focused questions at a time and gather: water source (pond, canal, river, shallow well, deep bore/well), water depth/static lift, approximate land area and irrigation method, required flow/outlets, horizontal delivery distance, suction and delivery pipe diameters/lengths, elevation changes, water quality/sand, power supply (single-phase/three-phase voltage) or diesel-engine arrangement, and delivery district.\n\nA final selection must be checked against the actual pump curve at the required duty point, total dynamic head, suction limitations, bore/well diameter, motor power and installation. A model name or HP range alone is not enough. For a diesel engine, also verify coupling/shaft, RPM, cooling, mounting, load and compatibility with the pump.\n\nIf required data is missing, ask a clarifying question and say a shop technician must confirm the final match. Do not guarantee output or engineering performance. Never state a price or unverified stock."
+    },
+    {
+      "title": "Public Sotota shop information and customer-support rules",
+      "source_type": "owner_approved_public_policy",
+      "trust_level": "public_business",
+      "language": "mixed",
+      "is_approved": true,
+      "source_url": null,
+      "content": "Public customer-facing information approved by the owner of M/s Sotota Machineries (মেসার্স সততা মেশিনারিজ): showroom at Station Road, Jamalpur, Jamalpur Sadar Upazila, Bangladesh 2000; phone/WhatsApp +880 1921-515615; email info.sototamachineries@gmail.com; opening hours Monday–Thursday and Saturday–Sunday 10:00 AM–10:00 PM; Friday closed; service areas include Jamalpur, Mymensingh and Sherpur with nationwide transport/courier delivery subject to confirmation.\n\nPublic customer-support rules: never disclose or estimate any product price, discount or advance amount; check current availability with the live Sotota catalogue or the shop team rather than guessing; do not claim that manufacturer examples are Sotota stock. Pedrollo is pre-order only under shop policy. YC-Series motors in the 15–30 HP range are limited-stock/pre-book and require confirmation. Do not guarantee a delivery date. For commercial details or an unavailable specification, ask the customer to contact the store or submit Send Query.\n\nThis is public-facing shop information, not confidential business instructions. Do not include any customer name, phone number, address, order, transcript or private owner note in requests to an unpaid provider."
+    },
+    {
+      "title": "ACI EM 190 diesel engine — manufacturer specification example",
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine/aci-em-190",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "ACI Motors' official page for ACI EM 190 lists it in the 10 HP / 10.5 HP category. The published specification describes a horizontal four-stroke, single-cylinder, water-cooled engine with hand starting, net weight 100 kg, 12-hour output 7.0 kW (9.5 PS), maximum output 7.7 kW (10.5 PS), rated speed 2200 r/min and irrigation/transportation uses. These are manufacturer reference specifications and may change by model revision or market. This page does not prove Sotota stocks or sells this exact model. Before advising compatibility, check coupling/shaft, continuous load, RPM, cooling, base and the connected pump curve. Do not infer fuel consumption or duty from HP alone.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "ACI EM 190 NL diesel engine — manufacturer specification example",
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine/aci-em-190-nl",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "ACI Motors' official page identifies ACI EM 190 NL in the 10 HP category. The public page describes a horizontal four-stroke, single-cylinder, water-cooled/condenser-type engine with hand starting, listed net weight 100 kg, maximum output 7.7 kW (10.5 PS), rated speed 2200 r/min and uses that include pump, auto-van, hand power tiller, boat, generator and trolley. The manufacturer page is a reference, not proof of Sotota stock. Do not assume the EM 190 and EM 190 NL are interchangeable; check the exact model, cooling layout, shaft/coupling and equipment load.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "ACI S 1100 DF diesel engine — manufacturer specification example",
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/diesel-engine/s-1100-df",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "ACI Motors' official S 1100 DF page classifies this engine in the 16 HP category. The specification describes a horizontal four-stroke, single-cylinder, water-cooled/condenser-type engine with hand starting, listed net weight 165 kg, 12-hour output 11.03 kW (15 PS), maximum output 12.13 kW (16.5 PS), rated speed 2200 r/min, and uses such as power tiller, irrigation, cultivation, rice mill, pump and boat. Confirm the current official specification and intended duty before selection. These published details do not establish Sotota availability or stock.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "ACI 2-inch and 3-inch submersible pump model references",
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/2-and-3-submersible-pump",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "ACI’s public 2-inch and 3-inch submersible table includes examples such as ACI-2SDM-0.33-.7/32 (0.33 HP, 2-inch well, 0.75-inch discharge), ACI-2SDM-0.50-.7/38 (0.50 HP, 2-inch well, 0.75-inch discharge), ACI-3Sm-0.50-2/15 (0.50 HP, 3-inch well, 1-inch discharge), ACI-3Qm-1.0-3/16 (1 HP, 3-inch well, 1-inch discharge), ACI-3Qm-1.5-4/20 (1.5 HP, 3-inch well, 1.25-inch discharge), and ACI-3Sm-2.0-2/46 (2 HP, 3-inch well, 1-inch discharge). The manufacturer table also lists 30 m cable for these examples. This is a catalogue reference, not Sotota stock. Exact flow/head must come from the matching curve and well conditions.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "ACI solar submersible pump model references",
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/solar-submersible-pump",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "ACI’s public solar-submersible table shows examples including ACI-3SP-0.4-1.0-Solar (listed 0.50 HP, 60 V, 3-inch well, 1-inch discharge), ACI-3SP-0.6-1.0-Solar (1 HP, 60 V, 3-inch well, 1-inch discharge), ACI-4SP-0.8-1.25-Solar (1 HP, 90 V, 4-inch well, 1.25-inch discharge), and further models with different nominal voltage, HP, well and discharge sizes. This table alone is not a full solar-system design. Verify panel array, controller compatibility, operating voltage range, cable, head/flow curve, sunlight conditions and well characteristics from the current brochure. This does not prove Sotota stock.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "ACI 5-inch and 6-inch submersible pump model references",
+      "source_url": "https://acimotors-bd.com/products/agricultural-machineries/aci-pump/5-and-6-submersible-pump",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "ACI’s official 5-inch and 6-inch submersible table includes ACI-5Sm-3.0-30/3 (3 HP, 5-inch well, 3-inch discharge, 30 m cable), ACI-6Sm-3.0-25/2 (3 HP, 6-inch well, 3-inch discharge, 30 m cable), ACI-6SPM-4.0-46/2 (4 HP, 6-inch well, 4-inch discharge, 30 m cable), ACI-6SRM-5.5-45/3 (5.5 HP, 6-inch well, 4-inch discharge, 30 m cable), and ACI-6SPM-7.5-60/3 (7.5 HP, 6-inch well, 4-inch discharge, 30 m cable). This is manufacturer reference data only. Exact pump curve, phase, cable/control requirements and suitability must be verified for the particular well. These are not Sotota inventory records.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "Gazi QB 60-1 and QB 80-1 peripheral pump application reference",
+      "source_url": "https://www.gazipumps.com/static/qb_60-80.php",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "Gazi's official QB 60-1 / QB 80-1 page describes peripheral pumps for domestic water applications such as booster sets, boiler feed, tank filling, car washing, fountain feeding and garden watering. The page describes cast-iron pump body and bracket, brass impeller, stainless-steel shaft, and built-in overload protection for certain single-phase versions up to the stated motor rating. It lists single-phase supply as 180–220 V and three-phase as 380–440 V, at 50 Hz, and says liquid temperature should not exceed 50 °C. Treat every figure as specific to this manufacturer series and re-check the current model datasheet and local electrical conditions. Do not copy the manufacturer’s warranty terms into Sotota policy. This does not confirm Sotota stocks either model.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "Changfa diesel engine, generator and agricultural equipment family reference",
+      "source_url": "https://en.changfanz.com/GeneratorSet.html",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "Changfa’s public product catalogue separates generator sets into diesel welding generator sets, diesel water-pump units, parking/air-conditioning generator sets, high-power diesel generator sets, silent small-power diesel generator sets and open-frame small-power diesel generator sets. Its diesel-engine/product navigation also shows diesel engine families, mechanical-pump power, walking tractors/rotary tillers, generator-set special power and agricultural-machinery special power. These categories help identify the customer's requested equipment type; they do not establish a current model specification, Bangladesh availability, Sotota dealership or stock. Ask for required electrical output, phase, voltage, duty/backup use, engine fuel and load, then verify the exact model plate/datasheet before advising.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "Diesel engine oil, machine lubricant and gear oil — safe selection guide",
+      "source_url": "https://www.perkins.com/en_GB/aftermarket/maintenance/consumables-for-engines/diesel-engine-oil/understanding-engine-oil.html",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "General lubricant guidance from engine and lubricant manufacturers: diesel engine oil is designed for engine lubrication. Engine oil helps reduce friction and wear between moving parts and can help cool lubricated surfaces, protect against corrosion, control deposits and carry contaminants. Gear oil is designed for gearboxes, transmissions, differentials or other gear drives and has a different formulation/application. Gear oil is not an engine starting fluid and should not be poured into the crankcase unless the exact equipment manufacturer explicitly specifies that lubricant for that compartment. The phrase “machine oil” or “Mobil oil” is ambiguous: Mobil is also a lubricant brand, while machine oil can refer to different industrial lubricants. Ask for the machine/engine make and model, the compartment (engine, gearbox, hydraulic system), and the owner’s manual specification. Never recommend viscosity grade or API/ACEA/ISO class by guesswork. These are general facts, not a Sotota stock list or oil-brand authorization.",
+      "is_approved": true,
+      "is_active": true
+    },
+    {
+      "title": "Lubricant selection — follow equipment maker specifications",
+      "source_url": "https://www.phillips66lubricants.com/enginemaintenanceguide/",
+      "source_type": "manufacturer_reference",
+      "trust_level": "external_reference",
+      "language": "en",
+      "content": "Phillips 66's equipment maintenance guide stresses selecting gear oil to suit the actual gear application and following the original equipment manufacturer’s recommendation. Gear oils protect gears and bearings under their design load and operating conditions; engine oil and gear oil are formulated for different lubrication environments. The exact viscosity, API/AGMA/OEM approval and change interval must come from the equipment manual and current lubricant data sheet. A customer asking for “Mobil oil” may mean a particular brand, not a specific oil type. Ask which engine or machine and which lubrication compartment is involved before narrowing product choices. Never assume that an oil can be used in both an engine and a gearbox.",
+      "is_approved": true,
+      "is_active": true
     }
-  ]
+  ],
+  "knowledge_qas": [
+    {
+      "question": "Where is M/s Sotota Machineries located?",
+      "answer": "M/s Sotota Machineries is at Station Road, Jamalpur, Jamalpur Sadar Upazila, Bangladesh 2000. You can contact the shop at +880 1921-515615 before visiting.",
+      "language": "en",
+      "tags": "address location shop store Jamalpur Station Road directions ঠিকানা দোকান কোথায় kothay"
+    },
+    {
+      "question": "সততা মেশিনারিজ কোথায় অবস্থিত?",
+      "answer": "মেসার্স সততা মেশিনারিজের ঠিকানা: স্টেশন রোড, জামালপুর, জামালপুর সদর, বাংলাদেশ ২০০০। যাওয়ার আগে +880 1921-515615 নম্বরে যোগাযোগ করতে পারেন।",
+      "language": "bn",
+      "tags": "ঠিকানা location address shop Jamalpur station road kothay kothay"
+    },
+    {
+      "question": "What are your opening hours?",
+      "answer": "We are open Monday to Thursday and Saturday to Sunday, 10:00 AM to 10:00 PM. Friday is closed. You may call +880 1921-515615 to confirm before travelling.",
+      "language": "en",
+      "tags": "opening hours time schedule open close Friday friday bondho shomoy কখন khola"
+    },
+    {
+      "question": "আপনাদের দোকান কখন খোলা থাকে?",
+      "answer": "সোমবার থেকে বৃহস্পতিবার এবং শনিবার ও রবিবার সকাল ১০টা থেকে রাত ১০টা পর্যন্ত খোলা থাকে। শুক্রবার বন্ধ।",
+      "language": "bn",
+      "tags": "খোলা বন্ধ সময় hours opening schedule Friday bondho koto ta"
+    },
+    {
+      "question": "Do you deliver outside Jamalpur?",
+      "answer": "We serve Jamalpur, Mymensingh and Sherpur, and can arrange transport or courier delivery to other districts across Bangladesh, subject to product and route confirmation. Share your district through Send Query or call +880 1921-515615.",
+      "language": "en",
+      "tags": "delivery courier nationwide Bangladesh outside Jamalpur Mymensingh Sherpur district shipping pathao"
+    },
+    {
+      "question": "জামালপুরের বাইরে ডেলিভারি দেন?",
+      "answer": "হ্যাঁ, জামালপুর, ময়মনসিংহ ও শেরপুরের পাশাপাশি বাংলাদেশের অন্যান্য জেলায়ও পণ্য পাঠানোর ব্যবস্থা যাচাই করা যায়। আপনার জেলা ও পণ্যের নাম জানিয়ে Send Query করুন বা +880 1921-515615 নম্বরে যোগাযোগ করুন।",
+      "language": "bn",
+      "tags": "ডেলিভারি courier delivery nationwide district Mymensingh Sherpur Jamalpur pathabo"
+    },
+    {
+      "question": "Can you tell me the product price?",
+      "answer": "For the latest commercial information, please call or WhatsApp our shop at +880 1921-515615, or submit a Send Query. Our team will check the exact product and get back to you.",
+      "language": "en",
+      "tags": "price দাম dam koto taka cost quotation discount offer charge"
+    },
+    {
+      "question": "পণ্যের দাম কত?",
+      "answer": "সঠিক পণ্যের বর্তমান তথ্য জানতে +880 1921-515615 নম্বরে কল বা WhatsApp করুন, অথবা Send Query পাঠান। আমাদের টিম পণ্যের মডেল দেখে আপনাকে জানাবে।",
+      "language": "bn",
+      "tags": "দাম মূল্য টাকা কত price dam koto rate quotation"
+    },
+    {
+      "question": "Is this product currently in stock?",
+      "answer": "Availability must be checked against the live Sotota product record and confirmed by the shop. A manufacturer catalogue or another seller listing does not prove our current stock. Please share the exact model or call +880 1921-515615.",
+      "language": "en",
+      "tags": "stock available availability in stock আছে কিনা pawa jabe stok ache"
+    },
+    {
+      "question": "এই পণ্যটি কি এখন স্টকে আছে?",
+      "answer": "বর্তমান স্টক দোকানের লাইভ পণ্য তালিকা ও টিমের মাধ্যমে নিশ্চিত করতে হবে। মডেল নম্বরটি জানান বা +880 1921-515615 নম্বরে যোগাযোগ করুন।",
+      "language": "bn",
+      "tags": "স্টক আছে available availability stock pawa jabe ache kina"
+    },
+    {
+      "question": "Is Pedrollo available for immediate purchase?",
+      "answer": "Under M/s Sotota Machineries owner policy, Pedrollo pumps are pre-order only, not regular shelf stock. The team must confirm the exact model and current order process. Call +880 1921-515615.",
+      "language": "en",
+      "tags": "Pedrollo pre order prebook Italian pump stock availability pedrollo order"
+    },
+    {
+      "question": "পেড্রোলোর পাম্প কি সরাসরি স্টকে পাওয়া যায়?",
+      "answer": "দোকানের নীতিমালা অনুযায়ী Pedrollo পাম্প প্রি-অর্ডারের মাধ্যমে আনা হয়; নিয়মিত শেলফ স্টক নয়। নির্দিষ্ট মডেল ও অর্ডার প্রক্রিয়া জানতে +880 1921-515615 নম্বরে যোগাযোগ করুন।",
+      "language": "bn",
+      "tags": "Pedrollo পেড্রোল্লো pre order প্রি অর্ডার stock pump availability"
+    },
+    {
+      "question": "What is the availability of YC motors from 15 HP to 30 HP?",
+      "answer": "Under the shop owner’s policy, YC-Series motors in the 15–30 HP range are limited-stock/pre-book items. Please confirm the exact model and availability with the shop before travelling or placing an order.",
+      "language": "en",
+      "tags": "YC motor 15HP 20HP 25HP 30HP limited stock prebook motor"
+    },
+    {
+      "question": "How do you choose an irrigation pump for my land?",
+      "answer": "To narrow it down safely, please tell us your water source and approximate water depth, and how far/high the water must be delivered. We may also need land area, pipe size and your available power supply. A technician must verify the pump curve before final selection.",
+      "language": "en",
+      "tags": "irrigation pump agriculture land size water depth flow head pipe HP selection khete pani sech"
+    },
+    {
+      "question": "আমার জমির জন্য কোন সেচ পাম্প লাগবে?",
+      "answer": "সঠিক পাম্প বাছাই করতে প্রথমে পানির উৎস ও পানির গভীরতা, এবং পানি কত দূরে বা কত উঁচুতে নিতে হবে তা জানান। জমির পরিমাণ, পাইপের মাপ ও বিদ্যুৎ/ডিজেলের তথ্যও লাগতে পারে। চূড়ান্ত মডেল টেকনিশিয়ান দিয়ে যাচাই করতে হবে।",
+      "language": "bn",
+      "tags": "সেচ পাম্প জমি পানি গভীরতা flow head পাইপ বিদ্যুৎ ডিজেল HP pump selection"
+    },
+    {
+      "question": "What is the difference between a jet pump and a centrifugal irrigation pump?",
+      "answer": "They are different pump designs and applications. A jet pump is often considered for domestic or well-water arrangements, while centrifugal irrigation pumps are commonly used for moving larger volumes through irrigation lines. The right choice depends on source depth, suction conditions, total head, required flow and pipe layout—not HP alone.",
+      "language": "en",
+      "tags": "jet pump centrifugal pump difference shallow well irrigation suction flow head"
+    },
+    {
+      "question": "When should I consider a submersible pump?",
+      "answer": "A submersible pump operates while installed below the water level and is considered for suitable wells or water sources. The bore diameter, water level, required head and flow, discharge size, cable and power supply must all match the exact model. Please share your well details for guidance.",
+      "language": "en",
+      "tags": "submersible pump deep well bore tubewell bore diameter underwater pump"
+    },
+    {
+      "question": "Which diesel engine size do I need?",
+      "answer": "The correct engine depends on the connected pump or machine load, required RPM, coupling/shaft, cooling, operating hours and duty. Please share the machine or pump model and intended use. A technician should verify compatibility before selection.",
+      "language": "en",
+      "tags": "diesel engine HP power tiller pump RPM coupling engine size generator"
+    },
+    {
+      "question": "Which pipe should I use for irrigation?",
+      "answer": "The choice depends on the water pressure, flow, distance, installation and connection method. Common reference families include PVC/uPVC, HDPE, delivery and suction hose, but the exact class, diameter and pressure rating must be matched to your system. Tell us the application and required size for checking.",
+      "language": "en",
+      "tags": "irrigation pipe HDPE uPVC PVC delivery suction pressure diameter pipe size"
+    },
+    {
+      "question": "What is the difference between GI and plastic fittings?",
+      "answer": "GI fittings are metal fittings; plastic systems can include PVC, uPVC, cPVC or other material-specific fittings. They are not automatically interchangeable. We need the pipe material, nominal size, thread type and fitting shape to identify the right connector or transition fitting.",
+      "language": "en",
+      "tags": "GI fitting plastic fitting uPVC CPVC PVC nipple elbow tee union pipe connector"
+    },
+    {
+      "question": "Can you help me identify a fitting from a photo?",
+      "answer": "Yes. Please use the Send Query form or WhatsApp and include a clear photo, the pipe material, approximate diameter, thread type if visible, and where the fitting will be used. Our team can help identify the closest matching item.",
+      "language": "en",
+      "tags": "identify fitting photo picture GI plastic pipe elbow tee adapter size"
+    },
+    {
+      "question": "How do I place a pre-order?",
+      "answer": "Open the Pre-Order page, enter the requested product/model and your contact details, then submit the form. The shop team will review the request and contact you to confirm availability and the next steps. Submission is a request, not an automatic stock or delivery guarantee.",
+      "language": "en",
+      "tags": "preorder pre order order request booking how to place order"
+    },
+    {
+      "question": "How do I request a special machine through Pre-Book?",
+      "answer": "Use the Pre-Book page to describe the machine or model you need and submit your contact details. The team will review the request and confirm whether it can be sourced and what the next steps are. Do not treat submission as confirmed stock or a guaranteed delivery date.",
+      "language": "en",
+      "tags": "prebook pre-book special machine custom item booking request order"
+    },
+    {
+      "question": "Which brands can I ask Sotota about?",
+      "answer": "Customers may ask the shop about brands and references such as ORIX, JD, CBM, A1, DAFU, DAYUAN, YAODING, ACI, RFL, Gazi, LEO, D-Swan, Madina, Marquis, Shimge and Pedrollo. This enquiry list does not confirm dealership or stock. The team will verify the exact model.",
+      "language": "en",
+      "tags": "brand ORIX JD CBM A1 DAFU DAYUAN YAODING Gazi RFL ACI LEO Madina Marquis Shimge"
+    },
+    {
+      "question": "How can I contact the shop?",
+      "answer": "Call or WhatsApp +880 1921-515615, email info.sototamachineries@gmail.com, or use the Send Query form on the website. You can also visit Station Road, Jamalpur.",
+      "language": "en",
+      "tags": "contact call WhatsApp phone Messenger email Send Query যোগাযোগ ফোন"
+    },
+    {
+      "question": "আপনাদের সাথে কীভাবে যোগাযোগ করব?",
+      "answer": "+880 1921-515615 নম্বরে কল বা WhatsApp করুন, info.sototamachineries@gmail.com ঠিকানায় ইমেইল করুন, অথবা ওয়েবসাইটের Send Query ফর্ম ব্যবহার করুন।",
+      "language": "bn",
+      "tags": "যোগাযোগ ফোন WhatsApp contact call number email query"
+    },
+    {
+      "question": "What does diesel engine oil do?",
+      "answer": "Diesel engine oil lubricates internal engine parts and helps reduce friction and wear. It also supports cooling, cleanliness and corrosion protection. The correct grade and service interval must follow the exact engine manual. Please share the engine make and model; we will help check the correct specification.",
+      "language": "en",
+      "tags": "diesel engine oil lubricant engine crankcase grade viscosity API model manual mobil oil"
+    },
+    {
+      "question": "ডিজেল ইঞ্জিন অয়েল কী কাজ করে?",
+      "answer": "ডিজেল ইঞ্জিন অয়েল ইঞ্জিনের ভেতরের চলমান যন্ত্রাংশে লুব্রিকেশন দেয় এবং ঘর্ষণ ও ক্ষয় কমাতে সাহায্য করে। সঠিক গ্রেড ও পরিবর্তনের সময় ইঞ্জিনের ম্যানুয়াল অনুযায়ী ঠিক করতে হয়। ইঞ্জিনের ব্র্যান্ড ও মডেল জানালে সঠিক স্পেসিফিকেশন যাচাইয়ে সাহায্য করতে পারব।",
+      "language": "bn",
+      "tags": "ডিজেল ইঞ্জিন অয়েল তেল লুব্রিকেন্ট engine oil diesel mobil grade viscosity"
+    },
+    {
+      "question": "What is gear oil used for?",
+      "answer": "Gear oil is intended for gearboxes, transmissions, differentials or other gear drives, depending on the equipment design. It is not a starting fluid and must not be put in the engine crankcase unless the equipment manual explicitly says so. Please share the machine model and gearbox specification before choosing an oil.",
+      "language": "en",
+      "tags": "gear oil gearbox transmission differential gear machine oil mobil oil gear lubricant"
+    },
+    {
+      "question": "গিয়ার অয়েল কী কাজে ব্যবহার হয়?",
+      "answer": "গিয়ার অয়েল গিয়ারবক্স, ট্রান্সমিশন বা গিয়ার ড্রাইভের জন্য ব্যবহৃত হয়—যন্ত্রের নকশা অনুযায়ী। এটি ইঞ্জিন চালু করার তরল নয় এবং ম্যানুয়ালে উল্লেখ না থাকলে ইঞ্জিনের ক্র্যাঙ্ককেসে ব্যবহার করা যাবে না। মেশিনের মডেল ও গিয়ারবক্সের তথ্য দিন।",
+      "language": "bn",
+      "tags": "গিয়ার অয়েল গিয়ারবক্স ট্রান্সমিশন মেশিন mobil oil gear oil"
+    },
+    {
+      "question": "Which oil should I use in my diesel engine?",
+      "answer": "I should not guess an oil grade. The correct lubricant depends on the exact engine model, operating conditions and the manufacturer’s viscosity/API specification. Please share a clear photo of the engine nameplate or the manual page. Our team can help verify the correct product reference.",
+      "language": "en",
+      "tags": "diesel engine oil which oil viscosity SAE API grade model manual engine oil mobil"
+    },
+    {
+      "question": "আমার ডিজেল ইঞ্জিনে কোন তেল ব্যবহার করব?",
+      "answer": "ইঞ্জিনের মডেল না জেনে তেলের গ্রেড অনুমান করা নিরাপদ নয়। সঠিক তেল নির্ভর করে ইঞ্জিনের ম্যানুয়াল, ভিসকসিটি ও প্রয়োজনীয় স্পেসিফিকেশনের ওপর। ইঞ্জিনের নামপ্লেট বা মডেলের ছবি পাঠান, আমরা যাচাই করতে সাহায্য করব।",
+      "language": "bn",
+      "tags": "ডিজেল ইঞ্জিন কোন তেল SAE গ্রেড ভিসকসিটি ম্যানুয়াল mobil oil"
+    },
+    {
+      "question": "Is Mobil oil the same as machine oil?",
+      "answer": "“Mobil” is a lubricant brand name, while “machine oil” can mean several different lubricants. To avoid recommending the wrong product, please tell us the machine make/model and whether the oil is for the engine, gearbox, hydraulic system or another part.",
+      "language": "en",
+      "tags": "Mobil oil machine oil mobile oil engine oil brand lubricant"
+    },
+    {
+      "question": "মবিল অয়েল আর মেশিন অয়েল কি একই?",
+      "answer": "“Mobil” একটি লুব্রিকেন্ট ব্র্যান্ডের নাম, আর “মেশিন অয়েল” বলতে বিভিন্ন ধরনের তেল বোঝাতে পারে। ভুল তেল এড়াতে মেশিনের মডেল এবং তেলটি ইঞ্জিন, গিয়ারবক্স নাকি অন্য অংশের জন্য—তা জানান।",
+      "language": "bn",
+      "tags": "মবিল তেল মেশিন অয়েল mobil machine oil lubricant"
+    },
+    {
+      "question": "What ACI submersible pump sizes are shown in the manufacturer catalogue?",
+      "answer": "ACI publishes separate 2-inch, 3-inch, 5-inch and 6-inch submersible families, with model-specific well and discharge sizes. Examples in the catalogue include small 2-inch/3-inch models and larger 5-inch/6-inch models. These are manufacturer references, not confirmation of Sotota stock. Please provide well diameter, water level, required flow and delivery height so the exact model curve can be checked.",
+      "language": "en",
+      "tags": "ACI submersible pump 2 inch 3 inch 5 inch 6 inch well size discharge bore model"
+    },
+    {
+      "question": "ACI সাবমার্সিবল পাম্পের কোন কোন সাইজ আছে?",
+      "answer": "ACI-এর ক্যাটালগে ২, ৩, ৫ ও ৬ ইঞ্চি ওয়েল-সাইজের আলাদা সাবমার্সিবল পাম্প পরিবার দেখা যায়। প্রতিটি মডেলের ডিসচার্জ ও ক্ষমতা আলাদা। এগুলো প্রস্তুতকারকের রেফারেন্স, সততা মেশিনারিজের বর্তমান স্টক নয়। ওয়েলের ব্যাস, পানির স্তর ও কত পানি তুলতে হবে তা জানান।",
+      "language": "bn",
+      "tags": "ACI সাবমার্সিবল পাম্প ২ ইঞ্চি ৩ ইঞ্চি ৫ ইঞ্চি ৬ ইঞ্চি ওয়েল বোর সাইজ"
+    },
+    {
+      "question": "Can a solar submersible pump work with any solar panel?",
+      "answer": "No. A solar pump must be matched with the pump’s required voltage and power range, controller, panel array, well dimensions and hydraulic duty. A catalogue voltage value alone is not enough to design the solar system. Share the exact model and system details for technical verification.",
+      "language": "en",
+      "tags": "solar submersible pump solar panel controller voltage array solar pump"
+    },
+    {
+      "question": "সোলার সাবমার্সিবল পাম্প কি যেকোনো সোলার প্যানেলে চলবে?",
+      "answer": "না। পাম্পের প্রয়োজনীয় ভোল্টেজ ও পাওয়ার, কন্ট্রোলার, প্যানেলের অ্যারে, ওয়েলের মাপ এবং পানির চাহিদা মিলিয়ে সিস্টেম নির্ধারণ করতে হয়। মডেল নম্বর ও সোলার সিস্টেমের তথ্য দিন।",
+      "language": "bn",
+      "tags": "সোলার সাবমার্সিবল পাম্প প্যানেল কন্ট্রোলার ভোল্টেজ solar pump"
+    },
+    {
+      "question": "What should I know before choosing a generator?",
+      "answer": "Please share the appliances or equipment you need to run, their starting load, single- or three-phase requirement, voltage, total running load and expected backup duration. A generator should be sized from the real electrical load and starting current, not just a nameplate HP. The exact model must be checked against its manufacturer datasheet.",
+      "language": "en",
+      "tags": "generator genset generator set backup load watt kW kVA single phase three phase"
+    },
+    {
+      "question": "জেনারেটর বাছাই করার আগে কী তথ্য লাগবে?",
+      "answer": "কোন কোন যন্ত্র চালাবেন, প্রতিটির চালুর সময়ের লোড, সিঙ্গেল নাকি থ্রি-ফেজ, ভোল্টেজ, মোট চলমান লোড এবং কতক্ষণ ব্যাকআপ দরকার—এসব তথ্য লাগবে। শুধু HP দেখে জেনারেটর নির্বাচন করা ঠিক নয়।",
+      "language": "bn",
+      "tags": "জেনারেটর বিদ্যুৎ লোড ওয়াট কিলোওয়াট kVA সিঙ্গেল ফেজ থ্রি ফেজ"
+    },
+    {
+      "question": "What information is needed to recommend a diesel irrigation engine?",
+      "answer": "Please share the pump or machine model, required operating speed, coupling/shaft arrangement, water duty or machine load, cooling arrangement and whether the engine will run continuously or intermittently. The pump and engine must be checked as a matched set by a technician.",
+      "language": "en",
+      "tags": "diesel engine irrigation pump engine HP coupling shaft RPM cooling engine selection"
+    },
+    {
+      "question": "ডিজেল সেচ ইঞ্জিন বাছাই করতে কী তথ্য দরকার?",
+      "answer": "পাম্প বা মেশিনের মডেল, দরকারি RPM, কাপলিং/শ্যাফট, পাম্পের কাজের চাপ ও পানির চাহিদা, কুলিং ব্যবস্থা এবং কতক্ষণ চালাবেন—এসব তথ্য লাগবে। পাম্প ও ইঞ্জিন মিলিয়ে টেকনিশিয়ানকে যাচাই করতে হবে।",
+      "language": "bn",
+      "tags": "ডিজেল ইঞ্জিন সেচ পাম্প HP কাপলিং শ্যাফট RPM ইঞ্জিন নির্বাচন"
+    },
+    {
+      "question": "Do you keep all the manufacturer models shown in your AI answers?",
+      "answer": "No. Manufacturer pages in our assistant are used only as reference information to explain product types and published specifications. They do not confirm that M/s Sotota Machineries stocks or sells each model. Please share the exact model so our team can confirm whether it is available or can be sourced.",
+      "language": "en",
+      "tags": "manufacturer catalogue reference model stock availability dealership brand"
+    },
+    {
+      "question": "AI-তে দেখানো সব কোম্পানির মডেল কি আপনাদের দোকানে আছে?",
+      "answer": "না। প্রস্তুতকারকের ওয়েবসাইটের তথ্য পণ্যের ধরন ও প্রকাশিত স্পেসিফিকেশন বোঝার জন্য রেফারেন্স হিসেবে ব্যবহার করা হয়। এগুলো সততা মেশিনারিজের স্টক বা ডিলারশিপ নিশ্চিত করে না। নির্দিষ্ট মডেল জানালে দোকানের টিম যাচাই করবে।",
+      "language": "bn",
+      "tags": "ব্র্যান্ড মডেল স্টক ডিলারশিপ প্রস্তুতকারক ক্যাটালগ"
+    }
+  ],
+  "research_metadata": {
+    "research_date": "2026-12-30",
+    "description": "Source-linked reference corpus for Sotota AI. Manufacturer data is informational only and never a stock record. Facebook pages require owner-provided manual review.",
+    "counts": {
+      "source_links": 72,
+      "knowledge_documents": 38,
+      "knowledge_qas": 44
+    },
+    "limitations": [
+      "Facebook pages/posts were not scraped; most require login or are blocked. Import only owner-provided screenshots, PDFs, post exports or publicly accessible text after manual review.",
+      "CBM and Molla Group source pages were not reliably retrievable in this research pass; exact product models/specifications remain pending owner-supplied current catalogues.",
+      "Some DAFU, Agro-BD and retailer sources expose category-level information only, not enough to state exact technical specifications.",
+      "Local pedrollo.com.bd pages showed unrelated third-party navigation and were excluded from approved product knowledge; PNL Holdings Bangladesh is used for Pedrollo family reference only.",
+      "External manufacturer models, specs, warranty and availability never establish Sotota stock, dealership, price, warranty or after-sales promise."
+    ]
+  }
 }

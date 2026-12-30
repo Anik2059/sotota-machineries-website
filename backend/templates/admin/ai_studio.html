@@ -33,7 +33,7 @@
   {% for source in source_links %}<tr>
     <td><strong>{{ source.title }}</strong><br><small><a href="{{ source.url }}" target="_blank" rel="noopener">{{ source.url }}</a></small><br><small>{{ source.notes or '' }}</small></td>
     <td>{{ source.source_type }}<br><span class="badge-admin">{{ source.fetch_status or 'pending' }}</span></td>
-    <td>{% if source.source_type == 'facebook_manual_review' or '.pdf' in source.url|lower %}<span>Manual review / PDF upload required</span>{% else %}<form method="POST" action="{{ url_for('admin_ai_fetch_source', source_id=source.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-green" type="submit">Fetch for review</button></form>{% endif %}</td>
+    <td>{% if source.source_type == 'facebook_manual_review' or source.fetch_status == 'manual_review_required' %}<span>Owner review / upload required</span>{% elif source.fetch_status == 'manual_pdf_reviewed' %}<span>PDF manually reviewed; see linked knowledge document</span>{% elif '.pdf' in source.url|lower %}<span>Upload PDF for manual review</span>{% else %}<form method="POST" action="{{ url_for('admin_ai_fetch_source', source_id=source.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-green" type="submit">Fetch for review</button></form>{% endif %}</td>
   </tr>{% endfor %}
   </tbody></table></div>
 </div>

@@ -24,6 +24,10 @@ REQUIRED = [
     ROOT / "ai_provider_router.py",
     ROOT / "scripts" / "test_ai_providers.py",
     ROOT / "tests" / "test_ai_provider_router.py",
+    ROOT / "tests" / "test_knowledge_seed.py",
+    ROOT / "scripts" / "verify_knowledge_seed.py",
+    ROOT / "data" / "ai_knowledge_seed.json",
+    ROOT / "data" / "AI_KNOWLEDGE_IMPORT_2026-12-30.sql",
     ROOT / "migrations" / "004_feedback_catalog_bilingual_and_reviews.sql",
     ROOT / "migrations" / "005_assistant_conversation_inbox.sql",
     ROOT / "static" / "css" / "style.css",
@@ -39,7 +43,7 @@ for path in REQUIRED:
     if not path.is_file():
         errors.append(f"Missing required file: {path.relative_to(ROOT)}")
 
-for path in (ROOT / "app.py", ROOT / "models.py", ROOT / "ai_support.py", ROOT / "ai_provider_router.py", ROOT / "scripts" / "test_ai_providers.py", ROOT / "tests" / "test_ai_provider_router.py"):
+for path in (ROOT / "app.py", ROOT / "models.py", ROOT / "ai_support.py", ROOT / "ai_provider_router.py", ROOT / "scripts" / "test_ai_providers.py", ROOT / "tests" / "test_ai_provider_router.py", ROOT / "tests" / "test_knowledge_seed.py", ROOT / "scripts" / "verify_knowledge_seed.py"):
     if path.is_file():
         try:
             ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
@@ -64,13 +68,13 @@ except Exception as exc:
 
 try:
     result = subprocess.run(
-        [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_ai_provider_router.py", "-v"],
+        [sys.executable, "-m", "unittest", "discover", "-s", str(ROOT / "tests"), "-p", "test_*.py", "-v"],
         cwd=str(ROOT), capture_output=True, text=True, timeout=30,
     )
     if result.returncode:
         errors.append("AI provider router unit tests failed: " + (result.stdout + result.stderr)[-4000:])
     else:
-        notes.append("AI provider router unit tests: passed")
+        notes.append("AI provider router and knowledge seed unit tests: passed")
 except Exception as exc:
     errors.append(f"Could not run AI provider router unit tests: {type(exc).__name__}: {exc}")
 
@@ -94,6 +98,23 @@ try:
     notes.append(f"CSS top-level rules parsed: {len(parsed)}")
 except ImportError:
     notes.append("CSS parser check: skipped (tinycss2 not installed)")
+
+seed_check = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_knowledge_seed.py")], cwd=str(ROOT), capture_output=True, text=True, timeout=30)
+if seed_check.returncode:
+    errors.append("AI knowledge seed verification failed: " + (seed_check.stdout + seed_check.stderr)[-4000:])
+else:
+    notes.append("AI knowledge seed integrity: passed")
+
+knowledge_import = ROOT / "data" / "AI_KNOWLEDGE_IMPORT_2026-12-30.sql"
+if knowledge_import.is_file():
+    sql = knowledge_import.read_text(encoding="utf-8").lower()
+    for expected in ("begin;", "commit;", "insert into source_links", "insert into knowledge_documents", "insert into knowledge_qas", "on conflict (url)"):
+        if expected not in sql:
+            errors.append(f"AI knowledge import structure missing: {expected}")
+    for dangerous in ("drop table", "truncate table", "delete from products", "delete from reviews", "delete from preorders"):
+        if dangerous in sql:
+            errors.append(f"Unexpected destructive statement in AI knowledge import: {dangerous}")
+    notes.append("AI knowledge SQL import structure: checked")
 
 migration = (ROOT / "migrations" / "004_feedback_catalog_bilingual_and_reviews.sql")
 if migration.is_file():

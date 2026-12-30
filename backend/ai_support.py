@@ -28,7 +28,8 @@ ALLOWED_SOURCE_DOMAINS = {
     "dafupump.com", "pumpmanusa.com", "jdpil.com", "agro-bd.com",
     "orixbd.com", "madina.co", "dswan.com.bd", "shservicebd.com",
     "rashidenterprise.com", "habibmotors.com", "shimgepump.com",
-    "melmartbd.com", "pedrollo.com.bd", "facebook.com",
+    "melmartbd.com", "pedrollo.com.bd", "pnlholdings.com", "facebook.com",
+    "perkins.com", "phillips66lubricants.com", "castrol.com",
 }
 
 SYSTEM_PROMPT = """You are the official bilingual sales and technical-support specialist for
@@ -304,8 +305,9 @@ def build_retrieval_context(query: str, db_session, *, public_only: bool = False
         docs_query = KnowledgeDocument.query.filter_by(is_active=True, is_approved=True)
     if public_only:
         # Unpaid Gemini requests may be used to improve Google's products.
-        # Send only approved public manufacturer references, never internal shop notes.
-        docs_query = docs_query.filter(KnowledgeDocument.trust_level == "external_reference")
+        # Allow only approved public manufacturer references and explicitly public
+        # business facts; never send internal shop notes, admin Q&A or customer data.
+        docs_query = docs_query.filter(KnowledgeDocument.trust_level.in_(("external_reference", "public_business")))
     docs = docs_query.order_by(KnowledgeDocument.updated_at.desc()).limit(40).all()
     for doc in docs:
         score = _overlap_score(qtokens, doc.title + " " + doc.content)
@@ -361,11 +363,71 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256((text or "").encode("utf-8")).hexdigest()
 
 
-def find_local_faq_answer(query: str, language: str, db_session) -> str | None:
-    """Return a high-confidence admin-approved local Q&A without calling an API.
+def _local_document_reference_answer(query: str, language: str, documents: list[KnowledgeDocument]) -> str | None:
+    """Build a small deterministic excerpt from a high-confidence approved document.
 
-    Conservative matching deliberately prefers a contact hand-off over a weak or
-    potentially misleading answer. Q&A answers are price-scrubbed before display.
+    The document fallback is English-only until a reviewed Bengali translation exists.
+    It never claims manufacturer examples are Sotota stock.
+    """
+    if language not in {"en", "mixed"}:
+        return None
+    qtokens = tokenize(query)
+    candidates = []
+    for doc in documents:
+        if not doc.is_active or not doc.is_approved:
+            continue
+        combined = tokenize((doc.title or "") + " " + (doc.content or ""))
+        overlap_tokens = qtokens & combined
+        overlap = len(overlap_tokens)
+        if overlap < (1 if len(qtokens) <= 2 else 2):
+            continue
+        title_overlap = len(qtokens & tokenize(doc.title or ""))
+        score = overlap / max(1.0, len(qtokens) ** 0.5) + (0.35 * title_overlap)
+        if score >= (0.9 if len(qtokens) <= 2 else 1.1):
+            candidates.append((score, overlap, title_overlap, doc))
+    if not candidates:
+        return None
+    candidates.sort(key=lambda item: (item[0], item[2], item[1]), reverse=True)
+    if len(candidates) > 1 and candidates[0][0] - candidates[1][0] < 0.12:
+        return None
+    doc = candidates[0][3]
+    clean = _price_safe_text(doc.content or "")
+    segments = [part.strip(" •-\t") for part in re.split(r"(?<=[.!?])\s+|\n+", clean) if len(part.strip()) >= 35]
+    scored = []
+    for segment in segments:
+        words = tokenize(segment)
+        overlap = len(qtokens & words)
+        if overlap:
+            scored.append((overlap, segment))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    excerpts = []
+    for _, segment in scored:
+        if segment not in excerpts:
+            excerpts.append(segment)
+        if len(excerpts) >= 3:
+            break
+    if not excerpts:
+        excerpts = [clean[:600]]
+    if doc.trust_level == "external_reference":
+        prefix = "Manufacturer reference only; this does not confirm Sotota stock. "
+    elif doc.trust_level in {"verified_business", "public_business"}:
+        prefix = ""
+    else:
+        prefix = "Approved reference note: "
+    response = prefix + " ".join(excerpts)
+    if doc.trust_level == "external_reference":
+        response += " Please confirm the exact model and current availability with the shop before purchase."
+    if doc.source_url:
+        response += f" Reference: {doc.source_url}"
+    return response[:1800]
+
+
+def find_local_faq_answer(query: str, language: str, db_session) -> str | None:
+    """Return a high-confidence local FAQ or approved document excerpt without an API.
+
+    FAQ pairs are preferred. When no FAQ matches, a narrowly matched, approved
+    knowledge document can supply a deterministic English excerpt. Weak matches
+    still result in a shop hand-off rather than a guessed answer.
     """
     qtokens = tokenize(query)
     if not qtokens:
@@ -383,10 +445,14 @@ def find_local_faq_answer(query: str, language: str, db_session) -> str | None:
         if overlap >= (1 if len(qtokens) <= 2 else 2) and score >= threshold:
             lang_bonus = 0.12 if (qa.language or "mixed").lower() in {language, "mixed"} else 0.0
             candidates.append((score + lang_bonus, overlap, _price_safe_text(qa.answer or "")))
-    if not candidates:
-        return None
-    candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
-    if len(candidates) > 1 and candidates[0][0] - candidates[1][0] < 0.08:
-        return None
-    answer = candidates[0][2].strip()
-    return answer[:2500] or None
+    if candidates:
+        candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        if len(candidates) == 1 or candidates[0][0] - candidates[1][0] >= 0.08:
+            answer = candidates[0][2].strip()
+            if answer:
+                return answer[:2500]
+    # A short local reference extract extends the no-API fallback beyond canned FAQs.
+    docs = KnowledgeDocument.query.filter_by(is_active=True, is_approved=True).order_by(
+        KnowledgeDocument.updated_at.desc()
+    ).limit(300).all()
+    return _local_document_reference_answer(query, language, docs)

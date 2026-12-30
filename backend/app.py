@@ -1333,36 +1333,77 @@ def public_catalog(slug=None):
 # ──────────────────────────────────────────────────────────────────────
 
 def _seed_ai_knowledge():
-    """Seed owner-provided store policy and the supplied reference URL register."""
+    """Idempotently seed source links, reviewed reference documents and local FAQs."""
     seed_path = Path(__file__).parent / "data" / "ai_knowledge_seed.json"
     if not seed_path.exists():
-        return {"sources": 0, "documents": 0}
+        return {"sources": 0, "documents": 0, "qas": 0}
     payload = json.loads(seed_path.read_text(encoding="utf-8"))
-    added_sources = added_docs = 0
+    added_sources = added_docs = added_qas = 0
+
+    # Retire legacy Pedrollo product pages from a local domain that was flagged
+    # for manual review. Keep the records for audit, but never retrieve them.
+    KnowledgeDocument.query.filter(
+        KnowledgeDocument.source_url.like("https://pedrollo.com.bd/%")
+    ).update({"is_active": False, "is_approved": False}, synchronize_session=False)
+
     for item in payload.get("source_links", []):
-        if not SourceLink.query.filter_by(url=item["url"]).first():
+        url = str(item.get("url", "")).strip()
+        if not url:
+            continue
+        source = SourceLink.query.filter_by(url=url).first()
+        if not source:
             db.session.add(SourceLink(
-                url=item["url"], title=item.get("title") or item["url"],
+                url=url, title=(item.get("title") or url)[:250],
                 source_type=item.get("source_type", "manufacturer_reference"),
                 fetch_status=item.get("fetch_status", "pending"),
-                notes=item.get("notes", "")[:500],
+                notes=(item.get("notes", "") or "")[:500],
             ))
             added_sources += 1
+        elif source.fetch_status in (None, "", "pending") and item.get("fetch_status") not in (None, "", "pending"):
+            # Refresh only untouched pending entries; preserve admin-reviewed states.
+            source.fetch_status = item.get("fetch_status")
+            source.notes = (item.get("notes") or source.notes or "")[:500]
+
     for item in payload.get("knowledge_documents", []):
-        digest = sha256_text(item.get("content", ""))
+        content = str(item.get("content", "")).strip()
+        title = str(item.get("title", "")).strip()
+        if not content or not title:
+            continue
+        digest = sha256_text(content)
         if not KnowledgeDocument.query.filter_by(content_sha256=digest).first():
             db.session.add(KnowledgeDocument(
-                title=item["title"], source_url=item.get("source_url"),
+                title=title[:250], source_url=item.get("source_url"),
                 source_type=item.get("source_type", "manual"),
                 trust_level=item.get("trust_level", "reference"),
-                language=item.get("language", "mixed"), content=item["content"],
+                language=item.get("language", "mixed"), content=content,
                 content_sha256=digest, is_active=True,
                 is_approved=bool(item.get("is_approved", False)),
                 fetched_at=datetime.utcnow() if item.get("source_type") == "manufacturer_reference" else None,
             ))
             added_docs += 1
+
+    # KnowledgeQA has no uniqueness constraint, so seed by normalized question.
+    # Existing admin-authored Q&As are left untouched.
+    for item in payload.get("knowledge_qas", []):
+        question = str(item.get("question", "")).strip()[:1000]
+        answer = str(item.get("answer", "")).strip()
+        if not question or not answer:
+            continue
+        existing = KnowledgeQA.query.filter_by(question=question).first()
+        if existing:
+            continue
+        tags = item.get("tags", "")
+        if isinstance(tags, list):
+            tags = ", ".join(str(tag).strip() for tag in tags if str(tag).strip())
+        db.session.add(KnowledgeQA(
+            question=question, answer=answer[:4000],
+            language=str(item.get("language", "mixed"))[:10],
+            tags=str(tags or "")[:500], is_active=True,
+        ))
+        added_qas += 1
+
     db.session.commit()
-    return {"sources": added_sources, "documents": added_docs}
+    return {"sources": added_sources, "documents": added_docs, "qas": added_qas}
 
 
 def _clean_inquiry_payload(payload, source="assistant"):
@@ -1990,7 +2031,7 @@ def init_db_command():
         db.session.add_all(categories)
         db.session.commit()
     seeded = _seed_ai_knowledge()
-    print(f"Database tables ready. Seeded {seeded['sources']} source links and {seeded['documents']} AI knowledge documents.")
+    print(f"Database tables ready. Seeded {seeded['sources']} source links, {seeded['documents']} AI knowledge documents and {seeded.get('qas', 0)} local FAQ pairs.")
 
 
 @app.cli.command("check-db")
@@ -2017,7 +2058,7 @@ def seed_ai_knowledge_command():
     """Register supplied reference URLs and seed approved business knowledge."""
     db.create_all()
     result = _seed_ai_knowledge()
-    print(f"AI knowledge seed complete: {result['sources']} new links, {result['documents']} new documents.")
+    print(f"AI knowledge seed complete: {result['sources']} new links, {result['documents']} new documents and {result.get('qas', 0)} new local FAQ pairs.")
 
 
 @app.get('/api/health')
